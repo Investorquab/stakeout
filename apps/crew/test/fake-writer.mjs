@@ -1,34 +1,35 @@
-// A stand-in test writer for the sample project: reads the task file, writes a test into the cwd.
-import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+// A stand-in test writer for the sample project: reads the task on stdin, writes a test into the cwd.
+import { appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { text } from "node:stream/consumers";
 import { setTimeout as sleep } from "node:timers/promises";
 
 /** `file` resolved, or an exit when that is not inside `base`. */
 function inside(base, file) {
   const resolved = path.resolve(file);
-  if (!base || !resolved.startsWith(path.resolve(base) + path.sep)) {
-    console.error(`Refused the path ${file}: not inside ${base || "a known folder"}`);
+  if (!resolved.startsWith(path.resolve(base) + path.sep)) {
+    console.error(`Refused the path ${file}: not inside ${base}`);
     process.exit(1);
   }
   return resolved;
 }
 
-const taskFile = inside(process.env.STAKEOUT_TASKS_DIR, process.argv[2] ?? "");
-if (path.extname(taskFile) !== ".md") {
-  console.error(`Refused the path ${taskFile}: not a .md task file`);
+const task = await text(process.stdin);
+const night = /^Night: ([A-Za-z0-9._-]+)$/m.exec(task)?.[1];
+if (night === undefined) {
+  console.error("The task on stdin names no valid night");
   process.exit(1);
 }
-const task = readFileSync(taskFile, "utf8");
 const id = /^Mutant id: (.+)$/m.exec(task)?.[1];
 const key = /^Mutant key: (.+)$/m.exec(task)?.[1];
-// Test hooks, set through the config's `writer.env`.
-const { FAKE_INVOCATIONS, FAKE_WAIT_ID, FAKE_WAIT_FLAG, FAKE_STRONG_FIRST } = process.env;
+// Test hooks, switched on through the config's `writer.env`; their file names are fixed.
+const { FAKE_INVOCATIONS, FAKE_WAIT_ID, FAKE_STRONG_FIRST } = process.env;
 if (FAKE_INVOCATIONS) {
-  appendFileSync(inside(tmpdir(), FAKE_INVOCATIONS), `${id}\n`);
+  appendFileSync(path.join(tmpdir(), `stakeout-fake-invocations-${night}`), `${id}\n`);
 }
-if (FAKE_WAIT_FLAG && id === FAKE_WAIT_ID) {
-  const flag = inside(tmpdir(), FAKE_WAIT_FLAG);
+if (id === FAKE_WAIT_ID) {
+  const flag = path.join(tmpdir(), `stakeout-fake-go-${night}`);
   writeFileSync(`${flag}.waiting`, "");
   while (!existsSync(flag)) {
     await sleep(50);

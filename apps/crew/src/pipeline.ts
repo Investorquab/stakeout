@@ -270,6 +270,7 @@ function taskText(context: PipelineContext, task: TaskInput): string {
     `Create exactly ONE new test file matching ${context.config.tests.globs.join(", ")}.`,
     "Do not change, delete or create any other file.",
     "",
+    `Night: ${path.basename(context.nightDir)}`,
     `Mutant id: ${survivor.id}`,
     `Mutant key: ${survivor.file}:${survivor.location.start.line} ${JSON.stringify(survivor.replacement)}`,
     `Hint: ${task.hint}`,
@@ -292,7 +293,8 @@ async function runWriter(
 ): Promise<Written & { costUsd: number; seconds: number; failed: boolean }> {
   const { config, target, nightDir } = context;
   const taskFile = path.resolve(nightDir, "tasks", `${fileName(task.survivor.id)}-${attempt}.md`);
-  writeAtomic(taskFile, taskText(context, task));
+  const text = taskText(context, task);
+  writeAtomic(taskFile, text);
   const scratch = mkdtempSync(path.join(tmpdir(), "stakeout-writer-"));
   try {
     copyProject(target, scratch, path.resolve(nightDir, ".."));
@@ -308,8 +310,6 @@ async function runWriter(
       }
     }
     Object.assign(env, config.writer.env);
-    // Set last, so the config cannot widen where the writer may read its task from.
-    env.STAKEOUT_TASKS_DIR = path.dirname(taskFile);
     const run = await new CommandSubagentRunner().run({
       task: `Write a test for mutant ${task.survivor.id}`,
       profile: createShellSubagentProfile({
@@ -322,6 +322,7 @@ async function runWriter(
       }),
       sandbox: new LocalSandbox({ mode: "local", root: scratch, inheritEnv: false }),
       cwd: scratch,
+      stdin: text,
     });
     const after = snapshot(scratch);
     const added = [...after.keys()].filter((file) => !before.has(file));

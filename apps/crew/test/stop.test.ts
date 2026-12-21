@@ -40,12 +40,15 @@ function setup(waitFor: string) {
   const nightDir = path.join(root, "runs/n1");
   mkdirSync(nightDir, { recursive: true });
   cpSync(path.join(sample, "reports/mutation/mutation.json"), path.join(nightDir, "mutation.json"));
-  const invocations = path.join(root, "invocations");
-  const flag = path.join(root, "go");
+  // The fake writer's fixed file names, in a temp dir of this test's own.
+  const invocations = path.join(root, "stakeout-fake-invocations-n1");
+  const flag = path.join(root, "stakeout-fake-go-n1");
   const env = {
-    FAKE_INVOCATIONS: invocations,
+    TMPDIR: root,
+    TEMP: root,
+    TMP: root,
+    FAKE_INVOCATIONS: "1",
     FAKE_WAIT_ID: waitFor,
-    FAKE_WAIT_FLAG: flag,
     FAKE_STRONG_FIRST: "1",
   };
   writeFileSync(path.join(target, "stakeout.config.json"), JSON.stringify({ writer: { env } }));
@@ -98,7 +101,7 @@ afterEach(() => {
   }
   for (const dir of temps.splice(0)) {
     // Release any writer still waiting.
-    writeFileSync(path.join(dir, "go"), "");
+    writeFileSync(path.join(dir, "stakeout-fake-go-n1"), "");
     rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });

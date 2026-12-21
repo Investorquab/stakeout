@@ -42,39 +42,40 @@ afterEach(() => {
   }
 });
 
-describe("the fake writer's paths", () => {
+describe("the fake writer", () => {
   const writer = fileURLToPath(new URL("./fake-writer.mjs", import.meta.url));
-  const task = (id: string) => `Mutant id: ${id}\nMutant key: src/stock.js:18 "onHand <= item.qty"\n`;
+  const task = (id: string, night = "n1") =>
+    `Night: ${night}\nMutant id: ${id}\nMutant key: src/stock.js:18 "onHand <= item.qty"\n`;
 
-  function run(taskFile: string, id = "1", tasksDir: string | undefined = "tasks") {
+  function run(input: string, args: string[] = []) {
     const root = mkdtempSync(path.join(tmpdir(), "stakeout-writer-test-"));
     temps.push(root);
-    mkdirSync(path.join(root, "tasks"));
     mkdirSync(path.join(root, "test"));
-    writeFileSync(path.resolve(root, taskFile), task(id));
-    const env = { ...process.env, STAKEOUT_TASKS_DIR: tasksDir && path.join(root, tasksDir) };
-    const result = spawnSync(process.execPath, [writer, taskFile], { cwd: root, env, encoding: "utf8" });
+    writeFileSync(path.join(root, "task.md"), task("1"));
+    const result = spawnSync(process.execPath, [writer, ...args], { cwd: root, input, encoding: "utf8" });
     return { ...result, root };
   }
 
-  it("writes the test for a task in the tasks folder", () => {
-    const result = run("tasks/1.md");
+  it("writes the test for the task on stdin", () => {
+    const result = run(task("1"));
     expect(result.status).toBe(0);
     expect(existsSync(path.join(result.root, "test/mutant-1.test.js"))).toBe(true);
   });
 
-  it.each(["task.md", "tasks/../task.md", "tasks/1.txt"])("refuses the task file %s", (file) => {
-    const result = run(file);
+  it("reads no task file named in its arguments", () => {
+    const result = run("", ["task.md"]);
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain("Refused the path");
+    expect(existsSync(path.join(result.root, "test/mutant-1.test.js"))).toBe(false);
   });
 
-  it("refuses every task file when no tasks folder is set", () => {
-    expect(run("tasks/1.md", "1", "").stderr).toContain("Refused the path");
+  it("refuses a night id that is not a plain name", () => {
+    const result = run(task("1", "../n1"));
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("no valid night");
   });
 
   it("refuses a mutant id that leads out of test/", () => {
-    const result = run("tasks/1.md", "/../../escape");
+    const result = run(task("/../../escape"));
     expect(result.status).toBe(1);
     expect(existsSync(path.join(result.root, "escape.test.js"))).toBe(false);
   });
