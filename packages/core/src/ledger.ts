@@ -9,11 +9,19 @@ import type { RefusalCode, Verdict } from "./referee.js";
 
 export const LEDGER_FILE = "ledger.jsonl";
 
+/**
+ * Why the crew refused a mutant before the referee ran: the test writer did not create exactly
+ * one new file, or changed a file it was not asked to.
+ */
+export type CrewRefusalCode = "writer_broke_rules";
+
 export interface NightStarted {
   type: "night_started";
   target: string;
   configHash: string;
   survivorsTotal: number;
+  /** The mutation score of the report the night started from, in percent. */
+  scoreBefore?: number;
 }
 
 export interface MutantStarted {
@@ -26,7 +34,9 @@ export interface MutantJudged {
   mutantId: string;
   verdict: Verdict;
   /** Why the test was refused; absent when it was kept. */
-  code?: RefusalCode;
+  code?: RefusalCode | CrewRefusalCode;
+  /** The refusal in one line for people; absent when it was kept. */
+  reason?: string;
   /** The test file judged, relative to the target; absent when no test was proposed. */
   testFile?: string;
   attempts: number;
@@ -40,6 +50,10 @@ export interface MutantSkipped {
   mutantId: string;
   /** Why it was skipped, e.g. "triage: likely harmless". */
   reason: string;
+  /** True when triage judged the mutant equivalent: no test can tell it from the real code. */
+  harmless?: boolean;
+  /** Model cost in US dollars, when a model was used. */
+  costUsd?: number;
 }
 
 export interface ProcessResumed {
@@ -50,12 +64,21 @@ export interface ProcessResumed {
   inFlight: string | null;
 }
 
+/** The process stopped on purpose before the night was done; a rerun carries on. */
+export interface NightStopped {
+  type: "night_stopped";
+  /** `budget`: the spending limit was reached; `signal`: someone asked it to stop. */
+  reason: "budget" | "signal";
+  /** One line for people. */
+  detail: string;
+}
+
 export interface NightFinished {
   type: "night_finished";
 }
 
 export type LedgerEventBody =
-  NightStarted | MutantStarted | MutantJudged | MutantSkipped | ProcessResumed | NightFinished;
+  NightStarted | MutantStarted | MutantJudged | MutantSkipped | ProcessResumed | NightStopped | NightFinished;
 
 /** An event as written: its body plus an ISO 8601 timestamp. */
 export type LedgerEvent = LedgerEventBody & { at: string };
@@ -66,6 +89,7 @@ export const LEDGER_EVENT_TYPES = [
   "mutant_judged",
   "mutant_skipped",
   "process_resumed",
+  "night_stopped",
   "night_finished",
 ] as const satisfies readonly LedgerEvent["type"][];
 
