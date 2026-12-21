@@ -42,7 +42,7 @@ import {
   type Survivor,
   type Verdict,
 } from "@stakeout/core";
-import type { CrewConfig, ModelPrice } from "./config.js";
+import { type CrewConfig, type ModelPrice, writerArgv } from "./config.js";
 
 /** One Omega workflow per survivor: triage, then up to two rounds of test writer and referee. */
 
@@ -233,13 +233,18 @@ function snapshot(root: string, dir = "", found = new Map<string, string>()): Ma
   return found;
 }
 
-/** The writer's cost, if a line of its output is JSON with a numeric `costUsd`. */
-function reportedCost(stdout: string): number {
+/**
+ * The writer's cost, from the last line of its output that is Tirion's `session_usage` record
+ * or JSON with a numeric `costUsd`; 0 when no line is either.
+ */
+export function reportedCost(stdout: string): number {
   for (const line of stdout.split("\n").reverse()) {
     try {
-      const { costUsd } = JSON.parse(line);
-      if (typeof costUsd === "number" && costUsd >= 0) {
-        return costUsd;
+      const record = JSON.parse(line);
+      const cost =
+        record.type === "session_usage" ? record.data?.cost?.estimated_usd_micros / 1e6 : record.costUsd;
+      if (typeof cost === "number" && cost >= 0) {
+        return cost;
       }
     } catch {
       // Not a JSON line.
@@ -299,9 +304,7 @@ async function runWriter(
   try {
     copyProject(target, scratch, path.resolve(nightDir, ".."));
     const before = snapshot(scratch);
-    const [command = "", ...args] = config.writer.command.map((token) =>
-      token.replaceAll("{taskFile}", taskFile),
-    );
+    const [command = "", ...args] = writerArgv(config.writer.command, taskFile, process.env);
     const env: Record<string, string> = {};
     for (const name of ["PATH", "HOME", "TMPDIR", "TEMP", "TMP", ...config.writer.passEnv]) {
       const value = process.env[name];
@@ -354,6 +357,21 @@ async function runWriter(
   }
 }
 
+/** Warns that the triage model's cost is not counted, once per night, reruns included. */
+function warnUnpriced({ nightDir, log }: PipelineContext): void {
+  try {
+    writeFileSync(path.join(nightDir, "unpriced-warned"), "", { flag: "wx" });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+      return;
+    }
+    throw error;
+  }
+  log(
+    'warning: the triage model reports no cost and has no entry in the config "prices" table; its cost counts as $0',
+  );
+}
+
 /**
  * Runs the workflow for one survivor, or carries it on from its checkpoint when `resume` is set.
  * Throws when a step fails; the checkpoint stays, so a rerun retries that step.
@@ -398,6 +416,9 @@ export async function runMutant(
       }
       const response = await inner.generate(request);
       const usage = response.usage;
+      if (usage?.providerReportedCost === undefined && context.price === undefined) {
+        warnUnpriced(context);
+      }
       costUsd +=
         usage?.providerReportedCost ??
         ((usage?.inputTokens ?? 0) * (context.price?.inputPerMillionUsd ?? 0) +

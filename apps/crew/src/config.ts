@@ -46,6 +46,16 @@ export interface CrewConfig {
   prices: Record<string, ModelPrice>;
 }
 
+export const DEFAULT_WRITER_MODEL = "~anthropic/claude-sonnet-latest";
+
+/** The writer's argv for one task: fills `{taskFile}`, and `{writerModel}` from `STAKEOUT_WRITER_MODEL`. */
+export function writerArgv(command: string[], taskFile: string, env: NodeJS.ProcessEnv): string[] {
+  const writerModel = env.STAKEOUT_WRITER_MODEL || DEFAULT_WRITER_MODEL;
+  return command.map((token) =>
+    token.replaceAll("{writerModel}", () => writerModel).replaceAll("{taskFile}", () => taskFile),
+  );
+}
+
 export const DEFAULT_CONFIG: CrewConfig = {
   tests: {
     fileCommand: DEFAULT_FILE_COMMAND,
@@ -57,16 +67,46 @@ export const DEFAULT_CONFIG: CrewConfig = {
     report: "reports/mutation/mutation.json",
   },
   writer: {
-    command: ["tirion", "--prompt", "@{taskFile}", "--format", "jsonl"],
-    passEnv: ["NOUS_API_KEY", "NODE_USE_ENV_PROXY", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"],
+    // Unattended: nobody answers a permission prompt, and the run is bounded.
+    command: [
+      "tirion",
+      "--prompt",
+      "@{taskFile}",
+      "--format",
+      "jsonl",
+      "--access",
+      "workspace",
+      "--allow-network",
+      "--prompt-permission-mode",
+      "allow-and-record",
+      "--build-base-model",
+      "{writerModel}",
+      "--timeout",
+      "420",
+      "--max-model-requests",
+      "25",
+    ],
+    passEnv: [
+      "NOUS_API_KEY",
+      "NODE_USE_ENV_PROXY",
+      "HTTPS_PROXY",
+      "HTTP_PROXY",
+      "NO_PROXY",
+      "SSL_CERT_FILE",
+      "NODE_EXTRA_CA_CERTS",
+    ],
     env: {},
-    timeoutMs: 15 * 60_000,
+    // Longer than the writer's own `--timeout`, so it can end itself and report its cost.
+    timeoutMs: 480_000,
   },
   referee: {
     runs: 3,
     timeoutMs: 60_000,
   },
-  prices: {},
+  prices: {
+    "~anthropic/claude-haiku-latest": { inputPerMillionUsd: 0.1, outputPerMillionUsd: 0.5 },
+    "~anthropic/claude-sonnet-latest": { inputPerMillionUsd: 2, outputPerMillionUsd: 10 },
+  },
 };
 
 type Json = Record<string, unknown>;
@@ -189,7 +229,7 @@ export function parseConfig(json: unknown): CrewConfig {
       runs: positiveOr(referee, "runs", "referee", defaults.referee.runs),
       timeoutMs: positiveOr(referee, "timeoutMs", "referee", defaults.referee.timeoutMs),
     },
-    prices: pricesOf(json),
+    prices: { ...defaults.prices, ...pricesOf(json) },
   };
 }
 
