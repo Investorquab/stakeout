@@ -169,10 +169,14 @@ function triagePrompt(survivor: Survivor, source: string, tests: CoveringTest[])
 }
 
 function parseTriage(text: string): Omit<Triage, "next"> | undefined {
-  const body = text
-    .trim()
-    .replace(/^```(?:json)?\s*/, "")
-    .replace(/\s*```$/, "");
+  // String methods, not regexes: `\s*` before an anchor backtracks super-linearly.
+  let body = text.trim();
+  if (body.startsWith("```")) {
+    body = body.slice(body.startsWith("```json") ? 7 : 3).trimStart();
+  }
+  if (body.endsWith("```")) {
+    body = body.slice(0, -3).trimEnd();
+  }
   try {
     const { decision, reason, hint } = JSON.parse(body);
     if (!["write", "harmless", "skip"].includes(decision) || typeof reason !== "string") {
@@ -304,6 +308,8 @@ async function runWriter(
       }
     }
     Object.assign(env, config.writer.env);
+    // Set last, so the config cannot widen where the writer may read its task from.
+    env.STAKEOUT_TASKS_DIR = path.dirname(taskFile);
     const run = await new CommandSubagentRunner().run({
       task: `Write a test for mutant ${task.survivor.id}`,
       profile: createShellSubagentProfile({

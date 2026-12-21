@@ -1,18 +1,36 @@
 // A stand-in test writer for the sample project: reads the task file, writes a test into the cwd.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
-const task = readFileSync(process.argv[2], "utf8");
+/** `file` resolved, or an exit when that is not inside `base`. */
+function inside(base, file) {
+  const resolved = path.resolve(file);
+  if (!base || !resolved.startsWith(path.resolve(base) + path.sep)) {
+    console.error(`Refused the path ${file}: not inside ${base || "a known folder"}`);
+    process.exit(1);
+  }
+  return resolved;
+}
+
+const taskFile = inside(process.env.STAKEOUT_TASKS_DIR, process.argv[2] ?? "");
+if (path.extname(taskFile) !== ".md") {
+  console.error(`Refused the path ${taskFile}: not a .md task file`);
+  process.exit(1);
+}
+const task = readFileSync(taskFile, "utf8");
 const id = /^Mutant id: (.+)$/m.exec(task)?.[1];
 const key = /^Mutant key: (.+)$/m.exec(task)?.[1];
 // Test hooks, set through the config's `writer.env`.
 const { FAKE_INVOCATIONS, FAKE_WAIT_ID, FAKE_WAIT_FLAG, FAKE_STRONG_FIRST } = process.env;
 if (FAKE_INVOCATIONS) {
-  appendFileSync(FAKE_INVOCATIONS, `${id}\n`);
+  appendFileSync(inside(tmpdir(), FAKE_INVOCATIONS), `${id}\n`);
 }
 if (FAKE_WAIT_FLAG && id === FAKE_WAIT_ID) {
-  writeFileSync(`${FAKE_WAIT_FLAG}.waiting`, "");
-  while (!existsSync(FAKE_WAIT_FLAG)) {
+  const flag = inside(tmpdir(), FAKE_WAIT_FLAG);
+  writeFileSync(`${flag}.waiting`, "");
+  while (!existsSync(flag)) {
     await sleep(50);
   }
 }
@@ -48,4 +66,4 @@ if (make === undefined) {
   console.error(`No test for ${key}`);
   process.exit(1);
 }
-writeFileSync(`test/mutant-${id}.test.js`, make());
+writeFileSync(inside("test", `test/mutant-${id}.test.js`), make());

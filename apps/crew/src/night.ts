@@ -13,7 +13,7 @@ import { chatCompletionsModel, type ModelProvider } from "@future-agi/omega-core
 import { commandArgv, type LedgerState, openLedger, readReport, summary, survivors } from "@stakeout/core";
 import { type CrewConfig, loadConfig, modelSettings } from "./config.js";
 import { type PipelineContext, runMutant } from "./pipeline.js";
-import { writeReport } from "./report.js";
+import { oneLine, writeReport } from "./report.js";
 import { SCRIPTED_WRITER, scriptedOpening, scriptedTriage } from "./scripted.js";
 
 export interface NightOptions {
@@ -119,7 +119,7 @@ export async function runNight(options: NightOptions): Promise<NightResult> {
   const nightDir = path.resolve(options.runsDir ?? "runs", night);
   mkdirSync(nightDir, { recursive: true });
   const log = (text: string) => {
-    const line = `${new Date().toISOString().replace(/\.\d+Z$/, "Z")} ${text.replace(/\s*\n\s*/g, " ")}`;
+    const line = `${new Date().toISOString().replace(/\.\d+Z$/, "Z")} ${oneLine(text)}`;
     appendFileSync(path.join(nightDir, "night.log"), `${line}\n`);
     options.onLog?.(line);
   };

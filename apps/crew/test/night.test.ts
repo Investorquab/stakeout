@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import {
   cpSync,
   existsSync,
@@ -39,6 +40,44 @@ afterEach(() => {
   for (const dir of temps.splice(0)) {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+describe("the fake writer's paths", () => {
+  const writer = fileURLToPath(new URL("./fake-writer.mjs", import.meta.url));
+  const task = (id: string) => `Mutant id: ${id}\nMutant key: src/stock.js:18 "onHand <= item.qty"\n`;
+
+  function run(taskFile: string, id = "1", tasksDir: string | undefined = "tasks") {
+    const root = mkdtempSync(path.join(tmpdir(), "stakeout-writer-test-"));
+    temps.push(root);
+    mkdirSync(path.join(root, "tasks"));
+    mkdirSync(path.join(root, "test"));
+    writeFileSync(path.resolve(root, taskFile), task(id));
+    const env = { ...process.env, STAKEOUT_TASKS_DIR: tasksDir && path.join(root, tasksDir) };
+    const result = spawnSync(process.execPath, [writer, taskFile], { cwd: root, env, encoding: "utf8" });
+    return { ...result, root };
+  }
+
+  it("writes the test for a task in the tasks folder", () => {
+    const result = run("tasks/1.md");
+    expect(result.status).toBe(0);
+    expect(existsSync(path.join(result.root, "test/mutant-1.test.js"))).toBe(true);
+  });
+
+  it.each(["task.md", "tasks/../task.md", "tasks/1.txt"])("refuses the task file %s", (file) => {
+    const result = run(file);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("Refused the path");
+  });
+
+  it("refuses every task file when no tasks folder is set", () => {
+    expect(run("tasks/1.md", "1", "").stderr).toContain("Refused the path");
+  });
+
+  it("refuses a mutant id that leads out of test/", () => {
+    const result = run("tasks/1.md", "/../../escape");
+    expect(result.status).toBe(1);
+    expect(existsSync(path.join(result.root, "escape.test.js"))).toBe(false);
+  });
 });
 
 describe("a scripted night", () => {
