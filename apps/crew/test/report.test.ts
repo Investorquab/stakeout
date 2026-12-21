@@ -1,10 +1,11 @@
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { openLedger } from "@stakeout/core";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { writeReport } from "../src/report.js";
 import { scriptedOpening } from "../src/scripted.js";
 
@@ -19,7 +20,7 @@ const mutant = (id: string, status: string, replacement: string) => ({
 });
 
 /** A night with one kept, one refused and one harmless mutant, and one crash. */
-function nightDir(): string {
+function nightDir(target = "/t", reason = "<script>why"): string {
   const root = mkdtempSync(path.join(tmpdir(), "stakeout-report-"));
   temps.push(root);
   const dir = path.join(root, "n1");
@@ -43,12 +44,12 @@ function nightDir(): string {
   };
   writeFileSync(path.join(dir, "mutation.json"), JSON.stringify(mutation));
   const ledger = openLedger(dir);
-  ledger.record({ type: "night_started", target: "/t", configHash: "h", survivorsTotal: 3 });
+  ledger.record({ type: "night_started", target, configHash: "h", survivorsTotal: 3 });
   ledger.record({ type: "mutant_started", mutantId: "2" });
   ledger.resume();
   const judged = { type: "mutant_judged", attempts: 1, durationMs: 1 } as const;
   ledger.record({ ...judged, mutantId: "2", verdict: "kept", testFile: "test/a.test.js", costUsd: 0.25 });
-  ledger.record({ ...judged, mutantId: "3", verdict: "refused", reason: "<script>why", costUsd: 0.5 });
+  ledger.record({ ...judged, mutantId: "3", verdict: "refused", reason, costUsd: 0.5 });
   ledger.record({
     type: "mutant_skipped",
     mutantId: "4",
@@ -61,6 +62,7 @@ function nightDir(): string {
 }
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   for (const dir of temps.splice(0)) {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -82,7 +84,11 @@ describe("the morning report", () => {
     expect(html).toContain("&lt;script&gt;alert(1)");
     expect(html).toContain("25% → 50%");
     expect(html).toContain("picked up at mutant 2");
-    expect(html).toContain("written by the crew's model");
+    expect(html).toContain("scripted opening (no model)");
+    expect(html).not.toContain("crew's model");
+    expect(html).toContain("font-variant-ligatures:none");
+    expect(html).toContain("<details><summary><h2>Skipped (0)</h2></summary>");
+    expect(html.indexOf("Harmless (1)")).toBeLessThan(html.indexOf("Skipped (0)"));
     const markdown = readFileSync(path.join(dir, "report.md"), "utf8");
     expect(markdown).toContain("## CAUGHT (1)");
     expect(markdown).toContain("&lt;script>why");
@@ -92,7 +98,51 @@ describe("the morning report", () => {
     const dir = nightDir();
     const model = { ...scriptedOpening(), generate: () => Promise.reject(new Error("down")) };
     await writeReport(dir, { model, env: {} });
-    expect(readFileSync(path.join(dir, "report.html"), "utf8")).not.toContain("crew's model");
+    for (const file of ["report.html", "report.md"]) {
+      const text = readFileSync(path.join(dir, file), "utf8");
+      expect(text).not.toContain("crew's model");
+      expect(text).not.toContain("scripted opening");
+    }
+  });
+
+  it("credits the model only when a real one wrote the opening", async () => {
+    const dir = nightDir();
+    // The same replies from a plain provider, as a real one is.
+    const { id, supports, generate } = scriptedOpening();
+    await writeReport(dir, { model: { id, supports, generate }, env: {} });
+    for (const file of ["report.html", "report.md"]) {
+      expect(readFileSync(path.join(dir, file), "utf8")).toContain("written by the crew's model");
+    }
+  });
+
+  it.each([
+    [undefined, "my-project"],
+    ["git@github.com:owner/repo.git", "my-project"],
+    ["https://user:secret@github.com/owner/repo.git", "https://github.com/owner/repo.git"],
+  ])("names the target without local paths, with origin %s", async (origin, shown) => {
+    // Keep the machine's git config, URL rewrites included, out of `git remote get-url`.
+    vi.stubEnv("GIT_CONFIG_COUNT", "0");
+    vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
+    vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
+    const root = mkdtempSync(path.join(tmpdir(), "stakeout-target-"));
+    temps.push(root);
+    const target = path.join(root, "my-project");
+    mkdirSync(target);
+    if (origin !== undefined) {
+      spawnSync("git", ["init", "-q", target]);
+      spawnSync("git", ["-C", target, "remote", "add", "origin", origin]);
+    }
+    const dir = nightDir(target, `failed in ${target}/src/a.js and ${tmpdir()}/x`);
+    await writeReport(dir, { env: {} });
+
+    const html = readFileSync(path.join(dir, "report.html"), "utf8");
+    expect(html).toContain(`<footer>${shown}</footer>`);
+    for (const file of ["report.html", "report.md"]) {
+      const text = readFileSync(path.join(dir, file), "utf8");
+      expect(text).not.toContain(tmpdir());
+      expect(text).not.toContain("secret");
+      expect(text).toContain("my-project/src/a.js");
+    }
   });
 
   it("posts five lines to the Discord webhook and never logs its URL", async () => {

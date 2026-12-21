@@ -1,4 +1,6 @@
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import {
   AgentWorkflowRunner,
@@ -126,6 +128,43 @@ function readText(file: string): string | undefined {
   }
 }
 
+/** How the report names the target: its https GitHub remote, else its folder name. */
+function targetName(target: string): string {
+  if (target === "") {
+    return "";
+  }
+  const git = spawnSync("git", ["-C", target, "remote", "get-url", "origin"], {
+    encoding: "utf8",
+    timeout: 5_000,
+  });
+  if (git.status === 0) {
+    try {
+      const url = new URL(git.stdout.trim());
+      if (url.protocol === "https:" && url.hostname === "github.com") {
+        // Without any user or token the remote may carry.
+        return `${url.origin}${url.pathname}`;
+      }
+    } catch {
+      // Not a URL, such as git@github.com:owner/repo.
+    }
+  }
+  return path.basename(target);
+}
+
+/** Takes the local folders out of text such as a test run's error. */
+function withoutLocalPaths(text: string, target: string, nightDir: string): string {
+  const folders: [string, string][] = [
+    [path.resolve(nightDir), "<night>"],
+    [target, path.basename(target)],
+    [tmpdir(), "<tmp>"],
+    [homedir(), "~"],
+  ];
+  return folders.reduce(
+    (result, [folder, name]) => (path.dirname(folder) === folder ? result : result.replaceAll(folder, name)),
+    text,
+  );
+}
+
 /** Reads a night folder into the report's facts. */
 export function collectReport(nightDir: string, warn: (message: string) => void = () => {}): NightReport {
   const mutationFile = path.join(nightDir, "mutation.json");
@@ -145,6 +184,8 @@ export function collectReport(nightDir: string, warn: (message: string) => void 
       outcomes.set(event.mutantId, event);
     }
   }
+  const started = events.find((event) => event.type === "night_started");
+  const target = started?.target ?? "";
   const caught: MutantCard[] = [];
   const atLarge: MutantCard[] = [];
   const harmless: MutantCard[] = [];
@@ -165,7 +206,7 @@ export function collectReport(nightDir: string, warn: (message: string) => void 
       code: (source.split("\n")[line - 1] ?? "").trim(),
       replacement: survivor.replacement,
       diff: mutantDiff(survivor.file, source, survivor),
-      reason: (event.reason ?? "").replace(/^triage: (harmless: )?/, ""),
+      reason: withoutLocalPaths((event.reason ?? "").replace(/^triage: (harmless: )?/, ""), target, nightDir),
     };
     if (event.type === "mutant_skipped") {
       (event.harmless ? harmless : skipped).push(card);
@@ -180,11 +221,10 @@ export function collectReport(nightDir: string, warn: (message: string) => void 
     }
   }
 
-  const started = events.find((event) => event.type === "night_started");
   const percent = (n: number) => (total === 0 ? 0 : Math.round((n / total) * 1000) / 10);
   return {
     night: path.basename(nightDir),
-    target: started?.target ?? "",
+    target: targetName(target),
     killed,
     total,
     scoreBefore: percent(killed),
@@ -201,7 +241,28 @@ export function collectReport(nightDir: string, warn: (message: string) => void 
 
 const money = (usd: number) => `$${usd.toFixed(4)}`;
 const time = (at: string) => `${at.slice(0, 19).replace("T", " ")}Z`;
-const oneLine = (text: string) => text.replace(/\s*\n\s*/g, " ");
+
+/** Joins lines with one space, dropping the whitespace around each line break. */
+export function oneLine(text: string): string {
+  const parts = text.split("\n");
+  const last = parts.length - 1;
+  return parts
+    .map((part, i) => {
+      const start = i === 0 ? part : part.trimStart();
+      return i === last ? start : start.trimEnd();
+    })
+    .filter((part, i) => part !== "" || i === 0 || i === last)
+    .join(" ");
+}
+
+/** The report's two-line opening and who wrote it. */
+export interface Opening {
+  text: string;
+  scripted: boolean;
+}
+
+const openingLabel = (opening: Opening) =>
+  opening.scripted ? "scripted opening (no model)" : "written by the crew's model";
 
 function timelineText(entry: TimelineEntry): string {
   if (entry.kind !== "crash") {
@@ -220,7 +281,7 @@ function fenced(text: string, language: string): string {
   return `${fence}${language}\n${text.replace(/\n$/, "")}\n${fence}`;
 }
 
-export function renderMarkdown(report: NightReport, opening?: string): string {
+export function renderMarkdown(report: NightReport, opening?: Opening): string {
   const name = (card: MutantCard) => md(`${card.file}:${card.line} ${card.mutator}`);
   const list = (cards: MutantCard[]) =>
     cards.length === 0 ? ["None."] : cards.map((card) => `- ${name(card)}: ${md(card.reason)}`);
@@ -229,7 +290,7 @@ export function renderMarkdown(report: NightReport, opening?: string): string {
     "",
     ...(opening === undefined
       ? []
-      : [...opening.split("\n").map((line) => `> ${md(line)}`), "> (written by the crew's model)", ""]),
+      : [...opening.text.split("\n").map((line) => `> ${md(line)}`), `> (${openingLabel(opening)})`, ""]),
     `Score: ${report.scoreBefore}% → ${report.scoreAfter}% (projected: ${report.killed} killed + ${report.caught.length} kept of ${report.total})`,
     `Cost: ${money(report.costUsd)}. Crashes: ${report.crashes}. Resumes: ${report.resumes}.`,
     "",
@@ -283,7 +344,8 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Inter Tight","Arc
 main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
 h1{margin:0;font-size:2rem;text-transform:uppercase;letter-spacing:.04em}
 h2{margin:40px 0 12px;border-bottom:3px solid var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem}
-code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+summary h2{display:inline-block;cursor:pointer}
 pre{overflow-x:auto;border:1px solid var(--ink);padding:8px;margin:8px 0}
 .score{font-size:clamp(2.4rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 0}
 .facts{font-variant-numeric:tabular-nums}
@@ -322,18 +384,19 @@ function timelineHtml(entry: TimelineEntry): string {
   return `<li class="gap">${seen}${e(entry.label)}<time>${e(time(entry.at))}</time></li>`;
 }
 
-export function renderHtml(report: NightReport, opening?: string): string {
+export function renderHtml(report: NightReport, opening?: Opening): string {
   const e = escapeHtml;
+  const heading = (title: string, cards: MutantCard[]) => `<h2>${e(title)} (${e(cards.length)})</h2>`;
+  const body = (title: string, cards: MutantCard[], kind: string) =>
+    cards.length === 0
+      ? "<p>None.</p>"
+      : `<div class="cards">${cards.map((card) => cardHtml(card, kind, title)).join("\n")}</div>`;
   const section = (title: string, cards: MutantCard[], kind: string) =>
-    `<h2>${e(title)} (${e(cards.length)})</h2>${
-      cards.length === 0
-        ? "<p>None.</p>"
-        : `<div class="cards">${cards.map((card) => cardHtml(card, kind, title)).join("\n")}</div>`
-    }`;
+    `${heading(title, cards)}${body(title, cards, kind)}`;
   const lede =
     opening === undefined
       ? ""
-      : `<p>${opening.split("\n").map(e).join("<br>")}<br><small>written by the crew's model</small></p>`;
+      : `<p>${opening.text.split("\n").map(e).join("<br>")}<br><small>${openingLabel(opening)}</small></p>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -355,7 +418,7 @@ Cost ${e(money(report.costUsd))} · crashes ${e(report.crashes)} · resumes ${e(
 ${section("Caught", report.caught, "caught")}
 ${section("At large", report.atLarge, "atlarge")}
 ${section("Harmless", report.harmless, "harmless")}
-${section("Skipped", report.skipped, "skipped")}
+<details><summary>${heading("Skipped", report.skipped)}</summary>${body("Skipped", report.skipped, "skipped")}</details>
 <footer>${e(report.target)}</footer>
 </main>
 </body>
@@ -471,7 +534,10 @@ export interface ReportOptions {
 export async function writeReport(nightDir: string, options: ReportOptions = {}): Promise<NightReport> {
   const { model, env = process.env, log = () => {} } = options;
   const report = collectReport(nightDir, (message) => log(`warning: ${message}`));
-  const opening = model === undefined ? undefined : await writeOpening(model, report);
+  const text = model === undefined ? undefined : await writeOpening(model, report);
+  // Omega's scripted providers record their `requests`; a provider that calls a model does not.
+  const opening =
+    model === undefined || text === undefined ? undefined : { text, scripted: "requests" in model };
   const html = path.join(nightDir, "report.html");
   writeFileSync(path.join(nightDir, "report.md"), renderMarkdown(report, opening));
   writeFileSync(html, renderHtml(report, opening));
