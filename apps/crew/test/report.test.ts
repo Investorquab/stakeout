@@ -1,11 +1,10 @@
-import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { openLedger } from "@stakeout/core";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { writeReport } from "../src/report.js";
 import { scriptedOpening } from "../src/scripted.js";
 
@@ -62,7 +61,6 @@ function nightDir(target = "/t", reason = "<script>why"): string {
 }
 
 afterEach(() => {
-  vi.unstubAllEnvs();
   for (const dir of temps.splice(0)) {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -120,17 +118,22 @@ describe("the morning report", () => {
     ["git@github.com:owner/repo.git", "my-project"],
     ["https://user:secret@github.com/owner/repo.git", "https://github.com/owner/repo.git"],
   ])("names the target without local paths, with origin %s", async (origin, shown) => {
-    // Keep the machine's git config, URL rewrites included, out of `git remote get-url`.
-    vi.stubEnv("GIT_CONFIG_COUNT", "0");
-    vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
-    vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
     const root = mkdtempSync(path.join(tmpdir(), "stakeout-target-"));
     temps.push(root);
     const target = path.join(root, "my-project");
     mkdirSync(target);
     if (origin !== undefined) {
-      spawnSync("git", ["init", "-q", target]);
-      spawnSync("git", ["-C", target, "remote", "add", "origin", origin]);
+      mkdirSync(path.join(target, ".git"));
+      const config = [
+        "[core]",
+        "\tbare = false",
+        '[remote "upstream"]',
+        "\turl = https://github.com/other/upstream.git",
+        '[remote "origin"]',
+        `\turl = ${origin}`,
+        "\tfetch = +refs/heads/*:refs/remotes/origin/*",
+      ];
+      writeFileSync(path.join(target, ".git/config"), `${config.join("\n")}\n`);
     }
     const dir = nightDir(target, `failed in ${target}/src/a.js and ${tmpdir()}/x`);
     await writeReport(dir, { env: {} });

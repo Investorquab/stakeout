@@ -1,5 +1,4 @@
-import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import {
@@ -128,18 +127,40 @@ function readText(file: string): string | undefined {
   }
 }
 
+/** The first `url` of the `origin` remote in the target's `.git/config`, read without running git. */
+function originUrl(target: string): string | undefined {
+  const file = path.join(target, ".git", "config");
+  let text: string | undefined;
+  try {
+    // Only a regular file: reading a pipe would hang.
+    text = statSync(file).isFile() ? readText(file) : undefined;
+  } catch {
+    return undefined;
+  }
+  let inOrigin = false;
+  for (const line of (text ?? "").split("\n")) {
+    const entry = line.trim();
+    if (entry.startsWith("[")) {
+      inOrigin = entry === '[remote "origin"]';
+      continue;
+    }
+    const equals = entry.indexOf("=");
+    if (inOrigin && equals !== -1 && entry.slice(0, equals).trim().toLowerCase() === "url") {
+      return entry.slice(equals + 1).trim();
+    }
+  }
+  return undefined;
+}
+
 /** How the report names the target: its https GitHub remote, else its folder name. */
 function targetName(target: string): string {
   if (target === "") {
     return "";
   }
-  const git = spawnSync("git", ["-C", target, "remote", "get-url", "origin"], {
-    encoding: "utf8",
-    timeout: 5_000,
-  });
-  if (git.status === 0) {
+  const origin = originUrl(target);
+  if (origin !== undefined) {
     try {
-      const url = new URL(git.stdout.trim());
+      const url = new URL(origin);
       if (url.protocol === "https:" && url.hostname === "github.com") {
         // Without any user or token the remote may carry.
         return `${url.origin}${url.pathname}`;
