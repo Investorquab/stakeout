@@ -1,0 +1,15 @@
+{
+  "tests": {
+    "fileCommand": "npx vitest run {file}",
+    "suiteCommand": "npx vitest run",
+    "globs": ["test/**/*.test.js"]
+  },
+  "stryker": {
+    "command": "npx stryker run",
+    "report": "reports/mutation/mutation.json"
+  },
+  "referee": {
+    "runs": 3,
+    "timeoutMs": 60000
+  }
+}
