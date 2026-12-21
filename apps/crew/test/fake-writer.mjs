@@ -1,10 +1,22 @@
 // A stand-in test writer for the sample project: reads the task file, writes a test into the cwd.
-import { readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
 
 const task = readFileSync(process.argv[2], "utf8");
 const id = /^Mutant id: (.+)$/m.exec(task)?.[1];
 const key = /^Mutant key: (.+)$/m.exec(task)?.[1];
-const retry = task.includes("Your previous test was refused:");
+// Test hooks, set through the config's `writer.env`.
+const { FAKE_INVOCATIONS, FAKE_WAIT_ID, FAKE_WAIT_FLAG, FAKE_STRONG_FIRST } = process.env;
+if (FAKE_INVOCATIONS) {
+  appendFileSync(FAKE_INVOCATIONS, `${id}\n`);
+}
+if (FAKE_WAIT_FLAG && id === FAKE_WAIT_ID) {
+  writeFileSync(`${FAKE_WAIT_FLAG}.waiting`, "");
+  while (!existsSync(FAKE_WAIT_FLAG)) {
+    await sleep(50);
+  }
+}
+const retry = FAKE_STRONG_FIRST === "1" || task.includes("Your previous test was refused:");
 
 const test = (module, names, body) => `import { expect, it } from "vitest";
 import { ${names} } from "../src/${module}.js";

@@ -67,8 +67,8 @@ export interface ProcessResumed {
 /** The process stopped on purpose before the night was done; a rerun carries on. */
 export interface NightStopped {
   type: "night_stopped";
-  /** `budget`: the spending limit was reached; `signal`: someone asked it to stop. */
-  reason: "budget" | "signal";
+  /** `budget`: the spending limit was reached; `signal`: someone asked it to stop; `limit`: `--max-mutants`. */
+  reason: "budget" | "signal" | "limit";
   /** One line for people. */
   detail: string;
 }

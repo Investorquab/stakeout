@@ -63,6 +63,8 @@ export interface PipelineContext {
   /** Price of the triage model, for servers that report no cost. */
   price?: ModelPrice;
   log: (line: string) => void;
+  /** Aborted when the night should stop: the current step finishes and no other starts. */
+  signal?: AbortSignal;
 }
 
 export type MutantOutcome = { costUsd: number } & (
@@ -75,6 +77,8 @@ export type MutantOutcome = { costUsd: number } & (
       attempts: number;
     }
   | { kind: "skipped"; reason: string; harmless: boolean }
+  /** Stopped between steps; the checkpoint carries it on. */
+  | { kind: "stopped" }
 );
 
 interface Triage {
@@ -281,7 +285,7 @@ async function runWriter(
   context: PipelineContext,
   task: TaskInput,
   attempt: number,
-): Promise<Written & { costUsd: number; seconds: number }> {
+): Promise<Written & { costUsd: number; seconds: number; failed: boolean }> {
   const { config, target, nightDir } = context;
   const taskFile = path.resolve(nightDir, "tasks", `${fileName(task.survivor.id)}-${attempt}.md`);
   writeAtomic(taskFile, taskText(context, task));
@@ -316,7 +320,12 @@ async function runWriter(
     const after = snapshot(scratch);
     const added = [...after.keys()].filter((file) => !before.has(file));
     const changed = [...before].filter(([file, hash]) => after.get(file) !== hash).map(([file]) => file);
-    const base = { attempt, costUsd: reportedCost(run.stdout), seconds: run.durationMs / 1000 };
+    const base = {
+      attempt,
+      costUsd: reportedCost(run.stdout),
+      seconds: run.durationMs / 1000,
+      failed: run.exitCode !== 0,
+    };
     const [file] = added;
     const problem =
       changed.length > 0
@@ -360,12 +369,26 @@ export async function runMutant(
   const label = `mutant ${survivor.id} ${path.basename(survivor.file)}:${survivor.location.start.line} ${survivor.mutator} `;
   const log = (text: string) => context.log(`${label} ${text}`);
 
+  let halted = false;
+  const stopRequested = async () => {
+    // A signal is only delivered between turns of the event loop.
+    await new Promise((done) => setImmediate(done));
+    return context.signal?.aborted === true;
+  };
+  const halt = (): never => {
+    halted = true;
+    throw new Error("the night is stopping");
+  };
+
   // Count the triage model's cost as it is spent; each checkpoint saves the sum so far.
   const inner = context.model;
   const model: ModelProvider = {
     id: inner.id,
     supports: inner.supports,
     generate: async (request) => {
+      if (await stopRequested()) {
+        halt();
+      }
       const response = await inner.generate(request);
       const usage = response.usage;
       costUsd +=
@@ -407,12 +430,19 @@ export async function runMutant(
   for (let attempt = 1; attempt <= WRITER_ATTEMPTS; attempt++) {
     register(`write${attempt}`, async (nodes) => {
       const triage = content<Triage>(nodes, "parse2") ?? content<Triage>(nodes, "parse1");
+      if (await stopRequested()) {
+        halt();
+      }
       log(`writer attempt ${attempt} started`);
       const testFiles = [...new Set(tests.map((t) => t.file))];
       const previous = content<Judged>(nodes, `referee${attempt - 1}`);
       const task = { survivor, source, testFiles, hint: triage?.hint ?? "", previous };
-      const { costUsd: spent, seconds, ...written } = await runWriter(context, task, attempt);
+      const { costUsd: spent, seconds, failed, ...written } = await runWriter(context, task, attempt);
       costUsd += spent;
+      // Ctrl-C also reaches the writer's process: its failure then says nothing about its test.
+      if (failed && written.broke !== undefined && (await stopRequested())) {
+        halt();
+      }
       log(
         `writer attempt ${attempt} ${written.broke ?? `wrote ${written.test?.path}`} (${seconds.toFixed(1)}s)`,
       );
@@ -436,6 +466,9 @@ export async function runMutant(
           attempts: attempt,
         };
       }
+      if (await stopRequested()) {
+        halt();
+      }
       const started = performance.now();
       const result = await judgeTest(context.target, survivor, written.test, {
         fileCommand: config.tests.fileCommand,
@@ -444,6 +477,10 @@ export async function runMutant(
         runs: config.referee.runs,
         timeoutMs: config.referee.timeoutMs,
       });
+      // A signal may have killed the test runs too, so only a kept verdict counts while stopping.
+      if (result.verdict !== "kept" && (await stopRequested())) {
+        halt();
+      }
       const seconds = ((performance.now() - started) / 1000).toFixed(1);
       log(`referee=${result.verdict}${result.code ? ` ${result.code}` : ""} (${seconds}s)`);
       if (result.verdict === "kept") {
@@ -527,6 +564,9 @@ export async function runMutant(
     }
   }
   run ??= await runner.run(workflow, { input: {} });
+  if (halted) {
+    return { kind: "stopped", costUsd };
+  }
   if (run.status !== "succeeded") {
     const failed = run.steps.find((step) => step.status === "failed");
     const why = JSON.stringify(failed?.toolResult?.content ?? failed?.output ?? null);

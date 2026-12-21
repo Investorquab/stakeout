@@ -23,6 +23,17 @@ const HARMLESS = new Map([
   ['src/stock.js:19 "``"', "Only the wording of the error message changes; the same error is still thrown."],
 ]);
 
+export function scriptedOpening(): ModelProvider {
+  return functionModel({
+    id: "opening",
+    respond: () => ({
+      content:
+        "The crew went through the roll while you slept.\nSee who was caught and who is still at large.",
+      usage: { inputTokens: 100, outputTokens: 30, providerReportedCost: 0.0001 },
+    }),
+  });
+}
+
 export function scriptedTriage(): ModelProvider {
   return functionModel({
     id: "triage",
