@@ -10,14 +10,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { chatCompletionsModel, type ModelProvider } from "@future-agi/omega-core";
-import {
-  commandArgv,
-  type LedgerState,
-  openLedger,
-  readReport,
-  summary,
-  survivors,
-} from "@mutant-night/core";
+import { commandArgv, type LedgerState, openLedger, readReport, summary, survivors } from "@stakeout/core";
 import { type CrewConfig, loadConfig, modelSettings } from "./config.js";
 import { type PipelineContext, runMutant } from "./pipeline.js";
 import { SCRIPTED_WRITER, scriptedTriage } from "./scripted.js";

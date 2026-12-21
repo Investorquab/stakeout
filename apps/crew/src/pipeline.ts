@@ -41,7 +41,7 @@ import {
   type RefusalCode,
   type Survivor,
   type Verdict,
-} from "@mutant-night/core";
+} from "@stakeout/core";
 import type { CrewConfig, ModelPrice } from "./config.js";
 
 /** One Omega workflow per survivor: triage, then up to two rounds of test writer and referee. */
@@ -285,7 +285,7 @@ async function runWriter(
   const { config, target, nightDir } = context;
   const taskFile = path.resolve(nightDir, "tasks", `${fileName(task.survivor.id)}-${attempt}.md`);
   writeAtomic(taskFile, taskText(context, task));
-  const scratch = mkdtempSync(path.join(tmpdir(), "mutant-night-writer-"));
+  const scratch = mkdtempSync(path.join(tmpdir(), "stakeout-writer-"));
   try {
     copyProject(target, scratch, path.resolve(nightDir, ".."));
     const before = snapshot(scratch);

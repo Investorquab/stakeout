@@ -1,5 +1,5 @@
 {
-  "name": "@mutant-night/crew",
+  "name": "@stakeout/crew",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@future-agi/omega-core": "~1.4.2",
-    "@mutant-night/core": "workspace:*"
+    "@stakeout/core": "workspace:*"
   },
   "devDependencies": {
     "tsx": "^4.23.16"

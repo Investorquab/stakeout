@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { functionModel } from "@future-agi/omega-core/testing";
-import { openLedger } from "@mutant-night/core";
+import { openLedger } from "@stakeout/core";
 import { afterEach, describe, expect, it } from "vitest";
 import { runNight } from "../src/night.js";
 
@@ -21,7 +21,7 @@ const temps: string[] = [];
 
 /** A copy of the sample project, and a night folder that already holds its Stryker report. */
 function setup() {
-  const root = mkdtempSync(path.join(tmpdir(), "mutant-night-test-"));
+  const root = mkdtempSync(path.join(tmpdir(), "stakeout-test-"));
   temps.push(root);
   const target = path.join(root, "sample");
   cpSync(sample, target, {
@@ -137,7 +137,7 @@ describe("a scripted night", () => {
     const options = setup();
     const writer = `require("node:fs").appendFileSync("src/cart.js", "// edited")`;
     const config = { writer: { command: [process.execPath, "-e", writer, "{taskFile}"] } };
-    writeFileSync(path.join(options.target, "mutant-night.config.json"), JSON.stringify(config));
+    writeFileSync(path.join(options.target, "stakeout.config.json"), JSON.stringify(config));
     const model = functionModel({
       id: "triage",
       respond: () => ({

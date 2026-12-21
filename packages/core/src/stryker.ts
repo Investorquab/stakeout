@@ -2,7 +2,7 @@ import { type Location, sliceLocation } from "./mutant.js";
 import { mutationScore } from "./score.js";
 
 /**
- * The parts of Stryker's mutation-testing-report-schema (v2) that Mutant Night uses.
+ * The parts of Stryker's mutation-testing-report-schema (v2) that Stakeout uses.
  * Fields not listed here are kept on the object but not checked.
  */
 
@@ -145,7 +145,7 @@ function checkMutant(mutant: unknown, path: string): void {
 }
 
 /**
- * Checks that `json` (a parsed Stryker JSON report) has the shape Mutant Night relies on.
+ * Checks that `json` (a parsed Stryker JSON report) has the shape Stakeout relies on.
  * Throws an error naming the first missing or malformed field.
  */
 export function readReport(json: unknown): MutationReport {

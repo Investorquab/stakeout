@@ -13,7 +13,7 @@ const lines = () =>
     .filter((line) => line !== "");
 
 beforeEach(() => {
-  dir = path.join(mkdtempSync(path.join(tmpdir(), "mn-ledger-")), "runs", "night-1");
+  dir = path.join(mkdtempSync(path.join(tmpdir(), "stakeout-ledger-")), "runs", "night-1");
   warnings = [];
 });
 

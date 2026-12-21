@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { DEFAULT_FILE_COMMAND, DEFAULT_SUITE_COMMAND, DEFAULT_TEST_GLOBS } from "@mutant-night/core";
+import { DEFAULT_FILE_COMMAND, DEFAULT_SUITE_COMMAND, DEFAULT_TEST_GLOBS } from "@stakeout/core";
 
-/** The crew's settings for one target project, read from `mutant-night.config.json` in it. */
+/** The crew's settings for one target project, read from `stakeout.config.json` in it. */
 
-export const CONFIG_FILE = "mutant-night.config.json";
+export const CONFIG_FILE = "stakeout.config.json";
 
 export interface ModelPrice {
   inputPerMillionUsd: number;
@@ -227,8 +227,8 @@ export interface ModelSettings {
 export const MODEL_ENV_VARS = [
   "NOUS_BASE_URL",
   "NOUS_API_KEY",
-  "MN_TRIAGE_MODEL",
-  "MN_REPORT_MODEL",
+  "STAKEOUT_TRIAGE_MODEL",
+  "STAKEOUT_REPORT_MODEL",
 ] as const;
 
 /** Reads the model settings; throws naming every variable that is missing. */
@@ -240,20 +240,20 @@ export function modelSettings(env: NodeJS.ProcessEnv): ModelSettings {
   return {
     baseUrl: env.NOUS_BASE_URL ?? "",
     apiKey: env.NOUS_API_KEY ?? "",
-    triageModel: env.MN_TRIAGE_MODEL ?? "",
-    reportModel: env.MN_REPORT_MODEL ?? "",
+    triageModel: env.STAKEOUT_TRIAGE_MODEL ?? "",
+    reportModel: env.STAKEOUT_REPORT_MODEL ?? "",
   };
 }
 
-/** The spending limit from `MN_BUDGET_USD`, or undefined when it is unset. */
+/** The spending limit from `STAKEOUT_BUDGET_USD`, or undefined when it is unset. */
 export function budgetFromEnv(env: NodeJS.ProcessEnv): number | undefined {
-  const raw = env.MN_BUDGET_USD;
+  const raw = env.STAKEOUT_BUDGET_USD;
   if (raw === undefined || raw.trim() === "") {
     return undefined;
   }
   const value = Number(raw);
   if (!Number.isFinite(value) || value < 0) {
-    throw new Error(`MN_BUDGET_USD must be a number of US dollars, got ${JSON.stringify(raw)}`);
+    throw new Error(`STAKEOUT_BUDGET_USD must be a number of US dollars, got ${JSON.stringify(raw)}`);
   }
   return value;
 }

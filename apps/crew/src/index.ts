@@ -1,16 +1,16 @@
 import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { VERSION } from "@mutant-night/core";
+import { VERSION } from "@stakeout/core";
 import { type NightOptions, runNight } from "./night.js";
 
-export const USAGE = "usage: mutant-night night --target <dir> [--night <id>] [--max-mutants N] [--scripted]";
+export const USAGE = "usage: stakeout night --target <dir> [--night <id>] [--max-mutants N] [--scripted]";
 
 export function banner(): string {
-  return `mutant-night ${VERSION}`;
+  return `stakeout ${VERSION}`;
 }
 
-/** The options of `mutant-night night`; throws with the usage line on anything else. */
+/** The options of `stakeout night`; throws with the usage line on anything else. */
 export function parseCli(argv: string[]): NightOptions {
   const { values, positionals } = parseArgs({
     args: argv,

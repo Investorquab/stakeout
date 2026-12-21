@@ -449,7 +449,7 @@ export async function judgeTest(
 
   const scratchRoot = path.resolve(options.scratchRoot ?? tmpdir());
   mkdirSync(scratchRoot, { recursive: true });
-  const scratch = mkdtempSync(path.join(scratchRoot, "mutant-night-referee-"));
+  const scratch = mkdtempSync(path.join(scratchRoot, "stakeout-referee-"));
   try {
     started = performance.now();
     copyProject(project, scratch, scratch);

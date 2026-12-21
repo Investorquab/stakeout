@@ -60,7 +60,7 @@ describe("judgeTest on the real sample project", () => {
   };
 
   beforeAll(() => {
-    scratchRoot = mkdtempSync(path.join(tmpdir(), "mn-referee-test-"));
+    scratchRoot = mkdtempSync(path.join(tmpdir(), "stakeout-referee-test-"));
     options = { scratchRoot, timeoutMs: 30_000 };
     before = snapshot(SAMPLE_DIR);
   });
@@ -103,12 +103,12 @@ describe("judgeTest on the real sample project", () => {
 
   it("refuses a test that passes only some of the time", async () => {
     // Math.random() is made to alternate through a counter file, so run 1 passes and run 2 fails.
-    const counterDir = mkdtempSync(path.join(tmpdir(), "mn-flaky-"));
+    const counterDir = mkdtempSync(path.join(tmpdir(), "stakeout-flaky-"));
     try {
       const content = [
         'import { existsSync, readFileSync, writeFileSync } from "node:fs";',
         header,
-        "const counter = process.env.MN_FLAKY_COUNTER;",
+        "const counter = process.env.STAKEOUT_FLAKY_COUNTER;",
         'const run = existsSync(counter) ? Number(readFileSync(counter, "utf8")) : 0;',
         "writeFileSync(counter, String(run + 1));",
         "Math.random = () => (run % 2 === 0 ? 0.25 : 0.75);",
@@ -120,7 +120,7 @@ describe("judgeTest on the real sample project", () => {
       const result = await judge(
         "flaky",
         { path: "test/shipping-flaky.test.js", content },
-        { env: { ...process.env, MN_FLAKY_COUNTER: path.join(counterDir, "count") } },
+        { env: { ...process.env, STAKEOUT_FLAKY_COUNTER: path.join(counterDir, "count") } },
       );
       expect(result).toMatchObject({ verdict: "refused", code: "flaky_on_real_code" });
       expect(result.reason).toMatch(/^The test passed 1 of 2 runs on the real code/);
@@ -191,7 +191,7 @@ describe("judgeTest inputs", () => {
   });
 
   it("rejects a survivor that does not match the source, and still cleans up", async () => {
-    const scratchRoot = mkdtempSync(path.join(tmpdir(), "mn-referee-test-"));
+    const scratchRoot = mkdtempSync(path.join(tmpdir(), "stakeout-referee-test-"));
     try {
       const stale = { ...boundary, original: "something else" };
       // A trivially passing test, so the referee reaches the mutant step quickly.
