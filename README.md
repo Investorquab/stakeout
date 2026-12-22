@@ -1,1 +1,96 @@
 # Stakeout
+
+**Your tests run every line. They still miss bugs. Stakeout finds the ones they miss, overnight, and brings back tests that catch them, proven.**
+
+Stakeout is a crew of agents that works on your repo while you sleep. It plants small bugs in your code (mutation testing), finds the ones your test suite does not notice, writes one test for each, and keeps a test only when the code proves it works. In the morning you get a short report and a pull request. It never merges anything: a person decides.
+
+Built for **Night Shift** (WeMakeDevs × Sonar × Future AGI). Written with [Tirion](https://www.tirioncode.com/), runs on [Omega](https://github.com/future-agi/omega), checked by [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Investorquab_mutant-night).
+
+## Why
+
+Coverage tells you which lines your tests *ran*, not whether they would *notice* a change. Mutation testing measures that: it changes `>` to `>=`, removes a line, flips a condition, and checks whether any test fails. Each change that survives is a gap in the suite. On a real project the list is long (391 survivors on one package of [Owo-ledger](https://github.com/Investorquab/Owo-legder)), so nobody works through it and the report gets ignored. Stakeout works through it for you, one survivor at a time, and only hands back what it can prove.
+
+## How a night works
+
+```mermaid
+flowchart LR
+  M[Mutator<br/>Stryker] --> T[Triage<br/>Omega agent]
+  T -- worth a test --> W[Test Writer<br/>Tirion, as an Omega subagent]
+  T -- harmless / skip, with a reason --> L[(Ledger)]
+  W --> R[Referee<br/>no model]
+  R -- refused, with the output --> W
+  R -- kept / refused --> L
+  L --> G[Gatekeeper<br/>branch, PR, SonarQube gate]
+  L --> P[Reporter<br/>Markdown, Roll Call page, Discord]
+```
+
+| Role | What it does | Model |
+| --- | --- | --- |
+| **Mutator** | Runs Stryker on the target and lists the survivors. | none |
+| **Triage** | For each survivor, decides *write a test*, *harmless* (an equivalent mutant: it explains why) or *skip*, with a hint for the writer. Answers JSON only; an unreadable answer is retried once, then skipped. | small, cheap |
+| **Test Writer** | Tirion, run headless as an Omega `CommandSubagentRunner` worker in a scratch copy of the repo with no inherited environment. It must create exactly one new test file and change nothing else. | small or mid |
+| **Referee** | Plain code, no model. Keeps a test only if it passes **3 times** on the real code, **fails** on the mutant without timing out, and the **whole suite** stays green. Otherwise refuses it with a reason; the writer gets one more try with that reason. | none |
+| **Gatekeeper** | Puts the kept tests on a `stakeout/<night>` branch, runs the suite with all of them together, opens a PR, and posts the SonarQube quality gate result on it. **Never merges.** | none |
+| **Reporter** | Writes the morning report from the ledger: score before → projected after, the night's timeline (crashes and resumes included), each test with the mutant it catches, everything refused or harmless with the reason, the cost. A model writes only the two-line opening, and the page says so. Sends a five-line Discord message. | small (opening only) |
+
+### Pull the plug
+
+Every step is recorded in an append-only, fsync'd ledger (`runs/<night>/ledger.jsonl`), and each mutant's Omega workflow saves a checkpoint after every step. Kill the process at any point (`kill -9`, a reboot, a lost machine) and run the same command again: finished mutants are skipped entirely (no model call, no writer, no referee), and the one in flight resumes from its checkpoint. The log says so: `resumed: 15 of 391 done, mutant 101 was in flight`. A test in the suite does exactly this on every run (`apps/crew/test/stop.test.ts`).
+
+### What it will not do
+
+- It writes **tests only**. It never edits your source code.
+- It never merges. The PR says: *"Opened by Stakeout's Gatekeeper. It never merges: a person decides."*
+- It never reports a number a model made up. All counts come from the ledger and Stryker's report.
+- It stops at a spending limit (`STAKEOUT_BUDGET_USD`) and on Ctrl-C, after the current step, and says why.
+
+## Try it (no keys, about 3 minutes)
+
+Needs Node ≥ 22.18 and pnpm.
+
+```bash
+git clone https://github.com/Investorquab/stakeout.git
+```
+```bash
+cd stakeout && pnpm install && pnpm build && (cd fixtures/sample && pnpm install --ignore-workspace)
+```
+```bash
+apps/crew/node_modules/.bin/tsx apps/crew/src/index.ts night --target fixtures/sample --night demo --scripted
+```
+
+`--scripted` uses Omega's scripted test models and a bundled fake writer, so it needs no network. Open `runs/demo/report.html` for the morning report, and `runs/demo/night.log` for the log. Kill it halfway and run the same command again to watch it resume.
+
+## Run a real night
+
+1. Copy `.env.example` to `.env` and fill it: an OpenAI-compatible endpoint and key for the models (`NOUS_BASE_URL`, `NOUS_API_KEY`), the triage, writer and report model names, `STAKEOUT_BUDGET_USD`, optionally `DISCORD_WEBHOOK_URL`.
+2. Install Tirion and point it at the same endpoint.
+3. Add a `stakeout.config.json` to the target (test commands, test globs, Stryker command; `workspaceRoot` for a package inside a monorepo). `deploy/setup-target.sh` writes it, plus Stryker's config, for each package.
+4. Run `stakeout night --target <dir>`, or on a server use `deploy/night.sh` under the systemd unit in `deploy/`, which brings the night back after a crash or a reboot. See [`deploy/README.md`](deploy/README.md).
+5. In the morning: `stakeout gate --night <id> --target <dir>` opens the PR (`--dry-run` stops before pushing).
+
+## Results
+
+*Filled in from the first real night on Owo-ledger (22 December 2026) when it ends. Every number here comes from `runs/`.*
+
+## How it was built
+
+- **Tirion** wrote the product code, through prompts kept in the repo history: every feature, fix and SonarQube finding went to Tirion headless (`tirion --prompt`), on models served through an OpenAI-compatible API. The prompts are short and specific; the cost of each run was tracked.
+- **Claude Code** planned the work, wrote the prompts for Tirion, reviewed every change, ran `pnpm check` before every commit, and made the commits. It did not write product features.
+- **Omega** runs the crew: one workflow per mutant (triage agent → writer subagent → referee tool), with checkpoints and resume.
+- **SonarQube Cloud** checks every push to `main` (Automatic Analysis, quality gate "Sonar way", not weakened). Every finding so far was fixed in the code, never suppressed: two slow regular expressions, a path traversal in the test fake writer, a `PATH` lookup, and an `npx` call that could download packages.
+
+## Repository
+
+```
+packages/core   Stryker report reader, mutant applier, Referee, ledger
+apps/crew       the crew on Omega, CLI, report, Gatekeeper
+fixtures/sample a small project with weak tests, for tests and the demo
+deploy/         server setup and the systemd unit
+runs/           real nights: logs, ledgers, reports
+```
+
+`pnpm check` runs lint, typecheck, all tests and the build.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
