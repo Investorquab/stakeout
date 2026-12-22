@@ -1,0 +1,22 @@
+# systemd *user* unit: copy to ~/.config/systemd/user/ (see deploy/README.md).
+# It assumes the Stakeout checkout is ~/stakeout; edit the three %h/stakeout paths if it is not.
+# Set STAKEOUT_TARGET_REPO (absolute path), STAKEOUT_NIGHT and STAKEOUT_PACKAGES in .env.
+[Unit]
+Description=Stakeout unattended night
+
+[Service]
+WorkingDirectory=%h/stakeout
+EnvironmentFile=%h/stakeout/.env
+# User units get a short PATH; add the folders of node, pnpm and tirion if they are elsewhere.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# $STAKEOUT_PACKAGES has no braces on purpose: systemd splits it into one argument per package.
+ExecStart=/usr/bin/env bash %h/stakeout/deploy/night.sh ${STAKEOUT_TARGET_REPO} ${STAKEOUT_NIGHT} $STAKEOUT_PACKAGES
+Restart=on-failure
+RestartSec=30
+# If one process runs out of memory, let night.sh restart the crew.
+OOMPolicy=continue
+# Time for the crew to close its ledger after SIGTERM.
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target
