@@ -1,0 +1,3695 @@
+{
+  "night": "2026-12-22-vps-core",
+  "branch": "stakeout/2026-12-22-vps-core",
+  "added": [
+    {
+      "path": "test/rate-order.test.ts",
+      "mutants": [
+        {
+          "id": "54",
+          "file": "src/fx.ts",
+          "line": 37,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-no-rate.test.ts",
+      "mutants": [
+        {
+          "id": "62",
+          "file": "src/fx.ts",
+          "line": 39,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rate-gap.test.ts",
+      "mutants": [
+        {
+          "id": "69",
+          "file": "src/fx.ts",
+          "line": 41,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-stale-table.test.ts",
+      "mutants": [
+        {
+          "id": "73",
+          "file": "src/fx.ts",
+          "line": 42,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-monthly-gap.test.ts",
+      "mutants": [
+        {
+          "id": "123",
+          "file": "src/fx.ts",
+          "line": 72,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-monthly-refusal.test.ts",
+      "mutants": [
+        {
+          "id": "125",
+          "file": "src/fx.ts",
+          "line": 72,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-add-days.test.ts",
+      "mutants": [
+        {
+          "id": "147",
+          "file": "src/fx.ts",
+          "line": 90,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-add-days.stakeout-146.test.ts",
+      "mutants": [
+        {
+          "id": "146",
+          "file": "src/fx.ts",
+          "line": 89,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/parse-rate-csv-trim.test.ts",
+      "mutants": [
+        {
+          "id": "81",
+          "file": "src/fx.ts",
+          "line": 51,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-malformed-rows.test.ts",
+      "mutants": [
+        {
+          "id": "85",
+          "file": "src/fx.ts",
+          "line": 52,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/parse-rate-csv.test.ts",
+      "mutants": [
+        {
+          "id": "86",
+          "file": "src/fx.ts",
+          "line": 52,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fx-date-anchor.test.ts",
+      "mutants": [
+        {
+          "id": "90",
+          "file": "src/fx.ts",
+          "line": 52,
+          "mutator": "Regex"
+        }
+      ]
+    },
+    {
+      "path": "test/parse-rate-csv.stakeout-91.test.ts",
+      "mutants": [
+        {
+          "id": "91",
+          "file": "src/fx.ts",
+          "line": 52,
+          "mutator": "Regex"
+        }
+      ]
+    },
+    {
+      "path": "test/parse-rate-csv-order.test.ts",
+      "mutants": [
+        {
+          "id": "101",
+          "file": "src/fx.ts",
+          "line": 55,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/parse-rate-csv-order.stakeout-102.test.ts",
+      "mutants": [
+        {
+          "id": "102",
+          "file": "src/fx.ts",
+          "line": 55,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/parse-rate-csv-order.stakeout-104.test.ts",
+      "mutants": [
+        {
+          "id": "104",
+          "file": "src/fx.ts",
+          "line": 55,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/opening-lots.test.ts",
+      "mutants": [
+        {
+          "id": "179",
+          "file": "src/ledger.ts",
+          "line": 173,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/opening-order.test.ts",
+      "mutants": [
+        {
+          "id": "178",
+          "file": "src/ledger.ts",
+          "line": 173,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/opening-lot-order.test.ts",
+      "mutants": [
+        {
+          "id": "184",
+          "file": "src/ledger.ts",
+          "line": 175,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fifo-opening-order.test.ts",
+      "mutants": [
+        {
+          "id": "183",
+          "file": "src/ledger.ts",
+          "line": 175,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/opening-origin.test.ts",
+      "mutants": [
+        {
+          "id": "190",
+          "file": "src/ledger.ts",
+          "line": 185,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/opening-lot-ids.test.ts",
+      "mutants": [
+        {
+          "id": "189",
+          "file": "src/ledger.ts",
+          "line": 178,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-order.test.ts",
+      "mutants": [
+        {
+          "id": "191",
+          "file": "src/ledger.ts",
+          "line": 190,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/airdrop-origin.test.ts",
+      "mutants": [
+        {
+          "id": "210",
+          "file": "src/ledger.ts",
+          "line": 210,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/received-shape.test.ts",
+      "mutants": [
+        {
+          "id": "221",
+          "file": "src/ledger.ts",
+          "line": 215,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/received-lot.test.ts",
+      "mutants": [
+        {
+          "id": "223",
+          "file": "src/ledger.ts",
+          "line": 226,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/cost-from-other-wallet.test.ts",
+      "mutants": [
+        {
+          "id": "256",
+          "file": "src/ledger.ts",
+          "line": 277,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/cost-from-other-wallet.stakeout-261.test.ts",
+      "mutants": [
+        {
+          "id": "261",
+          "file": "src/ledger.ts",
+          "line": 277,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/swap-origin.test.ts",
+      "mutants": [
+        {
+          "id": "266",
+          "file": "src/ledger.ts",
+          "line": 280,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/swap-proceeds.test.ts",
+      "mutants": [
+        {
+          "id": "276",
+          "file": "src/ledger.ts",
+          "line": 295,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/swap-proceeds.stakeout-274.test.ts",
+      "mutants": [
+        {
+          "id": "274",
+          "file": "src/ledger.ts",
+          "line": 294,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-unpriced-swap.test.ts",
+      "mutants": [
+        {
+          "id": "285",
+          "file": "src/ledger.ts",
+          "line": 297,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/unpriced-swap.test.ts",
+      "mutants": [
+        {
+          "id": "286",
+          "file": "src/ledger.ts",
+          "line": 297,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/market-pricing.test.ts",
+      "mutants": [
+        {
+          "id": "290",
+          "file": "src/ledger.ts",
+          "line": 301,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/unpriced-leg.test.ts",
+      "mutants": [
+        {
+          "id": "291",
+          "file": "src/ledger.ts",
+          "line": 301,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/nil-price-proceeds.test.ts",
+      "mutants": [
+        {
+          "id": "293",
+          "file": "src/ledger.ts",
+          "line": 301,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/leg-value.test.ts",
+      "mutants": [
+        {
+          "id": "305",
+          "file": "src/ledger.ts",
+          "line": 306,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/lot-id.test.ts",
+      "mutants": [
+        {
+          "id": "308",
+          "file": "src/ledger.ts",
+          "line": 319,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-order.stakeout-309.test.ts",
+      "mutants": [
+        {
+          "id": "309",
+          "file": "src/ledger.ts",
+          "line": 331,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/event-order.test.ts",
+      "mutants": [
+        {
+          "id": "310",
+          "file": "src/ledger.ts",
+          "line": 332,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-order.stakeout-311.test.ts",
+      "mutants": [
+        {
+          "id": "311",
+          "file": "src/ledger.ts",
+          "line": 332,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-tie.test.ts",
+      "mutants": [
+        {
+          "id": "314",
+          "file": "src/ledger.ts",
+          "line": 332,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-order.stakeout-313.test.ts",
+      "mutants": [
+        {
+          "id": "313",
+          "file": "src/ledger.ts",
+          "line": 332,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-tie-order.test.ts",
+      "mutants": [
+        {
+          "id": "315",
+          "file": "src/ledger.ts",
+          "line": 332,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ledger-order.stakeout-318.test.ts",
+      "mutants": [
+        {
+          "id": "318",
+          "file": "src/ledger.ts",
+          "line": 332,
+          "mutator": "UnaryOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-candidates.test.ts",
+      "mutants": [
+        {
+          "id": "338",
+          "file": "src/ledger.ts",
+          "line": 343,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves.test.ts",
+      "mutants": [
+        {
+          "id": "340",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-unrelated.test.ts",
+      "mutants": [
+        {
+          "id": "342",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves.stakeout-343.test.ts",
+      "mutants": [
+        {
+          "id": "343",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-pick.test.ts",
+      "mutants": [
+        {
+          "id": "345",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves.stakeout-344.test.ts",
+      "mutants": [
+        {
+          "id": "344",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-filter.test.ts",
+      "mutants": [
+        {
+          "id": "346",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves.stakeout-347.test.ts",
+      "mutants": [
+        {
+          "id": "347",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-candidates.stakeout-348.test.ts",
+      "mutants": [
+        {
+          "id": "348",
+          "file": "src/ledger.ts",
+          "line": 345,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-wallet.test.ts",
+      "mutants": [
+        {
+          "id": "350",
+          "file": "src/ledger.ts",
+          "line": 346,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-counterparty.test.ts",
+      "mutants": [
+        {
+          "id": "352",
+          "file": "src/ledger.ts",
+          "line": 347,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/move-pairing-mint.test.ts",
+      "mutants": [
+        {
+          "id": "354",
+          "file": "src/ledger.ts",
+          "line": 348,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-sig.test.ts",
+      "mutants": [
+        {
+          "id": "357",
+          "file": "src/ledger.ts",
+          "line": 352,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-signature.test.ts",
+      "mutants": [
+        {
+          "id": "359",
+          "file": "src/ledger.ts",
+          "line": 352,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-nearest.test.ts",
+      "mutants": [
+        {
+          "id": "361",
+          "file": "src/ledger.ts",
+          "line": 353,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-window.test.ts",
+      "mutants": [
+        {
+          "id": "366",
+          "file": "src/ledger.ts",
+          "line": 354,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-window.test.ts",
+      "mutants": [
+        {
+          "id": "369",
+          "file": "src/ledger.ts",
+          "line": 355,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-unpaired-in.test.ts",
+      "mutants": [
+        {
+          "id": "386",
+          "file": "src/ledger.ts",
+          "line": 375,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-order.test.ts",
+      "mutants": [
+        {
+          "id": "388",
+          "file": "src/ledger.ts",
+          "line": 386,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/move-order.test.ts",
+      "mutants": [
+        {
+          "id": "389",
+          "file": "src/ledger.ts",
+          "line": 386,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/pair-moves-order.stakeout-390.test.ts",
+      "mutants": [
+        {
+          "id": "390",
+          "file": "src/ledger.ts",
+          "line": 386,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fifo-zero-lot.test.ts",
+      "mutants": [
+        {
+          "id": "393",
+          "file": "src/ledger.ts",
+          "line": 394,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fifo-take.test.ts",
+      "mutants": [
+        {
+          "id": "406",
+          "file": "src/ledger.ts",
+          "line": 405,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fifo-dust.test.ts",
+      "mutants": [
+        {
+          "id": "429",
+          "file": "src/ledger.ts",
+          "line": 422,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fifo-remaining.test.ts",
+      "mutants": [
+        {
+          "id": "436",
+          "file": "src/ledger.ts",
+          "line": 429,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-year-edges.test.ts",
+      "mutants": [
+        {
+          "id": "529",
+          "file": "src/packs/ng-2026.ts",
+          "line": 136,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-year-end.test.ts",
+      "mutants": [
+        {
+          "id": "530",
+          "file": "src/packs/ng-2026.ts",
+          "line": 136,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-nil-rule.test.ts",
+      "mutants": [
+        {
+          "id": "543",
+          "file": "src/packs/ng-2026.ts",
+          "line": 147,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-nil-rules.test.ts",
+      "mutants": [
+        {
+          "id": "545",
+          "file": "src/packs/ng-2026.ts",
+          "line": 147,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-pair-price.test.ts",
+      "mutants": [
+        {
+          "id": "549",
+          "file": "src/packs/ng-2026.ts",
+          "line": 148,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-pair-price.stakeout-551.test.ts",
+      "mutants": [
+        {
+          "id": "551",
+          "file": "src/packs/ng-2026.ts",
+          "line": 148,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-own-move.test.ts",
+      "mutants": [
+        {
+          "id": "555",
+          "file": "src/packs/ng-2026.ts",
+          "line": 149,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-status.test.ts",
+      "mutants": [
+        {
+          "id": "563",
+          "file": "src/packs/ng-2026.ts",
+          "line": 155,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-status.stakeout-567.test.ts",
+      "mutants": [
+        {
+          "id": "567",
+          "file": "src/packs/ng-2026.ts",
+          "line": 155,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-income-year.test.ts",
+      "mutants": [
+        {
+          "id": "572",
+          "file": "src/packs/ng-2026.ts",
+          "line": 163,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-unpriced-airdrop.test.ts",
+      "mutants": [
+        {
+          "id": "576",
+          "file": "src/packs/ng-2026.ts",
+          "line": 169,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-airdrop-rules.test.ts",
+      "mutants": [
+        {
+          "id": "578",
+          "file": "src/packs/ng-2026.ts",
+          "line": 170,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-airdrop-rules.stakeout-585.test.ts",
+      "mutants": [
+        {
+          "id": "585",
+          "file": "src/packs/ng-2026.ts",
+          "line": 170,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-airdrop-rules.stakeout-586.test.ts",
+      "mutants": [
+        {
+          "id": "586",
+          "file": "src/packs/ng-2026.ts",
+          "line": 170,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-unpriced-airdrop.stakeout-598.test.ts",
+      "mutants": [
+        {
+          "id": "598",
+          "file": "src/packs/ng-2026.ts",
+          "line": 183,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-unpriced-airdrop.stakeout-600.test.ts",
+      "mutants": [
+        {
+          "id": "600",
+          "file": "src/packs/ng-2026.ts",
+          "line": 183,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-pack-id.test.ts",
+      "mutants": [
+        {
+          "id": "606",
+          "file": "src/packs/ng-2026.ts",
+          "line": 190,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-cost-status.test.ts",
+      "mutants": [
+        {
+          "id": "608",
+          "file": "src/packs/ng-2026.ts",
+          "line": 195,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-counts.test.ts",
+      "mutants": [
+        {
+          "id": "609",
+          "file": "src/packs/ng-2026.ts",
+          "line": 195,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-cost-status.stakeout-610.test.ts",
+      "mutants": [
+        {
+          "id": "610",
+          "file": "src/packs/ng-2026.ts",
+          "line": 195,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-unknown-cost.test.ts",
+      "mutants": [
+        {
+          "id": "611",
+          "file": "src/packs/ng-2026.ts",
+          "line": 195,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-cost-counts.test.ts",
+      "mutants": [
+        {
+          "id": "612",
+          "file": "src/packs/ng-2026.ts",
+          "line": 195,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-cost-status.stakeout-613.test.ts",
+      "mutants": [
+        {
+          "id": "613",
+          "file": "src/packs/ng-2026.ts",
+          "line": 195,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-partial-cost.test.ts",
+      "mutants": [
+        {
+          "id": "614",
+          "file": "src/packs/ng-2026.ts",
+          "line": 196,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-partial-cost.stakeout-615.test.ts",
+      "mutants": [
+        {
+          "id": "615",
+          "file": "src/packs/ng-2026.ts",
+          "line": 196,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-partial-cost.stakeout-616.test.ts",
+      "mutants": [
+        {
+          "id": "616",
+          "file": "src/packs/ng-2026.ts",
+          "line": 196,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-counts.stakeout-618.test.ts",
+      "mutants": [
+        {
+          "id": "618",
+          "file": "src/packs/ng-2026.ts",
+          "line": 196,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-cost-counts.stakeout-617.test.ts",
+      "mutants": [
+        {
+          "id": "617",
+          "file": "src/packs/ng-2026.ts",
+          "line": 196,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-counts.stakeout-619.test.ts",
+      "mutants": [
+        {
+          "id": "619",
+          "file": "src/packs/ng-2026.ts",
+          "line": 196,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-unpriced-count.test.ts",
+      "mutants": [
+        {
+          "id": "620",
+          "file": "src/packs/ng-2026.ts",
+          "line": 197,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-unpriced-count.stakeout-622.test.ts",
+      "mutants": [
+        {
+          "id": "622",
+          "file": "src/packs/ng-2026.ts",
+          "line": 197,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-gain-usd.test.ts",
+      "mutants": [
+        {
+          "id": "628",
+          "file": "src/packs/ng-2026.ts",
+          "line": 212,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-gain-usd.stakeout-630.test.ts",
+      "mutants": [
+        {
+          "id": "630",
+          "file": "src/packs/ng-2026.ts",
+          "line": 212,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-citation.test.ts",
+      "mutants": [
+        {
+          "id": "464",
+          "file": "src/packs/ng-2026.ts",
+          "line": 8,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-pack-id.stakeout-473.test.ts",
+      "mutants": [
+        {
+          "id": "473",
+          "file": "src/packs/ng-2026.ts",
+          "line": 25,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-meta.test.ts",
+      "mutants": [
+        {
+          "id": "474",
+          "file": "src/packs/ng-2026.ts",
+          "line": 26,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-home-currency.test.ts",
+      "mutants": [
+        {
+          "id": "479",
+          "file": "src/packs/ng-2026.ts",
+          "line": 30,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.test.ts",
+      "mutants": [
+        {
+          "id": "480",
+          "file": "src/packs/ng-2026.ts",
+          "line": 31,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-481.test.ts",
+      "mutants": [
+        {
+          "id": "481",
+          "file": "src/packs/ng-2026.ts",
+          "line": 32,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-482.test.ts",
+      "mutants": [
+        {
+          "id": "482",
+          "file": "src/packs/ng-2026.ts",
+          "line": 32,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-483.test.ts",
+      "mutants": [
+        {
+          "id": "483",
+          "file": "src/packs/ng-2026.ts",
+          "line": 32,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-485.test.ts",
+      "mutants": [
+        {
+          "id": "485",
+          "file": "src/packs/ng-2026.ts",
+          "line": 33,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-484.test.ts",
+      "mutants": [
+        {
+          "id": "484",
+          "file": "src/packs/ng-2026.ts",
+          "line": 32,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-486.test.ts",
+      "mutants": [
+        {
+          "id": "486",
+          "file": "src/packs/ng-2026.ts",
+          "line": 34,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-487.test.ts",
+      "mutants": [
+        {
+          "id": "487",
+          "file": "src/packs/ng-2026.ts",
+          "line": 35,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rule-sources.test.ts",
+      "mutants": [
+        {
+          "id": "488",
+          "file": "src/packs/ng-2026.ts",
+          "line": 36,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-489.test.ts",
+      "mutants": [
+        {
+          "id": "489",
+          "file": "src/packs/ng-2026.ts",
+          "line": 38,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-490.test.ts",
+      "mutants": [
+        {
+          "id": "490",
+          "file": "src/packs/ng-2026.ts",
+          "line": 39,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-492.test.ts",
+      "mutants": [
+        {
+          "id": "492",
+          "file": "src/packs/ng-2026.ts",
+          "line": 41,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-491.test.ts",
+      "mutants": [
+        {
+          "id": "491",
+          "file": "src/packs/ng-2026.ts",
+          "line": 40,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-493.test.ts",
+      "mutants": [
+        {
+          "id": "493",
+          "file": "src/packs/ng-2026.ts",
+          "line": 43,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-494.test.ts",
+      "mutants": [
+        {
+          "id": "494",
+          "file": "src/packs/ng-2026.ts",
+          "line": 44,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rule-sources.stakeout-496.test.ts",
+      "mutants": [
+        {
+          "id": "496",
+          "file": "src/packs/ng-2026.ts",
+          "line": 46,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-497.test.ts",
+      "mutants": [
+        {
+          "id": "497",
+          "file": "src/packs/ng-2026.ts",
+          "line": 48,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-498.test.ts",
+      "mutants": [
+        {
+          "id": "498",
+          "file": "src/packs/ng-2026.ts",
+          "line": 49,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-499.test.ts",
+      "mutants": [
+        {
+          "id": "499",
+          "file": "src/packs/ng-2026.ts",
+          "line": 50,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-501.test.ts",
+      "mutants": [
+        {
+          "id": "501",
+          "file": "src/packs/ng-2026.ts",
+          "line": 53,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rule-sources.stakeout-500.test.ts",
+      "mutants": [
+        {
+          "id": "500",
+          "file": "src/packs/ng-2026.ts",
+          "line": 51,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-502.test.ts",
+      "mutants": [
+        {
+          "id": "502",
+          "file": "src/packs/ng-2026.ts",
+          "line": 54,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-503.test.ts",
+      "mutants": [
+        {
+          "id": "503",
+          "file": "src/packs/ng-2026.ts",
+          "line": 55,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rule-sources.stakeout-504.test.ts",
+      "mutants": [
+        {
+          "id": "504",
+          "file": "src/packs/ng-2026.ts",
+          "line": 56,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-505.test.ts",
+      "mutants": [
+        {
+          "id": "505",
+          "file": "src/packs/ng-2026.ts",
+          "line": 58,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-506.test.ts",
+      "mutants": [
+        {
+          "id": "506",
+          "file": "src/packs/ng-2026.ts",
+          "line": 59,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-507.test.ts",
+      "mutants": [
+        {
+          "id": "507",
+          "file": "src/packs/ng-2026.ts",
+          "line": 60,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.test.ts",
+      "mutants": [
+        {
+          "id": "508",
+          "file": "src/packs/ng-2026.ts",
+          "line": 61,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-510.test.ts",
+      "mutants": [
+        {
+          "id": "510",
+          "file": "src/packs/ng-2026.ts",
+          "line": 64,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-509.test.ts",
+      "mutants": [
+        {
+          "id": "509",
+          "file": "src/packs/ng-2026.ts",
+          "line": 63,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-511.test.ts",
+      "mutants": [
+        {
+          "id": "511",
+          "file": "src/packs/ng-2026.ts",
+          "line": 65,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.stakeout-512.test.ts",
+      "mutants": [
+        {
+          "id": "512",
+          "file": "src/packs/ng-2026.ts",
+          "line": 67,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-513.test.ts",
+      "mutants": [
+        {
+          "id": "513",
+          "file": "src/packs/ng-2026.ts",
+          "line": 69,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-515.test.ts",
+      "mutants": [
+        {
+          "id": "515",
+          "file": "src/packs/ng-2026.ts",
+          "line": 71,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-rules.stakeout-514.test.ts",
+      "mutants": [
+        {
+          "id": "514",
+          "file": "src/packs/ng-2026.ts",
+          "line": 70,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.stakeout-517.test.ts",
+      "mutants": [
+        {
+          "id": "517",
+          "file": "src/packs/ng-2026.ts",
+          "line": 75,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.stakeout-518.test.ts",
+      "mutants": [
+        {
+          "id": "518",
+          "file": "src/packs/ng-2026.ts",
+          "line": 77,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.stakeout-519.test.ts",
+      "mutants": [
+        {
+          "id": "519",
+          "file": "src/packs/ng-2026.ts",
+          "line": 78,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.stakeout-520.test.ts",
+      "mutants": [
+        {
+          "id": "520",
+          "file": "src/packs/ng-2026.ts",
+          "line": 79,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/ng-2026-sources.stakeout-521.test.ts",
+      "mutants": [
+        {
+          "id": "521",
+          "file": "src/packs/ng-2026.ts",
+          "line": 80,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-year-end.test.ts",
+      "mutants": [
+        {
+          "id": "701",
+          "file": "src/packs/uk-2026.ts",
+          "line": 161,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-year-end.stakeout-702.test.ts",
+      "mutants": [
+        {
+          "id": "702",
+          "file": "src/packs/uk-2026.ts",
+          "line": 161,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-info-mapping.test.ts",
+      "mutants": [
+        {
+          "id": "714",
+          "file": "src/packs/uk-2026.ts",
+          "line": 182,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-opening-proven.test.ts",
+      "mutants": [
+        {
+          "id": "719",
+          "file": "src/packs/uk-2026.ts",
+          "line": 185,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-opening-lots.test.ts",
+      "mutants": [
+        {
+          "id": "726",
+          "file": "src/packs/uk-2026.ts",
+          "line": 190,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unproven.test.ts",
+      "mutants": [
+        {
+          "id": "731",
+          "file": "src/packs/uk-2026.ts",
+          "line": 203,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sales.test.ts",
+      "mutants": [
+        {
+          "id": "740",
+          "file": "src/packs/uk-2026.ts",
+          "line": 210,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sell-side.test.ts",
+      "mutants": [
+        {
+          "id": "741",
+          "file": "src/packs/uk-2026.ts",
+          "line": 213,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-buy-ids.test.ts",
+      "mutants": [
+        {
+          "id": "746",
+          "file": "src/packs/uk-2026.ts",
+          "line": 222,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-income.test.ts",
+      "mutants": [
+        {
+          "id": "749",
+          "file": "src/packs/uk-2026.ts",
+          "line": 230,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-income.stakeout-751.test.ts",
+      "mutants": [
+        {
+          "id": "751",
+          "file": "src/packs/uk-2026.ts",
+          "line": 230,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-own-wallet-move.test.ts",
+      "mutants": [
+        {
+          "id": "762",
+          "file": "src/packs/uk-2026.ts",
+          "line": 262,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-inbound-transfer.test.ts",
+      "mutants": [
+        {
+          "id": "764",
+          "file": "src/packs/uk-2026.ts",
+          "line": 264,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-incoming.test.ts",
+      "mutants": [
+        {
+          "id": "766",
+          "file": "src/packs/uk-2026.ts",
+          "line": 264,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-inbound.test.ts",
+      "mutants": [
+        {
+          "id": "767",
+          "file": "src/packs/uk-2026.ts",
+          "line": 264,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-income.test.ts",
+      "mutants": [
+        {
+          "id": "770",
+          "file": "src/packs/uk-2026.ts",
+          "line": 272,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow.test.ts",
+      "mutants": [
+        {
+          "id": "774",
+          "file": "src/packs/uk-2026.ts",
+          "line": 286,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow.stakeout-775.test.ts",
+      "mutants": [
+        {
+          "id": "775",
+          "file": "src/packs/uk-2026.ts",
+          "line": 290,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow-rules.test.ts",
+      "mutants": [
+        {
+          "id": "776",
+          "file": "src/packs/uk-2026.ts",
+          "line": 290,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.test.ts",
+      "mutants": [
+        {
+          "id": "787",
+          "file": "src/packs/uk-2026.ts",
+          "line": 303,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-no-holding.test.ts",
+      "mutants": [
+        {
+          "id": "789",
+          "file": "src/packs/uk-2026.ts",
+          "line": 305,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-disposal-rules.test.ts",
+      "mutants": [
+        {
+          "id": "788",
+          "file": "src/packs/uk-2026.ts",
+          "line": 304,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-rules.test.ts",
+      "mutants": [
+        {
+          "id": "791",
+          "file": "src/packs/uk-2026.ts",
+          "line": 305,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-no-holding.stakeout-794.test.ts",
+      "mutants": [
+        {
+          "id": "794",
+          "file": "src/packs/uk-2026.ts",
+          "line": 305,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-796.test.ts",
+      "mutants": [
+        {
+          "id": "796",
+          "file": "src/packs/uk-2026.ts",
+          "line": 306,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.test.ts",
+      "mutants": [
+        {
+          "id": "802",
+          "file": "src/packs/uk-2026.ts",
+          "line": 317,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-status.test.ts",
+      "mutants": [
+        {
+          "id": "801",
+          "file": "src/packs/uk-2026.ts",
+          "line": 317,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-803.test.ts",
+      "mutants": [
+        {
+          "id": "803",
+          "file": "src/packs/uk-2026.ts",
+          "line": 317,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-status.stakeout-805.test.ts",
+      "mutants": [
+        {
+          "id": "805",
+          "file": "src/packs/uk-2026.ts",
+          "line": 317,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-806.test.ts",
+      "mutants": [
+        {
+          "id": "806",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-807.test.ts",
+      "mutants": [
+        {
+          "id": "807",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-808.test.ts",
+      "mutants": [
+        {
+          "id": "808",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow-rules.stakeout-809.test.ts",
+      "mutants": [
+        {
+          "id": "809",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow-rules.stakeout-810.test.ts",
+      "mutants": [
+        {
+          "id": "810",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow-rules.stakeout-812.test.ts",
+      "mutants": [
+        {
+          "id": "812",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-outflow-rules.test.ts",
+      "mutants": [
+        {
+          "id": "811",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow-rules.stakeout-813.test.ts",
+      "mutants": [
+        {
+          "id": "813",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-outflow-rules.stakeout-814.test.ts",
+      "mutants": [
+        {
+          "id": "814",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-outflow-rules.stakeout-815.test.ts",
+      "mutants": [
+        {
+          "id": "815",
+          "file": "src/packs/uk-2026.ts",
+          "line": 318,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-821.test.ts",
+      "mutants": [
+        {
+          "id": "821",
+          "file": "src/packs/uk-2026.ts",
+          "line": 323,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-823.test.ts",
+      "mutants": [
+        {
+          "id": "823",
+          "file": "src/packs/uk-2026.ts",
+          "line": 323,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-totals.test.ts",
+      "mutants": [
+        {
+          "id": "827",
+          "file": "src/packs/uk-2026.ts",
+          "line": 324,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-totals.stakeout-830.test.ts",
+      "mutants": [
+        {
+          "id": "830",
+          "file": "src/packs/uk-2026.ts",
+          "line": 325,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-pack.test.ts",
+      "mutants": [
+        {
+          "id": "834",
+          "file": "src/packs/uk-2026.ts",
+          "line": 342,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-counts.test.ts",
+      "mutants": [
+        {
+          "id": "835",
+          "file": "src/packs/uk-2026.ts",
+          "line": 347,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-unknown-cost.test.ts",
+      "mutants": [
+        {
+          "id": "837",
+          "file": "src/packs/uk-2026.ts",
+          "line": 349,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-counts.stakeout-836.test.ts",
+      "mutants": [
+        {
+          "id": "836",
+          "file": "src/packs/uk-2026.ts",
+          "line": 349,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-counts.test.ts",
+      "mutants": [
+        {
+          "id": "838",
+          "file": "src/packs/uk-2026.ts",
+          "line": 349,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-cost-counts.test.ts",
+      "mutants": [
+        {
+          "id": "839",
+          "file": "src/packs/uk-2026.ts",
+          "line": 349,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unknown-cost.test.ts",
+      "mutants": [
+        {
+          "id": "840",
+          "file": "src/packs/uk-2026.ts",
+          "line": 349,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-counts.stakeout-841.test.ts",
+      "mutants": [
+        {
+          "id": "841",
+          "file": "src/packs/uk-2026.ts",
+          "line": 349,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-counts.stakeout-842.test.ts",
+      "mutants": [
+        {
+          "id": "842",
+          "file": "src/packs/uk-2026.ts",
+          "line": 350,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-partial-cost.test.ts",
+      "mutants": [
+        {
+          "id": "844",
+          "file": "src/packs/uk-2026.ts",
+          "line": 350,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-partial-cost.test.ts",
+      "mutants": [
+        {
+          "id": "843",
+          "file": "src/packs/uk-2026.ts",
+          "line": 350,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-partial-cost.stakeout-845.test.ts",
+      "mutants": [
+        {
+          "id": "845",
+          "file": "src/packs/uk-2026.ts",
+          "line": 350,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-cost-status.test.ts",
+      "mutants": [
+        {
+          "id": "846",
+          "file": "src/packs/uk-2026.ts",
+          "line": 350,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-partial-cost.stakeout-847.test.ts",
+      "mutants": [
+        {
+          "id": "847",
+          "file": "src/packs/uk-2026.ts",
+          "line": 350,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-848.test.ts",
+      "mutants": [
+        {
+          "id": "848",
+          "file": "src/packs/uk-2026.ts",
+          "line": 351,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-849.test.ts",
+      "mutants": [
+        {
+          "id": "849",
+          "file": "src/packs/uk-2026.ts",
+          "line": 351,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-850.test.ts",
+      "mutants": [
+        {
+          "id": "850",
+          "file": "src/packs/uk-2026.ts",
+          "line": 351,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-851.test.ts",
+      "mutants": [
+        {
+          "id": "851",
+          "file": "src/packs/uk-2026.ts",
+          "line": 351,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-853.test.ts",
+      "mutants": [
+        {
+          "id": "853",
+          "file": "src/packs/uk-2026.ts",
+          "line": 351,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-unpriced.stakeout-852.test.ts",
+      "mutants": [
+        {
+          "id": "852",
+          "file": "src/packs/uk-2026.ts",
+          "line": 351,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-income.stakeout-855.test.ts",
+      "mutants": [
+        {
+          "id": "855",
+          "file": "src/packs/uk-2026.ts",
+          "line": 365,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-income.stakeout-856.test.ts",
+      "mutants": [
+        {
+          "id": "856",
+          "file": "src/packs/uk-2026.ts",
+          "line": 365,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-income.stakeout-860.test.ts",
+      "mutants": [
+        {
+          "id": "860",
+          "file": "src/packs/uk-2026.ts",
+          "line": 365,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-citation.test.ts",
+      "mutants": [
+        {
+          "id": "633",
+          "file": "src/packs/uk-2026.ts",
+          "line": 8,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-pack-id.test.ts",
+      "mutants": [
+        {
+          "id": "636",
+          "file": "src/packs/uk-2026.ts",
+          "line": 20,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-meta.test.ts",
+      "mutants": [
+        {
+          "id": "637",
+          "file": "src/packs/uk-2026.ts",
+          "line": 21,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-pack-meta.test.ts",
+      "mutants": [
+        {
+          "id": "638",
+          "file": "src/packs/uk-2026.ts",
+          "line": 22,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-home-currency.test.ts",
+      "mutants": [
+        {
+          "id": "642",
+          "file": "src/packs/uk-2026.ts",
+          "line": 25,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-643.test.ts",
+      "mutants": [
+        {
+          "id": "643",
+          "file": "src/packs/uk-2026.ts",
+          "line": 26,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-645.test.ts",
+      "mutants": [
+        {
+          "id": "645",
+          "file": "src/packs/uk-2026.ts",
+          "line": 28,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-text.test.ts",
+      "mutants": [
+        {
+          "id": "646",
+          "file": "src/packs/uk-2026.ts",
+          "line": 29,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-ids.test.ts",
+      "mutants": [
+        {
+          "id": "650",
+          "file": "src/packs/uk-2026.ts",
+          "line": 34,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.test.ts",
+      "mutants": [
+        {
+          "id": "652",
+          "file": "src/packs/uk-2026.ts",
+          "line": 36,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-ids.stakeout-655.test.ts",
+      "mutants": [
+        {
+          "id": "655",
+          "file": "src/packs/uk-2026.ts",
+          "line": 40,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-656.test.ts",
+      "mutants": [
+        {
+          "id": "656",
+          "file": "src/packs/uk-2026.ts",
+          "line": 41,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-657.test.ts",
+      "mutants": [
+        {
+          "id": "657",
+          "file": "src/packs/uk-2026.ts",
+          "line": 42,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-ids.stakeout-660.test.ts",
+      "mutants": [
+        {
+          "id": "660",
+          "file": "src/packs/uk-2026.ts",
+          "line": 46,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-661.test.ts",
+      "mutants": [
+        {
+          "id": "661",
+          "file": "src/packs/uk-2026.ts",
+          "line": 47,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-ids.stakeout-665.test.ts",
+      "mutants": [
+        {
+          "id": "665",
+          "file": "src/packs/uk-2026.ts",
+          "line": 52,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-666.test.ts",
+      "mutants": [
+        {
+          "id": "666",
+          "file": "src/packs/uk-2026.ts",
+          "line": 53,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-sources.test.ts",
+      "mutants": [
+        {
+          "id": "667",
+          "file": "src/packs/uk-2026.ts",
+          "line": 54,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-ids.stakeout-670.test.ts",
+      "mutants": [
+        {
+          "id": "670",
+          "file": "src/packs/uk-2026.ts",
+          "line": 58,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-671.test.ts",
+      "mutants": [
+        {
+          "id": "671",
+          "file": "src/packs/uk-2026.ts",
+          "line": 59,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-citations.test.ts",
+      "mutants": [
+        {
+          "id": "672",
+          "file": "src/packs/uk-2026.ts",
+          "line": 60,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-676.test.ts",
+      "mutants": [
+        {
+          "id": "676",
+          "file": "src/packs/uk-2026.ts",
+          "line": 65,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-675.test.ts",
+      "mutants": [
+        {
+          "id": "675",
+          "file": "src/packs/uk-2026.ts",
+          "line": 64,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-677.test.ts",
+      "mutants": [
+        {
+          "id": "677",
+          "file": "src/packs/uk-2026.ts",
+          "line": 66,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-ids.stakeout-680.test.ts",
+      "mutants": [
+        {
+          "id": "680",
+          "file": "src/packs/uk-2026.ts",
+          "line": 70,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rule-text.stakeout-681.test.ts",
+      "mutants": [
+        {
+          "id": "681",
+          "file": "src/packs/uk-2026.ts",
+          "line": 71,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-citations.stakeout-682.test.ts",
+      "mutants": [
+        {
+          "id": "682",
+          "file": "src/packs/uk-2026.ts",
+          "line": 72,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-rules.stakeout-685.test.ts",
+      "mutants": [
+        {
+          "id": "685",
+          "file": "src/packs/uk-2026.ts",
+          "line": 76,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-notes.test.ts",
+      "mutants": [
+        {
+          "id": "686",
+          "file": "src/packs/uk-2026.ts",
+          "line": 77,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-687.test.ts",
+      "mutants": [
+        {
+          "id": "687",
+          "file": "src/packs/uk-2026.ts",
+          "line": 78,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-689.test.ts",
+      "mutants": [
+        {
+          "id": "689",
+          "file": "src/packs/uk-2026.ts",
+          "line": 82,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-690.test.ts",
+      "mutants": [
+        {
+          "id": "690",
+          "file": "src/packs/uk-2026.ts",
+          "line": 83,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-691.test.ts",
+      "mutants": [
+        {
+          "id": "691",
+          "file": "src/packs/uk-2026.ts",
+          "line": 84,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-692.test.ts",
+      "mutants": [
+        {
+          "id": "692",
+          "file": "src/packs/uk-2026.ts",
+          "line": 85,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-2026-sources.stakeout-693.test.ts",
+      "mutants": [
+        {
+          "id": "693",
+          "file": "src/packs/uk-2026.ts",
+          "line": 86,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-nonpositive.test.ts",
+      "mutants": [
+        {
+          "id": "867",
+          "file": "src/packs/uk-match.ts",
+          "line": 91,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-pools.test.ts",
+      "mutants": [
+        {
+          "id": "877",
+          "file": "src/packs/uk-match.ts",
+          "line": 101,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-pool-symbol.test.ts",
+      "mutants": [
+        {
+          "id": "881",
+          "file": "src/packs/uk-match.ts",
+          "line": 101,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.test.ts",
+      "mutants": [
+        {
+          "id": "885",
+          "file": "src/packs/uk-match.ts",
+          "line": 103,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-886.test.ts",
+      "mutants": [
+        {
+          "id": "886",
+          "file": "src/packs/uk-match.ts",
+          "line": 103,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-887.test.ts",
+      "mutants": [
+        {
+          "id": "887",
+          "file": "src/packs/uk-match.ts",
+          "line": 103,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-888.test.ts",
+      "mutants": [
+        {
+          "id": "888",
+          "file": "src/packs/uk-match.ts",
+          "line": 103,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-890.test.ts",
+      "mutants": [
+        {
+          "id": "890",
+          "file": "src/packs/uk-match.ts",
+          "line": 103,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-889.test.ts",
+      "mutants": [
+        {
+          "id": "889",
+          "file": "src/packs/uk-match.ts",
+          "line": 103,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-917.test.ts",
+      "mutants": [
+        {
+          "id": "917",
+          "file": "src/packs/uk-match.ts",
+          "line": 129,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-sell-order.test.ts",
+      "mutants": [
+        {
+          "id": "919",
+          "file": "src/packs/uk-match.ts",
+          "line": 129,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-sell-order.stakeout-921.test.ts",
+      "mutants": [
+        {
+          "id": "921",
+          "file": "src/packs/uk-match.ts",
+          "line": 129,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-reverse-order.test.ts",
+      "mutants": [
+        {
+          "id": "925",
+          "file": "src/packs/uk-match.ts",
+          "line": 130,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-order.stakeout-927.test.ts",
+      "mutants": [
+        {
+          "id": "927",
+          "file": "src/packs/uk-match.ts",
+          "line": 130,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-zero-part.test.ts",
+      "mutants": [
+        {
+          "id": "935",
+          "file": "src/packs/uk-match.ts",
+          "line": 134,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-dust.test.ts",
+      "mutants": [
+        {
+          "id": "945",
+          "file": "src/packs/uk-match.ts",
+          "line": 149,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-window.test.ts",
+      "mutants": [
+        {
+          "id": "954",
+          "file": "src/packs/uk-match.ts",
+          "line": 152,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-window.stakeout-953.test.ts",
+      "mutants": [
+        {
+          "id": "953",
+          "file": "src/packs/uk-match.ts",
+          "line": 152,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-pool-order.test.ts",
+      "mutants": [
+        {
+          "id": "960",
+          "file": "src/packs/uk-match.ts",
+          "line": 162,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-empty-pool.test.ts",
+      "mutants": [
+        {
+          "id": "973",
+          "file": "src/packs/uk-match.ts",
+          "line": 175,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/uk-match-unknown-proceeds.test.ts",
+      "mutants": [
+        {
+          "id": "996",
+          "file": "src/packs/uk-match.ts",
+          "line": 208,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-window.test.ts",
+      "mutants": [
+        {
+          "id": "1067",
+          "file": "src/packs/za-2027.ts",
+          "line": 130,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-year-start.test.ts",
+      "mutants": [
+        {
+          "id": "1068",
+          "file": "src/packs/za-2027.ts",
+          "line": 130,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.test.ts",
+      "mutants": [
+        {
+          "id": "1080",
+          "file": "src/packs/za-2027.ts",
+          "line": 146,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1082.test.ts",
+      "mutants": [
+        {
+          "id": "1082",
+          "file": "src/packs/za-2027.ts",
+          "line": 146,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1081.test.ts",
+      "mutants": [
+        {
+          "id": "1081",
+          "file": "src/packs/za-2027.ts",
+          "line": 146,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1083.test.ts",
+      "mutants": [
+        {
+          "id": "1083",
+          "file": "src/packs/za-2027.ts",
+          "line": 146,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-own-move.test.ts",
+      "mutants": [
+        {
+          "id": "1084",
+          "file": "src/packs/za-2027.ts",
+          "line": 147,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-own-move.stakeout-1085.test.ts",
+      "mutants": [
+        {
+          "id": "1085",
+          "file": "src/packs/za-2027.ts",
+          "line": 147,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1088.test.ts",
+      "mutants": [
+        {
+          "id": "1088",
+          "file": "src/packs/za-2027.ts",
+          "line": 148,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1090.test.ts",
+      "mutants": [
+        {
+          "id": "1090",
+          "file": "src/packs/za-2027.ts",
+          "line": 148,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1089.test.ts",
+      "mutants": [
+        {
+          "id": "1089",
+          "file": "src/packs/za-2027.ts",
+          "line": 148,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-nil-rule.test.ts",
+      "mutants": [
+        {
+          "id": "1091",
+          "file": "src/packs/za-2027.ts",
+          "line": 148,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.test.ts",
+      "mutants": [
+        {
+          "id": "1097",
+          "file": "src/packs/za-2027.ts",
+          "line": 152,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1099.test.ts",
+      "mutants": [
+        {
+          "id": "1099",
+          "file": "src/packs/za-2027.ts",
+          "line": 153,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1100.test.ts",
+      "mutants": [
+        {
+          "id": "1100",
+          "file": "src/packs/za-2027.ts",
+          "line": 153,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1101.test.ts",
+      "mutants": [
+        {
+          "id": "1101",
+          "file": "src/packs/za-2027.ts",
+          "line": 153,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1104.test.ts",
+      "mutants": [
+        {
+          "id": "1104",
+          "file": "src/packs/za-2027.ts",
+          "line": 157,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-row-status.test.ts",
+      "mutants": [
+        {
+          "id": "1103",
+          "file": "src/packs/za-2027.ts",
+          "line": 153,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1106.test.ts",
+      "mutants": [
+        {
+          "id": "1106",
+          "file": "src/packs/za-2027.ts",
+          "line": 157,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-pack.test.ts",
+      "mutants": [
+        {
+          "id": "1118",
+          "file": "src/packs/za-2027.ts",
+          "line": 175,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-cost-status.test.ts",
+      "mutants": [
+        {
+          "id": "1120",
+          "file": "src/packs/za-2027.ts",
+          "line": 180,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-counts.test.ts",
+      "mutants": [
+        {
+          "id": "1119",
+          "file": "src/packs/za-2027.ts",
+          "line": 178,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-cost-status.stakeout-1121.test.ts",
+      "mutants": [
+        {
+          "id": "1121",
+          "file": "src/packs/za-2027.ts",
+          "line": 180,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-cost-counts.test.ts",
+      "mutants": [
+        {
+          "id": "1122",
+          "file": "src/packs/za-2027.ts",
+          "line": 180,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unknown-cost.test.ts",
+      "mutants": [
+        {
+          "id": "1123",
+          "file": "src/packs/za-2027.ts",
+          "line": 180,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-cost-status.stakeout-1124.test.ts",
+      "mutants": [
+        {
+          "id": "1124",
+          "file": "src/packs/za-2027.ts",
+          "line": 180,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-partial-cost.test.ts",
+      "mutants": [
+        {
+          "id": "1126",
+          "file": "src/packs/za-2027.ts",
+          "line": 181,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unknown-cost.stakeout-1125.test.ts",
+      "mutants": [
+        {
+          "id": "1125",
+          "file": "src/packs/za-2027.ts",
+          "line": 180,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-partial-cost.stakeout-1127.test.ts",
+      "mutants": [
+        {
+          "id": "1127",
+          "file": "src/packs/za-2027.ts",
+          "line": 181,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-counts.stakeout-1128.test.ts",
+      "mutants": [
+        {
+          "id": "1128",
+          "file": "src/packs/za-2027.ts",
+          "line": 181,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-partial-count.test.ts",
+      "mutants": [
+        {
+          "id": "1129",
+          "file": "src/packs/za-2027.ts",
+          "line": 181,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-cost-status.stakeout-1130.test.ts",
+      "mutants": [
+        {
+          "id": "1130",
+          "file": "src/packs/za-2027.ts",
+          "line": 181,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-cost-status.stakeout-1131.test.ts",
+      "mutants": [
+        {
+          "id": "1131",
+          "file": "src/packs/za-2027.ts",
+          "line": 181,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1132.test.ts",
+      "mutants": [
+        {
+          "id": "1132",
+          "file": "src/packs/za-2027.ts",
+          "line": 182,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1134.test.ts",
+      "mutants": [
+        {
+          "id": "1134",
+          "file": "src/packs/za-2027.ts",
+          "line": 182,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1133.test.ts",
+      "mutants": [
+        {
+          "id": "1133",
+          "file": "src/packs/za-2027.ts",
+          "line": 182,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1135.test.ts",
+      "mutants": [
+        {
+          "id": "1135",
+          "file": "src/packs/za-2027.ts",
+          "line": 182,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1136.test.ts",
+      "mutants": [
+        {
+          "id": "1136",
+          "file": "src/packs/za-2027.ts",
+          "line": 182,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1137.test.ts",
+      "mutants": [
+        {
+          "id": "1137",
+          "file": "src/packs/za-2027.ts",
+          "line": 182,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1139.test.ts",
+      "mutants": [
+        {
+          "id": "1139",
+          "file": "src/packs/za-2027.ts",
+          "line": 185,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-gain-usd.test.ts",
+      "mutants": [
+        {
+          "id": "1140",
+          "file": "src/packs/za-2027.ts",
+          "line": 185,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-unpriced.stakeout-1141.test.ts",
+      "mutants": [
+        {
+          "id": "1141",
+          "file": "src/packs/za-2027.ts",
+          "line": 185,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-gain-totals.test.ts",
+      "mutants": [
+        {
+          "id": "1143",
+          "file": "src/packs/za-2027.ts",
+          "line": 185,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-totals.test.ts",
+      "mutants": [
+        {
+          "id": "1142",
+          "file": "src/packs/za-2027.ts",
+          "line": 185,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/za-usd-rate.test.ts",
+      "mutants": [
+        {
+          "id": "1013",
+          "file": "src/packs/za-2027.ts",
+          "line": 32,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-usd-rate.stakeout-1014.test.ts",
+      "mutants": [
+        {
+          "id": "1014",
+          "file": "src/packs/za-2027.ts",
+          "line": 33,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-pack-meta.test.ts",
+      "mutants": [
+        {
+          "id": "1016",
+          "file": "src/packs/za-2027.ts",
+          "line": 37,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-country.test.ts",
+      "mutants": [
+        {
+          "id": "1017",
+          "file": "src/packs/za-2027.ts",
+          "line": 38,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-tax-year.test.ts",
+      "mutants": [
+        {
+          "id": "1020",
+          "file": "src/packs/za-2027.ts",
+          "line": 40,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-home-currency.test.ts",
+      "mutants": [
+        {
+          "id": "1022",
+          "file": "src/packs/za-2027.ts",
+          "line": 42,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1023.test.ts",
+      "mutants": [
+        {
+          "id": "1023",
+          "file": "src/packs/za-2027.ts",
+          "line": 43,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rule-ids.test.ts",
+      "mutants": [
+        {
+          "id": "1025",
+          "file": "src/packs/za-2027.ts",
+          "line": 45,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1026.test.ts",
+      "mutants": [
+        {
+          "id": "1026",
+          "file": "src/packs/za-2027.ts",
+          "line": 46,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-sources.test.ts",
+      "mutants": [
+        {
+          "id": "1027",
+          "file": "src/packs/za-2027.ts",
+          "line": 47,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1030.test.ts",
+      "mutants": [
+        {
+          "id": "1030",
+          "file": "src/packs/za-2027.ts",
+          "line": 51,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1031.test.ts",
+      "mutants": [
+        {
+          "id": "1031",
+          "file": "src/packs/za-2027.ts",
+          "line": 52,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-sources.stakeout-1032.test.ts",
+      "mutants": [
+        {
+          "id": "1032",
+          "file": "src/packs/za-2027.ts",
+          "line": 54,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-pack.stakeout-1035.test.ts",
+      "mutants": [
+        {
+          "id": "1035",
+          "file": "src/packs/za-2027.ts",
+          "line": 59,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1034.test.ts",
+      "mutants": [
+        {
+          "id": "1034",
+          "file": "src/packs/za-2027.ts",
+          "line": 58,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-sources.stakeout-1036.test.ts",
+      "mutants": [
+        {
+          "id": "1036",
+          "file": "src/packs/za-2027.ts",
+          "line": 60,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1039.test.ts",
+      "mutants": [
+        {
+          "id": "1039",
+          "file": "src/packs/za-2027.ts",
+          "line": 64,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1040.test.ts",
+      "mutants": [
+        {
+          "id": "1040",
+          "file": "src/packs/za-2027.ts",
+          "line": 65,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-sources.stakeout-1041.test.ts",
+      "mutants": [
+        {
+          "id": "1041",
+          "file": "src/packs/za-2027.ts",
+          "line": 66,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-rules.stakeout-1043.test.ts",
+      "mutants": [
+        {
+          "id": "1043",
+          "file": "src/packs/za-2027.ts",
+          "line": 70,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-capital-rule.test.ts",
+      "mutants": [
+        {
+          "id": "1044",
+          "file": "src/packs/za-2027.ts",
+          "line": 71,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/za-2027-sources.stakeout-1045.test.ts",
+      "mutants": [
+        {
+          "id": "1045",
+          "file": "src/packs/za-2027.ts",
+          "line": 72,
+          "mutator": "StringLiteral"
+        }
+      ]
+    }
+  ],
+  "dropped": [],
+  "dryRun": false,
+  "movedFrom": "/root/owo/packages/core",
+  "commit": "50da3503d736e3bf5a9261123f195939ca4c224a"
+}
