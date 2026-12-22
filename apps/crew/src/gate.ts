@@ -15,6 +15,7 @@ import { isDeepStrictEqual } from "node:util";
 import {
   commandArgv,
   LEDGER_FILE,
+  lastLines,
   type MutantJudged,
   openLedger,
   readReport,
@@ -78,8 +79,20 @@ export interface GateOptions {
 export type GateResult = GateRecord & {
   /** The folder the night ran in, when it was gated somewhere else with `movedFrom`. */
   movedFrom?: string;
+  /** The config's `checkCommands` as they ran on the commit; absent when there were none to run. */
+  checks?: GateCheck[];
+  /** Set when a check failed, so nothing was pushed. */
+  status?: "checks_failed";
 };
 
+export interface GateCheck {
+  command: string;
+  ok: boolean;
+  /** Null when the command could not be run or was killed. */
+  exitCode: number | null;
+}
+
+const CHECK_OUTPUT_LINES = 20;
 const SONAR_POLL_MS = 30_000;
 const SONAR_LIMIT_MS = 15 * 60_000;
 
@@ -267,7 +280,7 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 const where = (mutant: GateMutant) => `${mutant.file}:${mutant.line} ${mutant.mutator}`;
 const cell = (text: string) => text.replace(/\s+/g, " ").replace(/\|/g, "\\|").replace(/</g, "&lt;");
 
-function prBody(report: NightReport, record: GateRecord, reportUrl: string | undefined): string {
+function prBody(report: NightReport, record: GateResult, reportUrl: string | undefined): string {
   const caught = record.added.reduce((sum, test) => sum + test.mutants.length, 0);
   // Projected from the tests committed here, which can be fewer than the night kept.
   const after = report.total === 0 ? 0 : Math.round(((report.killed + caught) / report.total) * 1000) / 10;
@@ -282,6 +295,9 @@ function prBody(report: NightReport, record: GateRecord, reportUrl: string | und
     "",
     `Refused: ${report.atLarge.length}. Harmless: ${report.harmless.length}.`,
     ...(record.dropped.length === 0 ? [] : [`Kept tests left out: ${record.dropped.length}.`]),
+    ...(record.checks
+      ? ["", ...record.checks.map(({ command }) => `Checks run before opening: ${command} ✓`)]
+      : []),
     ...(reportUrl ? ["", `Report: ${reportUrl}`] : []),
     "",
     "Opened by Stakeout's Gatekeeper. It never merges: a person decides.",
@@ -292,6 +308,28 @@ function prBody(report: NightReport, record: GateRecord, reportUrl: string | und
 /** A command as a person can paste it into a POSIX shell. */
 const shellLine = (argv: string[]) =>
   argv.map((arg) => (/^[\w./:=-]+$/.test(arg) ? arg : `'${arg.replaceAll("'", "'\\''")}'`)).join(" ");
+
+/** Runs every check, so one night's log shows all that is wrong, and logs those that fail. */
+function runChecks(
+  commands: { command: string; argv: string[] }[],
+  cwd: string,
+  run: CommandRunner,
+  log: (line: string) => void,
+): GateCheck[] {
+  return commands.map(({ command, argv }) => {
+    const result = run(argv, cwd);
+    const ok = !result.error && result.status === 0;
+    const exitCode = result.error ? null : result.status;
+    if (!ok) {
+      const output = [result.stdout, result.stderr, result.error?.message ?? ""]
+        .filter((text) => text !== "")
+        .map((text) => text.replace(/\r?\n$/, ""))
+        .join("\n");
+      log(`checks failed: ${command} (exit ${exitCode})\n${lastLines(output, CHECK_OUTPUT_LINES)}`);
+    }
+    return { command, ok, exitCode };
+  });
+}
 
 /** Polls SonarQube until the gate of the pull request is OK or ERROR, for up to 15 minutes. */
 async function sonarStatus(key: string, pr: string, options: GateOptions): Promise<GateSonar> {
@@ -352,6 +390,7 @@ function sonarComment(sonar: GateSonar): string {
 /**
  * Commits a night's kept tests on `stakeout/<night>`, pushes it and opens a pull request.
  * Returns the record written to `gate.json`, or undefined when the night kept no test.
+ * Throws, after writing `gate.json` and before pushing, when one of the config's checks fails.
  */
 export async function runGate(options: GateOptions): Promise<GateResult | undefined> {
   const { night, movedFrom, dryRun = false, run = runArgv, env = process.env, log = () => {} } = options;
@@ -382,6 +421,8 @@ export async function runGate(options: GateOptions): Promise<GateResult | undefi
   }
   const target = realpathSync(resolved);
   const { config } = loadConfig(target);
+  // Split before anything is written, so a command that cannot be split changes nothing.
+  const checks = (config.checkCommands ?? []).map((command) => ({ command, argv: commandArgv(command) }));
 
   const gitIn = (cwd: string, ...args: string[]) => {
     const result = run(["git", "--literal-pathspecs", ...args], cwd);
@@ -473,6 +514,10 @@ export async function runGate(options: GateOptions): Promise<GateResult | undefi
       // Naming the paths leaves anything else that is staged, such as the Stryker setup, out.
       git("commit", "-m", subject, "-m", body, "--", ...paths);
       record.commit = git("rev-parse", "HEAD").trim();
+      // Here, while the branch is still checked out.
+      if (checks.length > 0) {
+        record.checks = runChecks(checks, target, run, log);
+      }
     }
   } finally {
     if (record.commit === undefined) {
@@ -495,8 +540,18 @@ export async function runGate(options: GateOptions): Promise<GateResult | undefi
     log(`${record.stopped}: nothing committed or pushed`);
     return record;
   }
+  const failedChecks = record.checks?.filter((check) => !check.ok) ?? [];
+  if (failedChecks.length > 0) {
+    record.status = "checks_failed";
+  }
   writeGate(nightDir, record);
   log(`committed ${count(written.size, "test")} on ${branch}`);
+  if (failedChecks.length > 0) {
+    // Thrown so that the command exits non-zero.
+    throw new Error(
+      `${count(failedChecks.length, "check")} failed: nothing pushed, no pull request. The commit is on ${branch}`,
+    );
+  }
   if (dryRun) {
     log("dry run: not pushed, no pull request");
     return record;

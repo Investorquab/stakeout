@@ -64,7 +64,7 @@ apps/crew/node_modules/.bin/tsx apps/crew/src/index.ts night --target fixtures/s
 
 1. Copy `.env.example` to `.env` and fill it: an OpenAI-compatible endpoint and key for the models (`NOUS_BASE_URL`, `NOUS_API_KEY`), the triage, writer and report model names, `STAKEOUT_BUDGET_USD`, optionally `DISCORD_WEBHOOK_URL`.
 2. Install Tirion and point it at the same endpoint.
-3. Add a `stakeout.config.json` to the target (test commands, test globs, Stryker command; `workspaceRoot` for a package inside a monorepo). `deploy/setup-target.sh` writes it, plus Stryker's config, for each package.
+3. Add a `stakeout.config.json` to the target (test commands, test globs, Stryker command; `workspaceRoot` for a package inside a monorepo; optionally `checkCommands`, such as `["pnpm exec tsc --noEmit"]`, which the Gatekeeper runs there and which must all pass before it pushes). `deploy/setup-target.sh` writes it, plus Stryker's config, for each package.
 4. Run `stakeout night --target <dir>`, or on a server use `deploy/night.sh` under the systemd unit in `deploy/`, which brings the night back after a crash or a reboot. See [`deploy/README.md`](deploy/README.md).
 5. In the morning: `stakeout gate --night <id> --target <dir>` opens the PR (`--dry-run` stops before pushing).
 

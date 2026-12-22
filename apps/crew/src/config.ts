@@ -23,6 +23,8 @@ export interface CrewConfig {
    * such as `"../.."` for a package of a monorepo that needs files from its root.
    */
   workspaceRoot: string;
+  /** Commands the Gatekeeper runs in the target before it pushes; all must pass. */
+  checkCommands?: string[];
   tests: {
     /** Runs one test file; `{file}` becomes its path. */
     fileCommand: string;
@@ -166,6 +168,18 @@ function stringsOr(json: Json, key: string, where: string, fallback: string[], n
   return value as string[];
 }
 
+/** Left out when unset, so the config hash of a night that was started without it stays the same. */
+function checkCommandsOf(json: Json): Pick<CrewConfig, "checkCommands"> {
+  const value = json.checkCommands;
+  if (value === undefined) {
+    return {};
+  }
+  if (!Array.isArray(value) || value.some((item) => typeof item !== "string" || item.trim() === "")) {
+    problem("checkCommands", "must be an array of non-empty strings");
+  }
+  return { checkCommands: value as string[] };
+}
+
 function positiveOr(json: Json, key: string, where: string, fallback: number): number {
   const value = json[key];
   if (value === undefined) {
@@ -222,6 +236,7 @@ export function parseConfig(json: unknown): CrewConfig {
   }
   return {
     workspaceRoot: stringOr(json, "workspaceRoot", "", defaults.workspaceRoot),
+    ...checkCommandsOf(json),
     tests: {
       fileCommand: stringOr(tests, "fileCommand", "tests", defaults.tests.fileCommand),
       suiteCommand: stringOr(tests, "suiteCommand", "tests", defaults.tests.suiteCommand),

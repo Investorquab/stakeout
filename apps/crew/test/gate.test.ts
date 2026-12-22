@@ -297,6 +297,60 @@ describe("the gatekeeper", () => {
     expect(record).toMatchObject({ prUrl: PR, sonar: { status: "ERROR" } });
   });
 
+  const configure = (target: string, checkCommands: string[]) =>
+    writeFileSync(path.join(target, "stakeout.config.json"), JSON.stringify({ checkCommands }));
+
+  it("opens the pull request when the checks pass, and lists them in it", TIMEOUT, async () => {
+    const { root, target, nightDir, options } = setup([["test/a.test.js", passing("a")]]);
+    const origin = addOrigin(root, target);
+    // Passes only in the package folder, with the kept test there.
+    const checks = [`node -e "require('node:fs').readFileSync('test/a.test.js')"`, "node --version"];
+    configure(target, checks);
+    const gh = fakeGh();
+
+    const record = await runGate({ ...options, run: gh.run });
+
+    expect(git(origin, "rev-parse", "stakeout/n1")).toBe(record?.commit);
+    expect(record?.prUrl).toBe(PR);
+    expect(record?.checks).toEqual(checks.map((command) => ({ command, ok: true, exitCode: 0 })));
+    expect(record?.status).toBeUndefined();
+    expect(JSON.parse(readFileSync(path.join(nightDir, "gate.json"), "utf8"))).toEqual(record);
+    const body = readFileSync(path.join(nightDir, "pr-body.md"), "utf8");
+    for (const command of checks) {
+      expect(body).toContain(`Checks run before opening: ${command} ✓`);
+    }
+  });
+
+  it("pushes nothing when a check fails, and keeps the commit, on a dry run too", TIMEOUT, async () => {
+    const failingCheck = `node -e "for (let i = 1; i <= 30; i++) console.log('line ' + i); process.exit(2)"`;
+    for (const dryRun of [false, true]) {
+      const { root, target, nightDir, options } = setup([["test/a.test.js", passing("a")]]);
+      const origin = addOrigin(root, target);
+      configure(target, [failingCheck, "node --version"]);
+      const gh = fakeGh();
+      const lines: string[] = [];
+
+      const gated = runGate({ ...options, dryRun, run: gh.run, log: (line) => lines.push(line) });
+
+      await expect(gated).rejects.toThrow("1 check failed: nothing pushed");
+      expect(gh.calls).toEqual([]);
+      expect(git(origin, "branch", "--list", "stakeout/*")).toBe("");
+      expect(committed(target)).toEqual(["test/a.test.js"]);
+      expect(git(target, "branch", "--show-current")).toBe("main");
+      const gate = JSON.parse(readFileSync(path.join(nightDir, "gate.json"), "utf8"));
+      expect(gate).toMatchObject({
+        status: "checks_failed",
+        commit: git(target, "rev-parse", "stakeout/n1"),
+        checks: [
+          { command: failingCheck, ok: false, exitCode: 2 },
+          { command: "node --version", ok: true, exitCode: 0 },
+        ],
+      });
+      const tail = Array.from({ length: 20 }, (_, i) => `line ${i + 11}`).join("\n");
+      expect(lines).toContain(`checks failed: ${failingCheck} (exit 2)\n${tail}`);
+    }
+  });
+
   it("says honestly that SonarQube gave no result in 15 minutes", TIMEOUT, async () => {
     const { root, target, options } = setup([["test/a.test.js", passing("a")]]);
     addOrigin(root, target);
