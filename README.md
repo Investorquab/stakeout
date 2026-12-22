@@ -68,9 +68,26 @@ apps/crew/node_modules/.bin/tsx apps/crew/src/index.ts night --target fixtures/s
 4. Run `stakeout night --target <dir>`, or on a server use `deploy/night.sh` under the systemd unit in `deploy/`, which brings the night back after a crash or a reboot. See [`deploy/README.md`](deploy/README.md).
 5. In the morning: `stakeout gate --night <id> --target <dir>` opens the PR (`--dry-run` stops before pushing).
 
-## Results
+## Results: the first real night
 
-*Filled in from the first real night on Owo-ledger (22 December 2026) when it ends. Every number here comes from `runs/`.*
+On [Owo-ledger](https://github.com/Investorquab/Owo-legder), a real TypeScript monorepo (a crypto tax ledger), on a small VPS under systemd, from **2026-12-22 01:16:41 UTC**, unattended. Every number comes from the ledgers in [`runs/`](runs/).
+
+| Package | Survivors | Worked through | Tests kept | Refused | Harmless (with a reason) | Cost | Mutation score |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `packages/core` | 391 | 369, then stopped at its $10 limit | **335** | 4 | 16 (and 14 skipped) | $10.00 | 61.4% → **91.8%** projected |
+| `packages/sources` | 213 | all 213 | **207** | 0 | 6 | $5.66 | 62.6% → **89.6%** projected |
+| `apps/web` | 749 | still running at the time of writing | | | | | 43.8% before |
+
+- **Time:** core ran 01:16 → 07:14 UTC, sources 07:14 → 10:59, web from 10:59 on. Over ten hours with nobody touching it.
+- **Cost:** under $16 of model spend for 542 proven tests, about 3 cents each.
+- **Kept on the first try:** 537 of 542. The Referee's refusals were tests that did not catch their mutant (3) or a writer that broke the rules (1).
+- **Checked again by hand:** 8 kept tests picked at random were re-judged on a clean checkout; all 8 were kept again.
+- **"Projected"** means: if every kept test is merged. The Gatekeeper runs them all together before opening the pull request and drops any that break the suite.
+
+**What went wrong, honestly:**
+- The first start on the VPS failed three times with `tsx: not found` (a bug in `deploy/night.sh`, now fixed); the unit was fixed and restarted at 01:16:41 before the night began.
+- Before the VPS, a night started in a cloud container. The container was replaced twice in its first half hour. Each time the crew resumed from its ledger without repeating a finished mutant (`resumed: 15 of 391 done, mutant 101 was in flight`), but a person had to restart it, so it does not count as unattended and is not in `runs/`.
+- Core hit its spending limit with 22 survivors left; the report lists them as still at large.
 
 ## How it was built
 
