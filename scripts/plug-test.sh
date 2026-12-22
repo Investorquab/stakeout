@@ -15,7 +15,7 @@ L=runs/$N/ledger.jsonl
 echo "\$ date -u; stakeout night --target fixtures/sample --night $N --budget 1"; date -u
 setsid bash -c "exec $CMD" 2>>runs/$N/stderr.log &
 PID=$!
-for w in $(seq 1 900); do kill -0 $PID 2>/dev/null || { echo "crew exited early"; exit 1; }; [ -f $L ] && [ "$(grep -c '"mutant_judged"' $L)" -ge 2 ] && tail -1 $L | grep -q mutant_started && grep -q "$(tail -1 $L | grep -oE '"mutantId":"[^"]+"' | cut -d'"' -f4).*writer attempt 1 started" runs/$N/night.log 2>/dev/null && break; sleep 1; done
+for w in $(seq 1 900); do kill -0 $PID 2>/dev/null || { echo "crew exited early"; exit 1; }; [[ -f $L && "$(grep -c '"mutant_judged"' $L)" -ge 2 ]] && tail -1 $L | grep -q mutant_started && grep -q "$(tail -1 $L | grep -oE '"mutantId":"[^"]+"' | cut -d'"' -f4).*writer attempt 1 started" runs/$N/night.log 2>/dev/null && break; sleep 1; done
 sleep 4
 echo; echo "######## $(date -u +%H:%M:%SZ) PULLING THE PLUG: kill -9 on the whole process group (crew, Omega, Tirion). No warning, no cleanup. ########"
 kill -9 -- -$PID; sleep 2
