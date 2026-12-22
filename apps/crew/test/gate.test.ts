@@ -42,7 +42,7 @@ function git(cwd: string, ...args: string[]): string {
 }
 
 /** A git repo of the sample project, and a night that kept these tests, one per mutant. */
-function setup(tests: [file: string, content: string][]) {
+function setup(tests: [file: string, content: string][], ranIn?: string) {
   const root = mkdtempSync(path.join(tmpdir(), "stakeout-gate-"));
   temps.push(root);
   const target = path.join(root, "sample");
@@ -62,7 +62,8 @@ function setup(tests: [file: string, content: string][]) {
   const runsDir = path.join(root, "runs");
   const nightDir = path.join(runsDir, "n1");
   const ledger = openLedger(nightDir);
-  ledger.record({ type: "night_started", target, configHash: "h", survivorsTotal: tests.length });
+  const started = { type: "night_started", configHash: "h", survivorsTotal: tests.length } as const;
+  ledger.record({ ...started, target: ranIn ?? target });
   const mutants = tests.map(([testFile, content], index) => {
     const id = String(index + 1);
     ledger.record({
@@ -176,6 +177,68 @@ describe("the gatekeeper", () => {
     expect(git(target, "branch", "--list", "stakeout/*")).toBe("");
   });
 
+  const SERVER = "/server/owo/packages/core";
+
+  it("refuses a night that ran elsewhere unless told it moved", async () => {
+    const { target, options } = setup([["test/a.test.js", passing("a")]], SERVER);
+    await expect(runGate(options)).rejects.toThrow(`Night n1 belongs to ${SERVER}, not ${target}`);
+    expect(git(target, "branch", "--list", "stakeout/*")).toBe("");
+  });
+
+  it("gates a moved night whose mutated files match, whatever their line ends", TIMEOUT, async () => {
+    const { target, nightDir, options } = setup([["test/a.test.js", passing("a")]], SERVER);
+    const file = path.join(target, "src/cart.js");
+    writeFileSync(file, readFileSync(file, "utf8").replace(/\r?\n/g, "\r\n"));
+    git(target, "commit", "--quiet", "--allow-empty", "-am", "crlf");
+    const lines: string[] = [];
+
+    const record = await runGate({
+      ...options,
+      movedFrom: SERVER,
+      dryRun: true,
+      log: (line) => lines.push(line),
+    });
+
+    expect(lines[0]).toBe(`night ran in ${SERVER}; gating in ${target}: 1 mutated files match`);
+    expect(committed(target)).toEqual(["test/a.test.js"]);
+    expect(record?.movedFrom).toBe(SERVER);
+    expect(JSON.parse(readFileSync(path.join(nightDir, "gate.json"), "utf8"))).toEqual(record);
+  });
+
+  it("refuses a moved night when a mutated file has changed", async () => {
+    const { target, nightDir, options } = setup([["test/a.test.js", passing("a")]], SERVER);
+    writeFileSync(path.join(target, "src/cart.js"), "// changed\n");
+    git(target, "commit", "--quiet", "-am", "changed");
+    await expect(runGate({ ...options, movedFrom: SERVER, dryRun: true })).rejects.toThrow(
+      "src/cart.js (differs)",
+    );
+    expect(git(target, "branch", "--list", "stakeout/*")).toBe("");
+    expect(git(target, "status", "--porcelain")).toBe("");
+    expect(existsSync(path.join(nightDir, "gate.json"))).toBe(false);
+  });
+
+  it("lists at most 10 of the mutated files a moved night lacks", async () => {
+    const { nightDir, options } = setup([["test/a.test.js", passing("a")]], SERVER);
+    const mutationFile = path.join(nightDir, "mutation.json");
+    const report = JSON.parse(readFileSync(mutationFile, "utf8"));
+    for (let i = 10; i < 22; i++) {
+      report.files[`src/gone${i}.js`] = { language: "javascript", source: "", mutants: [] };
+    }
+    writeFileSync(mutationFile, JSON.stringify(report));
+    const refusal = runGate({ ...options, movedFrom: SERVER, dryRun: true });
+    await expect(refusal).rejects.toThrow(/src\/gone19\.js \(missing\)\n {2}and 2 more$/);
+  });
+
+  it("refuses a --moved-from that is not the ledger's target", async () => {
+    const { target, options } = setup([["test/a.test.js", passing("a")]], SERVER);
+    for (const movedFrom of [`${SERVER}/`, "/server/owo", target]) {
+      await expect(runGate({ ...options, movedFrom, dryRun: true })).rejects.toThrow(
+        `night n1 ran in ${SERVER}`,
+      );
+    }
+    expect(git(target, "branch", "--list", "stakeout/*")).toBe("");
+  });
+
   it("says so when the night kept nothing", async () => {
     const { options } = setup([]);
     const lines: string[] = [];
@@ -275,5 +338,9 @@ describe("the gatekeeper", () => {
       dryRun: true,
     });
     expect(() => parseCli(["night", "--target", "t", "--dry-run"], {})).toThrow("usage:");
+    expect(parseCli(["gate", "--night", "n1", "--target", "t", "--moved-from", "/o"], {})).toMatchObject({
+      movedFrom: "/o",
+    });
+    expect(() => parseCli(["night", "--target", "t", "--moved-from", "/o"], {})).toThrow("usage:");
   });
 });

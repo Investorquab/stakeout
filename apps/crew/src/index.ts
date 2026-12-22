@@ -13,7 +13,7 @@ import { scriptedOpening } from "./scripted.js";
 export const USAGE = [
   "usage: stakeout night --target <dir> [--night <id>] [--max-mutants N] [--budget <usd>] [--scripted]",
   "       stakeout report --night <id> [--scripted]",
-  "       stakeout gate --night <id> --target <package dir> [--dry-run]",
+  "       stakeout gate --night <id> --target <package dir> [--moved-from <path>] [--dry-run]",
 ].join("\n");
 
 export function banner(): string {
@@ -23,7 +23,7 @@ export function banner(): string {
 export type Command =
   | { command: "night"; options: NightOptions }
   | { command: "report"; night: string; scripted: boolean }
-  | { command: "gate"; night: string; target: string; dryRun: boolean };
+  | { command: "gate"; night: string; target: string; movedFrom?: string; dryRun: boolean };
 
 /** The command and its options; throws with the usage lines on anything else. */
 export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): Command {
@@ -37,14 +37,16 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
       scripted: { type: "boolean" },
       budget: { type: "string" },
       "dry-run": { type: "boolean" },
+      "moved-from": { type: "string" },
     },
   });
   if (positionals.length === 1 && positionals[0] === "gate" && values.night && values.target) {
     const { night, target } = values;
-    return { command: "gate", night, target, dryRun: values["dry-run"] ?? false };
+    const movedFrom = values["moved-from"];
+    return { command: "gate", night, target, movedFrom, dryRun: values["dry-run"] ?? false };
   }
-  // Only the gate has a dry run: a night or report must not take it for one.
-  if (values["dry-run"]) {
+  // Only the gate has these: a night or report must not take a dry run for one.
+  if (values["dry-run"] || values["moved-from"] !== undefined) {
     throw new Error(USAGE);
   }
   if (positionals.length === 1 && positionals[0] === "report" && values.night) {
@@ -109,7 +111,8 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
   if (cli.command === "gate") {
-    const record = await runGate({ night: cli.night, target: cli.target, dryRun: cli.dryRun, log: onLog });
+    const { night, target, movedFrom, dryRun } = cli;
+    const record = await runGate({ night, target, movedFrom, dryRun, log: onLog });
     if (record?.stopped !== undefined && record.dropped.length > 0) {
       process.exitCode = 1;
     }

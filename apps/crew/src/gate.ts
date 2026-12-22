@@ -54,6 +54,11 @@ export const runArgv: CommandRunner = (argv, cwd) => {
 export interface GateOptions {
   night: string;
   target: string;
+  /**
+   * The folder the night ran in, when that was on another machine. Must be the ledger's target exactly,
+   * and `target` must hold the same mutated files.
+   */
+  movedFrom?: string;
   /** Stop after the commit: no push, no pull request. */
   dryRun?: boolean;
   /** Where `<night>/` folders are. Defaults to `./runs`. */
@@ -68,6 +73,12 @@ export interface GateOptions {
   env?: NodeJS.ProcessEnv;
   log?: (line: string) => void;
 }
+
+/** What `gate.json` holds. */
+export type GateResult = GateRecord & {
+  /** The folder the night ran in, when it was gated somewhere else with `movedFrom`. */
+  movedFrom?: string;
+};
 
 const SONAR_POLL_MS = 30_000;
 const SONAR_LIMIT_MS = 15 * 60_000;
@@ -218,6 +229,34 @@ function foreignChanges(
   });
 }
 
+/**
+ * Throws unless every file the night mutated is in `target` with the content it had then, CRLF and LF
+ * being the same. Returns how many files that is.
+ */
+function checkSameCode(nightDir: string, target: string): number {
+  const report = readReport(JSON.parse(readFileSync(path.join(nightDir, "mutation.json"), "utf8")));
+  const lf = (text: string) => text.replaceAll("\r\n", "\n");
+  const files = Object.entries(report.files);
+  const wrong = files.flatMap(([file, { source }]) => {
+    try {
+      return lf(readFileSync(path.join(target, file), "utf8")) === lf(source) ? [] : [`${file} (differs)`];
+    } catch (error) {
+      const { code } = error as NodeJS.ErrnoException;
+      if (code === "ENOENT" || code === "ENOTDIR" || code === "EISDIR") {
+        return [`${file} (missing)`];
+      }
+      throw error;
+    }
+  });
+  if (wrong.length > 0) {
+    const more = wrong.length > 10 ? [`and ${wrong.length - 10} more`] : [];
+    throw new Error(
+      [`${target} does not hold the code the night mutated:`, ...wrong.slice(0, 10), ...more].join("\n  "),
+    );
+  }
+  return files.length;
+}
+
 function writeGate(nightDir: string, record: GateRecord): void {
   const file = path.join(nightDir, GATE_FILE);
   writeFileSync(`${file}.tmp`, `${JSON.stringify(record, null, 2)}\n`);
@@ -314,8 +353,8 @@ function sonarComment(sonar: GateSonar): string {
  * Commits a night's kept tests on `stakeout/<night>`, pushes it and opens a pull request.
  * Returns the record written to `gate.json`, or undefined when the night kept no test.
  */
-export async function runGate(options: GateOptions): Promise<GateRecord | undefined> {
-  const { night, dryRun = false, run = runArgv, env = process.env, log = () => {} } = options;
+export async function runGate(options: GateOptions): Promise<GateResult | undefined> {
+  const { night, movedFrom, dryRun = false, run = runArgv, env = process.env, log = () => {} } = options;
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(night)) {
     throw new Error(`The night id ${JSON.stringify(night)} must be letters, digits, ".", "_" or "-"`);
   }
@@ -331,7 +370,14 @@ export async function runGate(options: GateOptions): Promise<GateRecord | undefi
   const started = openLedger(nightDir, { warn: () => {} }).state.events.find(
     (event) => event.type === "night_started",
   );
-  if (started && started.target !== resolved) {
+  if (movedFrom !== undefined) {
+    if (movedFrom !== started?.target) {
+      const ranIn = started?.target ?? "an unrecorded folder";
+      throw new Error(`--moved-from ${movedFrom} does not match: night ${night} ran in ${ranIn}`);
+    }
+    const matched = checkSameCode(nightDir, resolved);
+    log(`night ran in ${movedFrom}; gating in ${resolved}: ${matched} mutated files match`);
+  } else if (started && started.target !== resolved) {
     throw new Error(`Night ${night} belongs to ${started.target}, not ${resolved}`);
   }
   const target = realpathSync(resolved);
@@ -364,7 +410,7 @@ export async function runGate(options: GateOptions): Promise<GateRecord | undefi
   }
   git("switch", "--create", branch);
 
-  const record: GateRecord = { night, branch, added: [], dropped: [], dryRun };
+  const record: GateResult = { night, branch, added: [], dropped: [], dryRun, movedFrom };
   /** Paths from the target of the files written here and not dropped. */
   const written = new Set<string>();
   const repoPath = (file: string) => (within === "" ? file : `${within}/${file}`);
