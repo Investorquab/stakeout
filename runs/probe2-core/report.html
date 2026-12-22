@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll Call · night probe2-core</title>
+<style>
+:root{--ink:#111;--red:#D7263D;--green:#1A7F4B}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Inter Tight","Archivo",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0;font-size:2rem;text-transform:uppercase;letter-spacing:.04em}
+h2{margin:40px 0 12px;border-bottom:3px solid var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+summary h2{display:inline-block;cursor:pointer}
+pre{overflow-x:auto;border:1px solid var(--ink);padding:8px;margin:8px 0}
+.score{font-size:clamp(2.4rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 0}
+.facts{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:2px solid var(--ink);padding:14px;min-width:0;overflow-wrap:anywhere}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px double currentColor;padding:2px 10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.caught .stamp{color:var(--green)}
+.atlarge .stamp{color:var(--red)}
+.strip{display:flex;overflow-x:auto;list-style:none;margin:0;padding:8px 0}
+.strip li{flex:1 0 150px;border-top:4px solid var(--ink);padding:8px 12px 0 0;font-variant-numeric:tabular-nums;font-size:.85rem}
+.strip li.gap{border-top:4px dashed var(--ink);text-align:center;font-weight:700}
+time{display:block}
+footer{margin-top:40px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Roll Call · night probe2-core</h1>
+<p>Tests kept for src/fx.ts ConditionalExpression, listed twice in the report.<br>Still uncaught: none. The process did not crash overnight.<br><small>written by the crew's model</small></p>
+<p class="score">61.2% → 61.3%</p>
+<p class="facts">Projected: 669 killed + 2 kept of 1094 mutants.<br>
+Cost $0.0301 · crashes 0 · resumes 0</p>
+<h2>The night</h2>
+<ol class="strip"><li><time>2026-12-22 00:05:44Z</time>started</li><li><time>2026-12-22 00:07:02Z</time>stopped (limit): reached --max-mutants 3</li></ol>
+<h2>Caught (2)</h2><div class="cards"><article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 54</strong> · src/fx.ts:37 · ConditionalExpression</p>
+<pre>if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;</pre>
+<p>Mutation: <code>true</code></p>
+<p>Test: <code>test/rate-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -35,5 +35,5 @@
+   let found: RateRow | undefined;
+   for (const row of table.rows) {
+-    if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;
++    if (row.date &lt;= date &amp;&amp; (true)) found = row;
+   }
+   if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { rateOn, type RateTable } from &quot;../src/fx&quot;;
+import { D } from &quot;../src/money&quot;;
+
+function tableOf(rows: Array&lt;{ date: string; rate: string }&gt;): RateTable {
+  return {
+    id: &quot;test-table&quot;,
+    pair: &quot;NGN per USD&quot;,
+    source: &quot;test&quot;,
+    retrieved: &quot;2026-12-13&quot;,
+    rows: rows.map((r) =&gt; ({ date: r.date, rate: D(r.rate) })),
+  };
+}
+
+describe(&quot;rateOn picks the latest row on or before the date, whatever the row order&quot;, () =&gt; {
+  it(&quot;returns the latest earlier-dated row when the list is out of date order&quot;, () =&gt; {
+    // Listed newest-first in the middle: the last-listed row (03-06) is not the latest on or before 03-12.
+    const table = tableOf([
+      { date: &quot;2026-03-10&quot;, rate: &quot;1500&quot; },
+      { date: &quot;2026-03-06&quot;, rate: &quot;1450&quot; },
+    ]);
+    const used = rateOn(table, &quot;2026-03-12&quot;);
+    expect(used.date).toBe(&quot;2026-03-10&quot;);
+    expect(used.rate.toString()).toBe(&quot;1500&quot;);
+  });
+
+  it(&quot;still chooses the latest when the earlier-dated row is listed last&quot;, () =&gt; {
+    const table = tableOf([
+      { date: &quot;2026-03-06&quot;, rate: &quot;1450&quot; },
+      { date: &quot;2026-03-10&quot;, rate: &quot;1500&quot; },
+      { date: &quot;2026-03-04&quot;, rate: &quot;1400&quot; },
+    ]);
+    const used = rateOn(table, &quot;2026-03-12&quot;);
+    expect(used.date).toBe(&quot;2026-03-10&quot;);
+    expect(used.rate.toString()).toBe(&quot;1500&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 62</strong> · src/fx.ts:39 · ConditionalExpression</p>
+<pre>if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/rate-gap.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -37,5 +37,5 @@
+     if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;
+   }
+-  if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
++  if (false) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
+   const gap = (Date.parse(date) - Date.parse(found.date)) / 86_400_000;
+   if (gap &gt; maxGapDays) {</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { RateGapError, rateOn, type RateTable } from &quot;../src/fx&quot;;
+import { D } from &quot;../src/money&quot;;
+
+// Every row falls after the requested date, so there is no rate on or before it.
+const table: RateTable = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+  rows: [
+    { date: &quot;2026-06-01&quot;, rate: D(&quot;1400&quot;) },
+    { date: &quot;2026-06-02&quot;, rate: D(&quot;1410&quot;) },
+  ],
+};
+
+describe(&quot;rateOn with no row on or before the date&quot;, () =&gt; {
+  it(&quot;throws a RateGapError, not a TypeError&quot;, () =&gt; {
+    expect(() =&gt; rateOn(table, &quot;2026-05-01&quot;)).toThrow(RateGapError);
+  });
+  it(&quot;names the table id and the date in the message&quot;, () =&gt; {
+    expect(() =&gt; rateOn(table, &quot;2026-05-01&quot;)).toThrow(&quot;test-table has no rate on or before 2026-05-01&quot;);
+  });
+});
+</pre></details></article></div>
+<h2>At large (0)</h2><p>None.</p>
+<h2>Harmless (1)</h2><div class="cards"><article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 58</strong> · src/fx.ts:37 · EqualityOperator</p>
+<pre>if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;</pre>
+<p>Mutation: <code>row.date &gt;= found.date</code></p>
+<p>Within one rate table each row has a distinct business date, so `row.date &gt;= found.date` can only be true when `row.date === found.date`, which needs a second row with the same date as the current pick. Without duplicate dates, `&gt;` and `&gt;=` select the same row, so the mutant cannot change any output. The one caveat is a table containing duplicate dates, which the rate-table format does not produce.</p></article></div>
+<details><summary><h2>Skipped (0)</h2></summary><p>None.</p></details>
+<footer>core</footer>
+</main>
+</body>
+</html>

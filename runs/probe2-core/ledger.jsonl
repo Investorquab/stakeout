@@ -1,0 +1,8 @@
+{"type":"night_started","target":"/home/user/owo/packages/core","configHash":"b77181be2c6764a9","survivorsTotal":391,"scoreBefore":61.15,"at":"2026-12-22T00:05:44.772Z"}
+{"type":"mutant_started","mutantId":"54","at":"2026-12-22T00:05:44.793Z"}
+{"type":"mutant_judged","mutantId":"54","verdict":"kept","testFile":"test/rate-order.test.ts","attempts":1,"costUsd":0.0116792,"durationMs":32571,"at":"2026-12-22T00:06:17.365Z"}
+{"type":"mutant_started","mutantId":"58","at":"2026-12-22T00:06:17.366Z"}
+{"type":"mutant_skipped","mutantId":"58","reason":"triage: harmless: Within one rate table each row has a distinct business date, so `row.date >= found.date` can only be true when `row.date === found.date`, which needs a second row with the same date as the current pick. Without duplicate dates, `>` and `>=` select the same row, so the mutant cannot change any output. The one caveat is a table containing duplicate dates, which the rate-table format does not produce.","harmless":true,"costUsd":0.0001717,"at":"2026-12-22T00:06:23.184Z"}
+{"type":"mutant_started","mutantId":"62","at":"2026-12-22T00:06:23.186Z"}
+{"type":"mutant_judged","mutantId":"62","verdict":"kept","testFile":"test/rate-gap.test.ts","attempts":1,"costUsd":0.0182355,"durationMs":39294,"at":"2026-12-22T00:07:02.481Z"}
+{"type":"night_stopped","reason":"limit","detail":"reached --max-mutants 3","at":"2026-12-22T00:07:02.481Z"}

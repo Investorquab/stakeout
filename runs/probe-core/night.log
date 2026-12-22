@@ -1,0 +1,14 @@
+2026-12-21T23:41:58Z mutator running npx stryker run
+2026-12-21T23:46:27Z night probe-core started: 391 survivors
+2026-12-21T23:46:32Z mutant 54 fx.ts:37 ConditionalExpression  triage=write
+2026-12-21T23:46:32Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 started
+2026-12-21T23:47:43Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 wrote test/fx-rate-order.test.ts (71.3s)
+2026-12-21T23:47:48Z mutant 54 fx.ts:37 ConditionalExpression  referee=refused fails_on_real_code (4.5s)
+2026-12-21T23:47:48Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 2 started
+2026-12-21T23:49:12Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 2 wrote test/fx-rate-order.test.ts (83.9s)
+2026-12-21T23:49:16Z mutant 54 fx.ts:37 ConditionalExpression  referee=refused fails_on_real_code (4.6s)
+2026-12-21T23:49:16Z mutant 54 judged: refused
+2026-12-21T23:49:21Z mutant 58 fx.ts:37 EqualityOperator  triage=skip
+2026-12-21T23:49:21Z mutant 58 skipped: triage: The mutant only changes behaviour when two rows share the same date with different rates, and a published rate table should not contain duplicate dates. Pinning which duplicate wins would test unspecified behaviour on malformed input, so the mutant is not worth a dedicated test.
+2026-12-21T23:49:21Z stopped: reached --max-mutants 2
+2026-12-21T23:49:23Z report written to /home/user/mutant-night/runs/probe-core/report.html

@@ -1,0 +1,15 @@
+2026-12-22T00:05:44Z night probe2-core started: 391 survivors
+2026-12-22T00:05:49Z mutant 54 fx.ts:37 ConditionalExpression  triage=write
+2026-12-22T00:05:49Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:06:11Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 wrote test/rate-order.test.ts (21.0s)
+2026-12-22T00:06:17Z mutant 54 fx.ts:37 ConditionalExpression  referee=kept (6.3s)
+2026-12-22T00:06:17Z mutant 54 judged: kept
+2026-12-22T00:06:23Z mutant 58 fx.ts:37 EqualityOperator  triage=harmless
+2026-12-22T00:06:23Z mutant 58 skipped: triage: harmless: Within one rate table each row has a distinct business date, so `row.date >= found.date` can only be true when `row.date === found.date`, which needs a second row with the same date as the current pick. Without duplicate dates, `>` and `>=` select the same row, so the mutant cannot change any output. The one caveat is a table containing duplicate dates, which the rate-table format does not produce.
+2026-12-22T00:06:27Z mutant 62 fx.ts:39 ConditionalExpression  triage=write
+2026-12-22T00:06:27Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:06:55Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 wrote test/rate-gap.test.ts (27.9s)
+2026-12-22T00:07:02Z mutant 62 fx.ts:39 ConditionalExpression  referee=kept (7.1s)
+2026-12-22T00:07:02Z mutant 62 judged: kept
+2026-12-22T00:07:02Z stopped: reached --max-mutants 3
+2026-12-22T00:07:05Z report written to /home/user/mutant-night/runs/probe2-core/report.html
