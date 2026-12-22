@@ -55,7 +55,49 @@ export interface TimelineEntry {
   lastSeen?: string;
 }
 
+/** What the Gatekeeper did with the night's kept tests, written by `stakeout gate`. */
+export const GATE_FILE = "gate.json";
+
+export interface GateMutant {
+  id: string;
+  file: string;
+  line: number;
+  mutator: string;
+}
+
+export interface SonarCondition {
+  metricKey: string;
+  comparator?: string;
+  errorThreshold?: string;
+  actualValue?: string;
+}
+
+export interface GateSonar {
+  /** `NONE`: no result in time. */
+  status: "OK" | "ERROR" | "NONE";
+  /** The failing conditions of an `ERROR`. */
+  conditions?: SonarCondition[];
+  detail?: string;
+}
+
+export interface GateRecord {
+  night: string;
+  branch: string;
+  /** Absent when nothing was committed. */
+  commit?: string;
+  prUrl?: string;
+  added: { path: string; mutants: GateMutant[] }[];
+  dropped: { mutantId: string; path: string; reason: string }[];
+  dryRun: boolean;
+  /** Why nothing was committed. */
+  stopped?: string;
+  /** Absent when the SonarQube gate was not checked. */
+  sonar?: GateSonar;
+}
+
 export interface NightReport {
+  /** Absent until the Gatekeeper has run. */
+  gate?: GateRecord;
   night: string;
   target: string;
   /** Mutants the tests catch, before the night. */
@@ -186,6 +228,35 @@ function withoutLocalPaths(text: string, target: string, nightDir: string): stri
   );
 }
 
+/** The night's `gate.json`, or undefined when there is none to read. */
+function readGate(nightDir: string, warn: (message: string) => void): GateRecord | undefined {
+  const text = readText(path.join(nightDir, GATE_FILE));
+  if (text === undefined) {
+    return undefined;
+  }
+  try {
+    const gate = JSON.parse(text) as GateRecord;
+    if (typeof gate.branch === "string" && Array.isArray(gate.added) && Array.isArray(gate.dropped)) {
+      return gate;
+    }
+  } catch {
+    // Reported below.
+  }
+  warn(`${GATE_FILE} is not a gate record`);
+  return undefined;
+}
+
+/** The report's "PR" line, after the pull request's address if it has one. */
+function gateText(gate: GateRecord): string {
+  const state = gate.stopped ?? (gate.dryRun ? "not opened (dry run)" : "not opened");
+  const files = gate.added.length;
+  return [
+    ...(gate.prUrl === undefined ? [state, `branch ${gate.branch}`] : []),
+    `${files} test${files === 1 ? "" : "s"} added, ${gate.dropped.length} dropped`,
+    ...(gate.sonar === undefined ? [] : [`SonarQube: ${gate.sonar.status}`]),
+  ].join(" · ");
+}
+
 /** Reads a night folder into the report's facts. */
 export function collectReport(nightDir: string, warn: (message: string) => void = () => {}): NightReport {
   const mutationFile = path.join(nightDir, "mutation.json");
@@ -243,7 +314,9 @@ export function collectReport(nightDir: string, warn: (message: string) => void 
   }
 
   const percent = (n: number) => (total === 0 ? 0 : Math.round((n / total) * 1000) / 10);
+  const gate = readGate(nightDir, warn);
   return {
+    ...(gate === undefined ? {} : { gate }),
     night: path.basename(nightDir),
     target: targetName(target),
     killed,
@@ -313,6 +386,9 @@ export function renderMarkdown(report: NightReport, opening?: Opening): string {
       ? []
       : [...opening.text.split("\n").map((line) => `> ${md(line)}`), `> (${openingLabel(opening)})`, ""]),
     `Score: ${report.scoreBefore}% → ${report.scoreAfter}% (projected: ${report.killed} killed + ${report.caught.length} kept of ${report.total})`,
+    ...(report.gate === undefined
+      ? []
+      : [`PR: ${md([report.gate.prUrl, gateText(report.gate)].filter(Boolean).join(" · "))}`]),
     `Cost: ${money(report.costUsd)}. Crashes: ${report.crashes}. Resumes: ${report.resumes}.`,
     "",
     "## Timeline",
@@ -405,6 +481,16 @@ function timelineHtml(entry: TimelineEntry): string {
   return `<li class="gap">${seen}${e(entry.label)}<time>${e(time(entry.at))}</time></li>`;
 }
 
+function gateHtml(gate: GateRecord): string {
+  const e = escapeHtml;
+  const url = gate.prUrl;
+  const link =
+    url === undefined
+      ? ""
+      : `${url.startsWith("https://") ? `<a href="${e(url)}">${e(url)}</a>` : e(url)} · `;
+  return `<p class="facts">PR: ${link}${e(gateText(gate))}</p>`;
+}
+
 export function renderHtml(report: NightReport, opening?: Opening): string {
   const e = escapeHtml;
   const heading = (title: string, cards: MutantCard[]) => `<h2>${e(title)} (${e(cards.length)})</h2>`;
@@ -431,7 +517,7 @@ export function renderHtml(report: NightReport, opening?: Opening): string {
 <main>
 <h1>Roll Call · night ${e(report.night)}</h1>
 ${lede}
-<p class="score">${e(report.scoreBefore)}% → ${e(report.scoreAfter)}%</p>
+<p class="score">${e(report.scoreBefore)}% → ${e(report.scoreAfter)}%</p>${report.gate === undefined ? "" : `\n${gateHtml(report.gate)}`}
 <p class="facts">Projected: ${e(report.killed)} killed + ${e(report.caught.length)} kept of ${e(report.total)} mutants.<br>
 Cost ${e(money(report.costUsd))} · crashes ${e(report.crashes)} · resumes ${e(report.resumes)}</p>
 <h2>The night</h2>
