@@ -1,0 +1,1781 @@
+2026-12-22T01:16:47Z mutator running npx stryker run
+2026-12-22T01:23:11Z night 2026-12-22-vps-core started: 391 survivors
+2026-12-22T01:23:16Z mutant 54 fx.ts:37 ConditionalExpression  triage=write
+2026-12-22T01:23:16Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:23:52Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 wrote test/rate-order.test.ts (36.4s)
+2026-12-22T01:24:05Z mutant 54 fx.ts:37 ConditionalExpression  referee=kept (12.4s)
+2026-12-22T01:24:05Z mutant 54 judged: kept
+2026-12-22T01:24:10Z mutant 58 fx.ts:37 EqualityOperator  triage=skip
+2026-12-22T01:24:10Z mutant 58 skipped: triage: For a rate table with unique dates, `>` and `>=` select the same row, since the comparison only differs when two rows share a date. The only observable difference is which of two same-dated rows is returned. Published CBN rate tables should not contain duplicate dates, so the original behaviour in that case is unspecified and a test would pin an arbitrary choice.
+2026-12-22T01:24:13Z mutant 62 fx.ts:39 ConditionalExpression  triage=write
+2026-12-22T01:24:13Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:25:02Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 wrote test/fx-no-rate.test.ts (49.3s)
+2026-12-22T01:25:14Z mutant 62 fx.ts:39 ConditionalExpression  referee=kept (12.4s)
+2026-12-22T01:25:15Z mutant 62 judged: kept
+2026-12-22T01:25:18Z mutant 69 fx.ts:41 EqualityOperator  triage=write
+2026-12-22T01:25:18Z mutant 69 fx.ts:41 EqualityOperator  writer attempt 1 started
+2026-12-22T01:25:46Z mutant 69 fx.ts:41 EqualityOperator  writer attempt 1 wrote test/rate-gap.test.ts (27.5s)
+2026-12-22T01:25:57Z mutant 69 fx.ts:41 EqualityOperator  referee=kept (11.5s)
+2026-12-22T01:25:57Z mutant 69 judged: kept
+2026-12-22T01:26:00Z mutant 73 fx.ts:42 StringLiteral  triage=write
+2026-12-22T01:26:00Z mutant 73 fx.ts:42 StringLiteral  writer attempt 1 started
+2026-12-22T01:26:22Z mutant 73 fx.ts:42 StringLiteral  writer attempt 1 wrote test/fx-stale-table.test.ts (21.8s)
+2026-12-22T01:26:33Z mutant 73 fx.ts:42 StringLiteral  referee=kept (11.1s)
+2026-12-22T01:26:33Z mutant 73 judged: kept
+2026-12-22T01:26:37Z mutant 123 fx.ts:72 ConditionalExpression  triage=write
+2026-12-22T01:26:37Z mutant 123 fx.ts:72 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:26:48Z mutant 123 fx.ts:72 ConditionalExpression  writer attempt 1 wrote test/fx-monthly-gap.test.ts (11.0s)
+2026-12-22T01:26:59Z mutant 123 fx.ts:72 ConditionalExpression  referee=kept (10.9s)
+2026-12-22T01:26:59Z mutant 123 judged: kept
+2026-12-22T01:27:01Z mutant 125 fx.ts:72 StringLiteral  triage=write
+2026-12-22T01:27:01Z mutant 125 fx.ts:72 StringLiteral  writer attempt 1 started
+2026-12-22T01:27:29Z mutant 125 fx.ts:72 StringLiteral  writer attempt 1 wrote test/fx-monthly-refusal.test.ts (27.3s)
+2026-12-22T01:27:40Z mutant 125 fx.ts:72 StringLiteral  referee=kept (11.4s)
+2026-12-22T01:27:40Z mutant 125 judged: kept
+2026-12-22T01:27:43Z mutant 136 fx.ts:84 OptionalChaining  triage=harmless
+2026-12-22T01:27:43Z mutant 136 skipped: triage: harmless: The `get` helper is only called with "year", "month" and "day", and the Intl.DateTimeFormat is built with year, month and day all set to numeric or 2-digit. formatToParts therefore always returns a part of each of those types, so `find` never returns undefined and `.value` is always reached. Removing `?.` cannot change the result for any input the function accepts.
+2026-12-22T01:27:46Z mutant 147 fx.ts:90 MethodExpression  triage=write
+2026-12-22T01:27:46Z mutant 147 fx.ts:90 MethodExpression  writer attempt 1 started
+2026-12-22T01:28:07Z mutant 147 fx.ts:90 MethodExpression  writer attempt 1 wrote test/fx-add-days.test.ts (20.9s)
+2026-12-22T01:28:19Z mutant 147 fx.ts:90 MethodExpression  referee=kept (11.6s)
+2026-12-22T01:28:19Z mutant 147 judged: kept
+2026-12-22T01:28:22Z mutant 146 fx.ts:89 BlockStatement  triage=write
+2026-12-22T01:28:22Z mutant 146 fx.ts:89 BlockStatement  writer attempt 1 started
+2026-12-22T01:28:34Z mutant 146 fx.ts:89 BlockStatement  writer attempt 1 wrote test/fx-add-days.test.ts (11.9s)
+2026-12-22T01:28:46Z mutant 146 fx.ts:89 BlockStatement  referee=kept (11.6s)
+2026-12-22T01:28:46Z mutant 146 judged: kept
+2026-12-22T01:28:49Z mutant 81 fx.ts:51 MethodExpression  triage=write
+2026-12-22T01:28:49Z mutant 81 fx.ts:51 MethodExpression  writer attempt 1 started
+2026-12-22T01:29:14Z mutant 81 fx.ts:51 MethodExpression  writer attempt 1 wrote test/parse-rate-csv-trim.test.ts (24.6s)
+2026-12-22T01:29:26Z mutant 81 fx.ts:51 MethodExpression  referee=kept (12.0s)
+2026-12-22T01:29:26Z mutant 81 judged: kept
+2026-12-22T01:29:29Z mutant 85 fx.ts:52 ConditionalExpression  triage=write
+2026-12-22T01:29:29Z mutant 85 fx.ts:52 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:29:54Z mutant 85 fx.ts:52 ConditionalExpression  writer attempt 1 wrote test/fx-malformed-rows.test.ts (24.8s)
+2026-12-22T01:30:06Z mutant 85 fx.ts:52 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T01:30:06Z mutant 85 judged: kept
+2026-12-22T01:30:10Z mutant 86 fx.ts:52 LogicalOperator  triage=write
+2026-12-22T01:30:10Z mutant 86 fx.ts:52 LogicalOperator  writer attempt 1 started
+2026-12-22T01:30:47Z mutant 86 fx.ts:52 LogicalOperator  writer attempt 1 wrote test/parse-rate-csv.test.ts (37.0s)
+2026-12-22T01:30:58Z mutant 86 fx.ts:52 LogicalOperator  referee=kept (11.1s)
+2026-12-22T01:30:58Z mutant 86 judged: kept
+2026-12-22T01:31:01Z mutant 90 fx.ts:52 Regex  triage=write
+2026-12-22T01:31:01Z mutant 90 fx.ts:52 Regex  writer attempt 1 started
+2026-12-22T01:31:27Z mutant 90 fx.ts:52 Regex  writer attempt 1 wrote test/fx-date-anchor.test.ts (26.3s)
+2026-12-22T01:31:39Z mutant 90 fx.ts:52 Regex  referee=kept (11.6s)
+2026-12-22T01:31:39Z mutant 90 judged: kept
+2026-12-22T01:31:42Z mutant 91 fx.ts:52 Regex  triage=write
+2026-12-22T01:31:42Z mutant 91 fx.ts:52 Regex  writer attempt 1 started
+2026-12-22T01:32:02Z mutant 91 fx.ts:52 Regex  writer attempt 1 wrote test/parse-rate-csv.test.ts (20.2s)
+2026-12-22T01:32:14Z mutant 91 fx.ts:52 Regex  referee=kept (11.4s)
+2026-12-22T01:32:14Z mutant 91 judged: kept
+2026-12-22T01:32:17Z mutant 101 fx.ts:55 MethodExpression  triage=write
+2026-12-22T01:32:17Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 started
+2026-12-22T01:32:51Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 wrote test/parse-rate-csv-order.test.ts (34.6s)
+2026-12-22T01:33:03Z mutant 101 fx.ts:55 MethodExpression  referee=kept (11.7s)
+2026-12-22T01:33:03Z mutant 101 judged: kept
+2026-12-22T01:33:09Z mutant 102 fx.ts:55 ArrowFunction  triage=write
+2026-12-22T01:33:09Z mutant 102 fx.ts:55 ArrowFunction  writer attempt 1 started
+2026-12-22T01:33:30Z mutant 102 fx.ts:55 ArrowFunction  writer attempt 1 wrote test/parse-rate-csv-order.test.ts (21.7s)
+2026-12-22T01:33:43Z mutant 102 fx.ts:55 ArrowFunction  referee=kept (12.1s)
+2026-12-22T01:33:43Z mutant 102 judged: kept
+2026-12-22T01:33:48Z mutant 104 fx.ts:55 ConditionalExpression  triage=write
+2026-12-22T01:33:48Z mutant 104 fx.ts:55 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:34:20Z mutant 104 fx.ts:55 ConditionalExpression  writer attempt 1 wrote test/parse-rate-csv-order.test.ts (32.5s)
+2026-12-22T01:34:32Z mutant 104 fx.ts:55 ConditionalExpression  referee=kept (11.5s)
+2026-12-22T01:34:32Z mutant 104 judged: kept
+2026-12-22T01:34:37Z mutant 105 fx.ts:55 EqualityOperator  triage=skip
+2026-12-22T01:34:37Z mutant 105 skipped: triage: The mutant only changes the relative order of rows with identical dates, which the parser does not define behaviour for. Committed rate data is presumably keyed by unique dates, so the existing test cannot observe the difference. A test would have to pin tie-ordering for duplicate dates, which is unspecified and of little value.
+2026-12-22T01:34:43Z mutant 164 ledger.ts:148 StringLiteral  triage=skip
+2026-12-22T01:34:43Z mutant 164 skipped: triage: The mutant changes the proof field for the one wallet in readSingle from "signed" to "", and four tests that run this path all still pass. That suggests proof does not change single-wallet output: it appears to matter only when wallets are linked. I can't see readLedger, so this is not proven equivalent. Pinning the field's value would only test an internal detail, not behaviour.
+2026-12-22T01:34:46Z mutant 165 ledger.ts:150 MethodExpression  triage=write
+2026-12-22T01:34:46Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 1 started
+2026-12-22T01:35:26Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 1 wrote test/readSingle-opening.test.ts (40.7s)
+2026-12-22T01:35:34Z mutant 165 ledger.ts:150 MethodExpression  referee=refused does_not_catch_mutant (7.2s)
+2026-12-22T01:35:34Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 2 started
+2026-12-22T01:35:47Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 2 The test writer created 0 new files. (13.5s)
+2026-12-22T01:35:47Z mutant 165 ledger.ts:150 MethodExpression  referee=refused writer_broke_rules
+2026-12-22T01:35:47Z mutant 165 judged: refused
+2026-12-22T01:35:51Z mutant 167 ledger.ts:150 ConditionalExpression  triage=write
+2026-12-22T01:35:51Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:36:04Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 1 The test writer created 0 new files. (12.5s)
+2026-12-22T01:36:04Z mutant 167 ledger.ts:150 ConditionalExpression  referee=refused writer_broke_rules
+2026-12-22T01:36:04Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 2 started
+2026-12-22T01:36:40Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 2 wrote test/read-single.test.ts (36.4s)
+2026-12-22T01:36:48Z mutant 167 ledger.ts:150 ConditionalExpression  referee=refused does_not_catch_mutant (7.4s)
+2026-12-22T01:36:48Z mutant 167 judged: refused
+2026-12-22T01:36:55Z mutant 176 ledger.ts:169 ArrayDeclaration  triage=harmless
+2026-12-22T01:36:55Z mutant 176 skipped: triage: harmless: The mutated initializer for `reading.moves` is overwritten unconditionally by `reading.moves = pairMoves(moveTransfers)` before `readLedger` returns, and nothing reads `reading.moves` in between (`applySwap` and the event loop do not touch it). The initial `[]` vs `["Stryker was here"]` is therefore never observable.
+2026-12-22T01:36:57Z mutant 177 ledger.ts:170 ArrayDeclaration  triage=harmless
+2026-12-22T01:36:57Z mutant 177 skipped: triage: harmless: The mutation only changes the initial value of `reading.lotsLeft`. `readLedger` unconditionally reassigns `reading.lotsLeft = book.remaining()` before returning, and nothing reads the object in between. The placeholder string is overwritten on every path that returns, so no caller can observe it.
+2026-12-22T01:37:01Z mutant 179 ledger.ts:173 MethodExpression  triage=write
+2026-12-22T01:37:01Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T01:37:56Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 wrote test/opening-lots.test.ts (55.0s)
+2026-12-22T01:38:09Z mutant 179 ledger.ts:173 MethodExpression  referee=kept (13.4s)
+2026-12-22T01:38:10Z mutant 179 judged: kept
+2026-12-22T01:38:14Z mutant 178 ledger.ts:173 MethodExpression  triage=write
+2026-12-22T01:38:15Z mutant 178 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T01:38:59Z mutant 178 ledger.ts:173 MethodExpression  writer attempt 1 wrote test/opening-order.test.ts (44.4s)
+2026-12-22T01:39:11Z mutant 178 ledger.ts:173 MethodExpression  referee=kept (12.0s)
+2026-12-22T01:39:11Z mutant 178 judged: kept
+2026-12-22T01:39:14Z mutant 181 ledger.ts:173 ArrayDeclaration  triage=harmless
+2026-12-22T01:39:14Z mutant 181 skipped: triage: harmless: When input.opening is absent, the mutant substitutes a one-element array holding the string "Stryker was here". The subsequent filter reads `.wallet` from that string, which is undefined, and `group.has(undefined)` is false because the set holds wallet address strings. The string is therefore always dropped, and the sort and forEach see an empty list exactly as before, so no observable behaviour changes.
+2026-12-22T01:39:20Z mutant 184 ledger.ts:175 ArithmeticOperator  triage=write
+2026-12-22T01:39:20Z mutant 184 ledger.ts:175 ArithmeticOperator  writer attempt 1 started
+2026-12-22T01:40:08Z mutant 184 ledger.ts:175 ArithmeticOperator  writer attempt 1 wrote test/opening-lot-order.test.ts (48.6s)
+2026-12-22T01:40:20Z mutant 184 ledger.ts:175 ArithmeticOperator  referee=kept (11.9s)
+2026-12-22T01:40:20Z mutant 184 judged: kept
+2026-12-22T01:40:25Z mutant 183 ledger.ts:175 ArrowFunction  triage=write
+2026-12-22T01:40:25Z mutant 183 ledger.ts:175 ArrowFunction  writer attempt 1 started
+2026-12-22T01:41:02Z mutant 183 ledger.ts:175 ArrowFunction  writer attempt 1 wrote test/fifo-opening-order.test.ts (37.4s)
+2026-12-22T01:41:15Z mutant 183 ledger.ts:175 ArrowFunction  referee=kept (12.8s)
+2026-12-22T01:41:15Z mutant 183 judged: kept
+2026-12-22T01:41:19Z mutant 190 ledger.ts:185 StringLiteral  triage=write
+2026-12-22T01:41:19Z mutant 190 ledger.ts:185 StringLiteral  writer attempt 1 started
+2026-12-22T01:41:52Z mutant 190 ledger.ts:185 StringLiteral  writer attempt 1 wrote test/opening-origin.test.ts (33.7s)
+2026-12-22T01:42:05Z mutant 190 ledger.ts:185 StringLiteral  referee=kept (12.5s)
+2026-12-22T01:42:05Z mutant 190 judged: kept
+2026-12-22T01:42:10Z mutant 189 ledger.ts:178 StringLiteral  triage=write
+2026-12-22T01:42:10Z mutant 189 ledger.ts:178 StringLiteral  writer attempt 1 started
+2026-12-22T01:42:41Z mutant 189 ledger.ts:178 StringLiteral  writer attempt 1 wrote test/opening-lot-ids.test.ts (30.9s)
+2026-12-22T01:42:53Z mutant 189 ledger.ts:178 StringLiteral  referee=kept (12.2s)
+2026-12-22T01:42:53Z mutant 189 judged: kept
+2026-12-22T01:42:56Z mutant 191 ledger.ts:190 MethodExpression  triage=write
+2026-12-22T01:42:56Z mutant 191 ledger.ts:190 MethodExpression  writer attempt 1 started
+2026-12-22T01:43:32Z mutant 191 ledger.ts:190 MethodExpression  writer attempt 1 wrote test/ledger-order.test.ts (35.2s)
+2026-12-22T01:43:43Z mutant 191 ledger.ts:190 MethodExpression  referee=kept (11.9s)
+2026-12-22T01:43:43Z mutant 191 judged: kept
+2026-12-22T01:43:51Z mutant 194 ledger.ts:191 ArrayDeclaration  triage=write
+2026-12-22T01:43:51Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 1 started
+2026-12-22T01:44:38Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 1 wrote test/moves-mutant-194.test.ts (46.1s)
+2026-12-22T01:44:45Z mutant 194 ledger.ts:191 ArrayDeclaration  referee=refused does_not_catch_mutant (7.5s)
+2026-12-22T01:44:45Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 2 started
+2026-12-22T01:46:27Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 2 wrote test/moves-mutant-194.test.ts (102.2s)
+2026-12-22T01:46:34Z mutant 194 ledger.ts:191 ArrayDeclaration  referee=refused does_not_catch_mutant (7.0s)
+2026-12-22T01:46:34Z mutant 194 judged: refused
+2026-12-22T01:46:38Z mutant 210 ledger.ts:210 StringLiteral  triage=write
+2026-12-22T01:46:38Z mutant 210 ledger.ts:210 StringLiteral  writer attempt 1 started
+2026-12-22T01:47:22Z mutant 210 ledger.ts:210 StringLiteral  writer attempt 1 wrote test/airdrop-origin.test.ts (44.0s)
+2026-12-22T01:47:35Z mutant 210 ledger.ts:210 StringLiteral  referee=kept (12.2s)
+2026-12-22T01:47:35Z mutant 210 judged: kept
+2026-12-22T01:47:37Z mutant 221 ledger.ts:215 ObjectLiteral  triage=write
+2026-12-22T01:47:37Z mutant 221 ledger.ts:215 ObjectLiteral  writer attempt 1 started
+2026-12-22T01:48:07Z mutant 221 ledger.ts:215 ObjectLiteral  writer attempt 1 wrote test/received-shape.test.ts (30.1s)
+2026-12-22T01:48:19Z mutant 221 ledger.ts:215 ObjectLiteral  referee=kept (12.1s)
+2026-12-22T01:48:19Z mutant 221 judged: kept
+2026-12-22T01:48:23Z mutant 223 ledger.ts:226 StringLiteral  triage=write
+2026-12-22T01:48:23Z mutant 223 ledger.ts:226 StringLiteral  writer attempt 1 started
+2026-12-22T01:49:03Z mutant 223 ledger.ts:226 StringLiteral  writer attempt 1 wrote test/received-lot.test.ts (39.5s)
+2026-12-22T01:49:15Z mutant 223 ledger.ts:226 StringLiteral  referee=kept (12.1s)
+2026-12-22T01:49:15Z mutant 223 judged: kept
+2026-12-22T01:49:19Z mutant 256 ledger.ts:277 MethodExpression  triage=write
+2026-12-22T01:49:19Z mutant 256 ledger.ts:277 MethodExpression  writer attempt 1 started
+2026-12-22T01:50:12Z mutant 256 ledger.ts:277 MethodExpression  writer attempt 1 wrote test/cost-from-other-wallet.test.ts (53.1s)
+2026-12-22T01:50:25Z mutant 256 ledger.ts:277 MethodExpression  referee=kept (12.2s)
+2026-12-22T01:50:25Z mutant 256 judged: kept
+2026-12-22T01:50:30Z mutant 261 ledger.ts:277 ConditionalExpression  triage=write
+2026-12-22T01:50:30Z mutant 261 ledger.ts:277 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:51:17Z mutant 261 ledger.ts:277 ConditionalExpression  writer attempt 1 wrote test/cost-from-other-wallet.test.ts (46.8s)
+2026-12-22T01:51:29Z mutant 261 ledger.ts:277 ConditionalExpression  referee=kept (12.0s)
+2026-12-22T01:51:29Z mutant 261 judged: kept
+2026-12-22T01:51:33Z mutant 266 ledger.ts:280 StringLiteral  triage=write
+2026-12-22T01:51:33Z mutant 266 ledger.ts:280 StringLiteral  writer attempt 1 started
+2026-12-22T01:51:48Z mutant 266 ledger.ts:280 StringLiteral  writer attempt 1 wrote test/swap-origin.test.ts (14.9s)
+2026-12-22T01:52:00Z mutant 266 ledger.ts:280 StringLiteral  referee=kept (11.7s)
+2026-12-22T01:52:00Z mutant 266 judged: kept
+2026-12-22T01:52:05Z mutant 276 ledger.ts:295 ConditionalExpression  triage=write
+2026-12-22T01:52:05Z mutant 276 ledger.ts:295 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:52:24Z mutant 276 ledger.ts:295 ConditionalExpression  writer attempt 1 wrote test/swap-proceeds.test.ts (18.3s)
+2026-12-22T01:52:37Z mutant 276 ledger.ts:295 ConditionalExpression  referee=kept (12.8s)
+2026-12-22T01:52:37Z mutant 276 judged: kept
+2026-12-22T01:52:40Z mutant 274 ledger.ts:294 ConditionalExpression  triage=write
+2026-12-22T01:52:40Z mutant 274 ledger.ts:294 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:53:07Z mutant 274 ledger.ts:294 ConditionalExpression  writer attempt 1 wrote test/swap-proceeds.test.ts (27.7s)
+2026-12-22T01:53:20Z mutant 274 ledger.ts:294 ConditionalExpression  referee=kept (12.6s)
+2026-12-22T01:53:20Z mutant 274 judged: kept
+2026-12-22T01:53:23Z mutant 285 ledger.ts:297 ObjectLiteral  triage=write
+2026-12-22T01:53:23Z mutant 285 ledger.ts:297 ObjectLiteral  writer attempt 1 started
+2026-12-22T01:53:51Z mutant 285 ledger.ts:297 ObjectLiteral  writer attempt 1 wrote test/ledger-unpriced-swap.test.ts (27.9s)
+2026-12-22T01:54:03Z mutant 285 ledger.ts:297 ObjectLiteral  referee=kept (12.1s)
+2026-12-22T01:54:03Z mutant 285 judged: kept
+2026-12-22T01:54:06Z mutant 286 ledger.ts:297 StringLiteral  triage=write
+2026-12-22T01:54:06Z mutant 286 ledger.ts:297 StringLiteral  writer attempt 1 started
+2026-12-22T01:54:38Z mutant 286 ledger.ts:297 StringLiteral  writer attempt 1 wrote test/unpriced-swap.test.ts (31.8s)
+2026-12-22T01:54:49Z mutant 286 ledger.ts:297 StringLiteral  referee=kept (11.5s)
+2026-12-22T01:54:50Z mutant 286 judged: kept
+2026-12-22T01:54:54Z mutant 290 ledger.ts:301 LogicalOperator  triage=write
+2026-12-22T01:54:54Z mutant 290 ledger.ts:301 LogicalOperator  writer attempt 1 started
+2026-12-22T01:55:47Z mutant 290 ledger.ts:301 LogicalOperator  writer attempt 1 wrote test/market-pricing.test.ts (52.0s)
+2026-12-22T01:55:59Z mutant 290 ledger.ts:301 LogicalOperator  referee=kept (12.0s)
+2026-12-22T01:55:59Z mutant 290 judged: kept
+2026-12-22T01:56:03Z mutant 291 ledger.ts:301 ConditionalExpression  triage=write
+2026-12-22T01:56:03Z mutant 291 ledger.ts:301 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:57:15Z mutant 291 ledger.ts:301 ConditionalExpression  writer attempt 1 wrote test/unpriced-leg.test.ts (72.2s)
+2026-12-22T01:57:28Z mutant 291 ledger.ts:301 ConditionalExpression  referee=kept (12.6s)
+2026-12-22T01:57:28Z mutant 291 judged: kept
+2026-12-22T01:57:34Z mutant 293 ledger.ts:301 ConditionalExpression  triage=write
+2026-12-22T01:57:34Z mutant 293 ledger.ts:301 ConditionalExpression  writer attempt 1 started
+2026-12-22T01:59:00Z mutant 293 ledger.ts:301 ConditionalExpression  writer attempt 1 wrote test/nil-price-proceeds.test.ts (85.9s)
+2026-12-22T01:59:13Z mutant 293 ledger.ts:301 ConditionalExpression  referee=kept (13.4s)
+2026-12-22T01:59:13Z mutant 293 judged: kept
+2026-12-22T01:59:18Z mutant 303 ledger.ts:306 ConditionalExpression  triage=harmless
+2026-12-22T01:59:18Z mutant 303 skipped: triage: harmless: The mutant turns the nil-price guard into dead code, so a nil-priced leg returns leg.usd instead of ZERO. Eight tests exercise nil-priced legs, including one that expects a nil airdrop to count as nothing, and none distinguishes the two. That suggests leg.usd is already zero whenever the price is nil, so the outputs match. This is inferred from the surviving tests, not from the ledger's construction code, which I did not see.
+2026-12-22T01:59:24Z mutant 305 ledger.ts:306 StringLiteral  triage=write
+2026-12-22T01:59:24Z mutant 305 ledger.ts:306 StringLiteral  writer attempt 1 started
+2026-12-22T01:59:50Z mutant 305 ledger.ts:306 StringLiteral  writer attempt 1 wrote test/leg-value.test.ts (25.7s)
+2026-12-22T02:00:02Z mutant 305 ledger.ts:306 StringLiteral  referee=kept (12.7s)
+2026-12-22T02:00:02Z mutant 305 judged: kept
+2026-12-22T02:00:06Z mutant 308 ledger.ts:319 StringLiteral  triage=write
+2026-12-22T02:00:06Z mutant 308 ledger.ts:319 StringLiteral  writer attempt 1 started
+2026-12-22T02:00:41Z mutant 308 ledger.ts:319 StringLiteral  writer attempt 1 wrote test/lot-id.test.ts (34.6s)
+2026-12-22T02:00:52Z mutant 308 ledger.ts:319 StringLiteral  referee=kept (11.7s)
+2026-12-22T02:00:52Z mutant 308 judged: kept
+2026-12-22T02:00:57Z mutant 309 ledger.ts:331 BlockStatement  triage=write
+2026-12-22T02:00:57Z mutant 309 ledger.ts:331 BlockStatement  writer attempt 1 started
+2026-12-22T02:02:12Z mutant 309 ledger.ts:331 BlockStatement  writer attempt 1 wrote test/ledger-order.test.ts (74.4s)
+2026-12-22T02:02:24Z mutant 309 ledger.ts:331 BlockStatement  referee=kept (12.8s)
+2026-12-22T02:02:25Z mutant 309 judged: kept
+2026-12-22T02:02:29Z mutant 310 ledger.ts:332 ConditionalExpression  triage=write
+2026-12-22T02:02:29Z mutant 310 ledger.ts:332 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:03:38Z mutant 310 ledger.ts:332 ConditionalExpression  writer attempt 1 wrote test/event-order.test.ts (69.0s)
+2026-12-22T02:03:51Z mutant 310 ledger.ts:332 ConditionalExpression  referee=kept (12.3s)
+2026-12-22T02:03:51Z mutant 310 judged: kept
+2026-12-22T02:03:56Z mutant 311 ledger.ts:332 ConditionalExpression  triage=write
+2026-12-22T02:03:56Z mutant 311 ledger.ts:332 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:05:05Z mutant 311 ledger.ts:332 ConditionalExpression  writer attempt 1 wrote test/ledger-order.test.ts (68.7s)
+2026-12-22T02:05:17Z mutant 311 ledger.ts:332 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T02:05:17Z mutant 311 judged: kept
+2026-12-22T02:05:21Z mutant 314 ledger.ts:332 ConditionalExpression  triage=write
+2026-12-22T02:05:21Z mutant 314 ledger.ts:332 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:05:53Z mutant 314 ledger.ts:332 ConditionalExpression  writer attempt 1 wrote test/ledger-tie.test.ts (31.8s)
+2026-12-22T02:06:05Z mutant 314 ledger.ts:332 ConditionalExpression  referee=kept (11.5s)
+2026-12-22T02:06:05Z mutant 314 judged: kept
+2026-12-22T02:06:09Z mutant 313 ledger.ts:332 ArithmeticOperator  triage=write
+2026-12-22T02:06:09Z mutant 313 ledger.ts:332 ArithmeticOperator  writer attempt 1 started
+2026-12-22T02:07:09Z mutant 313 ledger.ts:332 ArithmeticOperator  writer attempt 1 wrote test/ledger-order.test.ts (59.1s)
+2026-12-22T02:07:20Z mutant 313 ledger.ts:332 ArithmeticOperator  referee=kept (12.0s)
+2026-12-22T02:07:20Z mutant 313 judged: kept
+2026-12-22T02:07:25Z mutant 315 ledger.ts:332 ConditionalExpression  triage=write
+2026-12-22T02:07:25Z mutant 315 ledger.ts:332 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:07:57Z mutant 315 ledger.ts:332 ConditionalExpression  writer attempt 1 wrote test/ledger-tie-order.test.ts (32.2s)
+2026-12-22T02:08:09Z mutant 315 ledger.ts:332 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T02:08:09Z mutant 315 judged: kept
+2026-12-22T02:08:14Z mutant 316 ledger.ts:332 EqualityOperator  triage=skip
+2026-12-22T02:08:14Z mutant 316 skipped: triage: The mutant only changes the result when two events have the same time and the same id. Event ids are presumably unique, so this comparison is effectively a tie-break that never fires on real data. Any test that kills it would have to pin the order of duplicate-id events, which is arbitrary behaviour not worth locking in.
+2026-12-22T02:08:18Z mutant 318 ledger.ts:332 UnaryOperator  triage=write
+2026-12-22T02:08:18Z mutant 318 ledger.ts:332 UnaryOperator  writer attempt 1 started
+2026-12-22T02:09:20Z mutant 318 ledger.ts:332 UnaryOperator  writer attempt 1 wrote test/ledger-order.test.ts (61.0s)
+2026-12-22T02:09:31Z mutant 318 ledger.ts:332 UnaryOperator  referee=kept (11.2s)
+2026-12-22T02:09:31Z mutant 318 judged: kept
+2026-12-22T02:09:35Z mutant 317 ledger.ts:332 EqualityOperator  triage=harmless
+2026-12-22T02:09:35Z mutant 317 skipped: triage: harmless: The mutant changes the result only when a.id === b.id and a.time === b.time. If event ids are unique, that happens only when the comparator is handed the same element twice, and a comparison of an element with itself should not change the relative order of distinct elements. For distinct ids, `a.id >= b.id` and `a.id < b.id` agree, so behaviour is unchanged. This assumes ids are unique within the ledger; if duplicate ids can occur, revisit.
+2026-12-22T02:09:39Z mutant 319 ledger.ts:332 ConditionalExpression  triage=skip
+2026-12-22T02:09:39Z mutant 319 skipped: triage: The mutant only changes behaviour when a.id === b.id and a.time === b.time, where the comparator returns 1 instead of 0. Ledger event ids should be unique, so this is an invalid state that no realistic input reaches. The surviving Nigeria airdrop test has no reason to exercise it, and a test would need to construct duplicate-id events.
+2026-12-22T02:09:42Z mutant 320 ledger.ts:332 ConditionalExpression  triage=write
+2026-12-22T02:09:42Z mutant 320 ledger.ts:332 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:13:27Z mutant 320 ledger.ts:332 ConditionalExpression  writer attempt 1 wrote test/tie-order.test.ts (225.2s)
+2026-12-22T02:13:34Z mutant 320 ledger.ts:332 ConditionalExpression  referee=refused does_not_catch_mutant (6.6s)
+2026-12-22T02:13:34Z mutant 320 ledger.ts:332 ConditionalExpression  writer attempt 2 started
+2026-12-22T02:15:59Z mutant 320 ledger.ts:332 ConditionalExpression  writer attempt 2 wrote test/tie-order-ids.test.ts (144.8s)
+2026-12-22T02:16:09Z mutant 320 ledger.ts:332 ConditionalExpression  referee=refused does_not_catch_mutant (9.7s)
+2026-12-22T02:16:09Z mutant 320 judged: refused
+2026-12-22T02:16:13Z mutant 321 ledger.ts:332 EqualityOperator  triage=skip
+2026-12-22T02:16:13Z mutant 321 skipped: triage: The mutant only changes the result when a.id equals b.id. With unique event ids that happens only when the comparator is called on an element against itself, and sort implementations do not normally do that. Killing it would need duplicate ids, which the ledger should not produce, so a test would only pin down an invalid input.
+2026-12-22T02:16:17Z mutant 322 ledger.ts:332 EqualityOperator  triage=skip
+2026-12-22T02:16:17Z mutant 322 skipped: triage: The mutant only changes the result when two events share both the same time and the same id, which the ledger's unique event ids should rule out. For distinct ids the comparator is unchanged, and the self-comparison case is harmless to sort. Killing it would need a duplicate-id fixture that is not a realistic input, and the Nigeria airdrop test does not exercise ordering.
+2026-12-22T02:16:20Z mutant 338 ledger.ts:343 MethodExpression  triage=write
+2026-12-22T02:16:20Z mutant 338 ledger.ts:343 MethodExpression  writer attempt 1 started
+2026-12-22T02:17:36Z mutant 338 ledger.ts:343 MethodExpression  writer attempt 1 wrote test/pair-moves-candidates.test.ts (75.9s)
+2026-12-22T02:17:49Z mutant 338 ledger.ts:343 MethodExpression  referee=kept (13.2s)
+2026-12-22T02:17:49Z mutant 338 judged: kept
+2026-12-22T02:17:53Z mutant 340 ledger.ts:345 ConditionalExpression  triage=write
+2026-12-22T02:17:53Z mutant 340 ledger.ts:345 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:19:20Z mutant 340 ledger.ts:345 ConditionalExpression  writer attempt 1 wrote test/pair-moves.test.ts (87.8s)
+2026-12-22T02:19:33Z mutant 340 ledger.ts:345 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T02:19:33Z mutant 340 judged: kept
+2026-12-22T02:19:38Z mutant 342 ledger.ts:345 LogicalOperator  triage=write
+2026-12-22T02:19:38Z mutant 342 ledger.ts:345 LogicalOperator  writer attempt 1 started
+2026-12-22T02:20:18Z mutant 342 ledger.ts:345 LogicalOperator  writer attempt 1 wrote test/pair-moves-unrelated.test.ts (39.4s)
+2026-12-22T02:20:29Z mutant 342 ledger.ts:345 LogicalOperator  referee=kept (11.8s)
+2026-12-22T02:20:29Z mutant 342 judged: kept
+2026-12-22T02:20:33Z mutant 343 ledger.ts:345 ConditionalExpression  triage=write
+2026-12-22T02:20:33Z mutant 343 ledger.ts:345 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:21:27Z mutant 343 ledger.ts:345 ConditionalExpression  writer attempt 1 wrote test/pair-moves.test.ts (53.4s)
+2026-12-22T02:21:39Z mutant 343 ledger.ts:345 ConditionalExpression  referee=kept (12.0s)
+2026-12-22T02:21:39Z mutant 343 judged: kept
+2026-12-22T02:21:42Z mutant 345 ledger.ts:345 ConditionalExpression  triage=write
+2026-12-22T02:21:42Z mutant 345 ledger.ts:345 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:23:05Z mutant 345 ledger.ts:345 ConditionalExpression  writer attempt 1 wrote test/pair-moves-pick.test.ts (82.8s)
+2026-12-22T02:23:18Z mutant 345 ledger.ts:345 ConditionalExpression  referee=kept (12.6s)
+2026-12-22T02:23:18Z mutant 345 judged: kept
+2026-12-22T02:23:22Z mutant 344 ledger.ts:345 LogicalOperator  triage=write
+2026-12-22T02:23:22Z mutant 344 ledger.ts:345 LogicalOperator  writer attempt 1 started
+2026-12-22T02:24:04Z mutant 344 ledger.ts:345 LogicalOperator  writer attempt 1 wrote test/pair-moves.test.ts (42.1s)
+2026-12-22T02:24:16Z mutant 344 ledger.ts:345 LogicalOperator  referee=kept (11.9s)
+2026-12-22T02:24:16Z mutant 344 judged: kept
+2026-12-22T02:24:20Z mutant 346 ledger.ts:345 LogicalOperator  triage=write
+2026-12-22T02:24:20Z mutant 346 ledger.ts:345 LogicalOperator  writer attempt 1 started
+2026-12-22T02:25:02Z mutant 346 ledger.ts:345 LogicalOperator  writer attempt 1 wrote test/pair-moves-filter.test.ts (42.1s)
+2026-12-22T02:25:15Z mutant 346 ledger.ts:345 LogicalOperator  referee=kept (12.3s)
+2026-12-22T02:25:15Z mutant 346 judged: kept
+2026-12-22T02:25:18Z mutant 347 ledger.ts:345 ConditionalExpression  triage=write
+2026-12-22T02:25:18Z mutant 347 ledger.ts:345 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:26:23Z mutant 347 ledger.ts:345 ConditionalExpression  writer attempt 1 wrote test/pair-moves.test.ts (64.6s)
+2026-12-22T02:26:35Z mutant 347 ledger.ts:345 ConditionalExpression  referee=kept (12.3s)
+2026-12-22T02:26:35Z mutant 347 judged: kept
+2026-12-22T02:26:40Z mutant 348 ledger.ts:345 LogicalOperator  triage=write
+2026-12-22T02:26:40Z mutant 348 ledger.ts:345 LogicalOperator  writer attempt 1 started
+2026-12-22T02:27:32Z mutant 348 ledger.ts:345 LogicalOperator  writer attempt 1 wrote test/pair-moves-candidates.test.ts (51.9s)
+2026-12-22T02:27:45Z mutant 348 ledger.ts:345 LogicalOperator  referee=kept (13.2s)
+2026-12-22T02:27:45Z mutant 348 judged: kept
+2026-12-22T02:27:48Z mutant 350 ledger.ts:346 ConditionalExpression  triage=write
+2026-12-22T02:27:48Z mutant 350 ledger.ts:346 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:28:50Z mutant 350 ledger.ts:346 ConditionalExpression  writer attempt 1 wrote test/pair-moves-wallet.test.ts (62.2s)
+2026-12-22T02:29:03Z mutant 350 ledger.ts:346 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T02:29:03Z mutant 350 judged: kept
+2026-12-22T02:29:07Z mutant 352 ledger.ts:347 ConditionalExpression  triage=write
+2026-12-22T02:29:07Z mutant 352 ledger.ts:347 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:30:06Z mutant 352 ledger.ts:347 ConditionalExpression  writer attempt 1 wrote test/pair-moves-counterparty.test.ts (59.3s)
+2026-12-22T02:30:18Z mutant 352 ledger.ts:347 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T02:30:18Z mutant 352 judged: kept
+2026-12-22T02:30:24Z mutant 354 ledger.ts:348 ConditionalExpression  triage=write
+2026-12-22T02:30:24Z mutant 354 ledger.ts:348 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:30:55Z mutant 354 ledger.ts:348 ConditionalExpression  writer attempt 1 wrote test/move-pairing-mint.test.ts (31.0s)
+2026-12-22T02:31:07Z mutant 354 ledger.ts:348 ConditionalExpression  referee=kept (12.0s)
+2026-12-22T02:31:07Z mutant 354 judged: kept
+2026-12-22T02:31:10Z mutant 357 ledger.ts:352 ArrowFunction  triage=write
+2026-12-22T02:31:10Z mutant 357 ledger.ts:352 ArrowFunction  writer attempt 1 started
+2026-12-22T02:31:41Z mutant 357 ledger.ts:352 ArrowFunction  writer attempt 1 wrote test/pair-moves-sig.test.ts (30.4s)
+2026-12-22T02:31:53Z mutant 357 ledger.ts:352 ArrowFunction  referee=kept (12.2s)
+2026-12-22T02:31:53Z mutant 357 judged: kept
+2026-12-22T02:31:57Z mutant 359 ledger.ts:352 ConditionalExpression  triage=write
+2026-12-22T02:31:57Z mutant 359 ledger.ts:352 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:32:32Z mutant 359 ledger.ts:352 ConditionalExpression  writer attempt 1 wrote test/pair-moves-signature.test.ts (35.0s)
+2026-12-22T02:32:47Z mutant 359 ledger.ts:352 ConditionalExpression  referee=kept (15.4s)
+2026-12-22T02:32:47Z mutant 359 judged: kept
+2026-12-22T02:32:50Z mutant 361 ledger.ts:353 MethodExpression  triage=write
+2026-12-22T02:32:50Z mutant 361 ledger.ts:353 MethodExpression  writer attempt 1 started
+2026-12-22T02:33:38Z mutant 361 ledger.ts:353 MethodExpression  writer attempt 1 wrote test/pair-moves-nearest.test.ts (48.7s)
+2026-12-22T02:33:51Z mutant 361 ledger.ts:353 MethodExpression  referee=kept (12.3s)
+2026-12-22T02:33:51Z mutant 361 judged: kept
+2026-12-22T02:33:53Z mutant 366 ledger.ts:354 EqualityOperator  triage=write
+2026-12-22T02:33:53Z mutant 366 ledger.ts:354 EqualityOperator  writer attempt 1 started
+2026-12-22T02:34:38Z mutant 366 ledger.ts:354 EqualityOperator  writer attempt 1 wrote test/pair-window.test.ts (44.3s)
+2026-12-22T02:34:50Z mutant 366 ledger.ts:354 EqualityOperator  referee=kept (11.7s)
+2026-12-22T02:34:50Z mutant 366 judged: kept
+2026-12-22T02:34:53Z mutant 369 ledger.ts:355 ArrowFunction  triage=write
+2026-12-22T02:34:53Z mutant 369 ledger.ts:355 ArrowFunction  writer attempt 1 started
+2026-12-22T02:35:34Z mutant 369 ledger.ts:355 ArrowFunction  writer attempt 1 wrote test/pair-moves-window.test.ts (41.5s)
+2026-12-22T02:35:46Z mutant 369 ledger.ts:355 ArrowFunction  referee=kept (11.7s)
+2026-12-22T02:35:46Z mutant 369 judged: kept
+2026-12-22T02:35:49Z mutant 386 ledger.ts:375 ObjectLiteral  triage=write
+2026-12-22T02:35:49Z mutant 386 ledger.ts:375 ObjectLiteral  writer attempt 1 started
+2026-12-22T02:36:25Z mutant 386 ledger.ts:375 ObjectLiteral  writer attempt 1 wrote test/pair-moves-unpaired-in.test.ts (36.3s)
+2026-12-22T02:36:36Z mutant 386 ledger.ts:375 ObjectLiteral  referee=kept (11.4s)
+2026-12-22T02:36:36Z mutant 386 judged: kept
+2026-12-22T02:36:40Z mutant 388 ledger.ts:386 MethodExpression  triage=write
+2026-12-22T02:36:40Z mutant 388 ledger.ts:386 MethodExpression  writer attempt 1 started
+2026-12-22T02:37:07Z mutant 388 ledger.ts:386 MethodExpression  writer attempt 1 wrote test/pair-moves-order.test.ts (26.8s)
+2026-12-22T02:37:18Z mutant 388 ledger.ts:386 MethodExpression  referee=kept (11.5s)
+2026-12-22T02:37:18Z mutant 388 judged: kept
+2026-12-22T02:37:23Z mutant 389 ledger.ts:386 ArrowFunction  triage=write
+2026-12-22T02:37:23Z mutant 389 ledger.ts:386 ArrowFunction  writer attempt 1 started
+2026-12-22T02:38:00Z mutant 389 ledger.ts:386 ArrowFunction  writer attempt 1 wrote test/move-order.test.ts (37.3s)
+2026-12-22T02:38:12Z mutant 389 ledger.ts:386 ArrowFunction  referee=kept (12.1s)
+2026-12-22T02:38:12Z mutant 389 judged: kept
+2026-12-22T02:38:17Z mutant 390 ledger.ts:386 ArithmeticOperator  triage=write
+2026-12-22T02:38:17Z mutant 390 ledger.ts:386 ArithmeticOperator  writer attempt 1 started
+2026-12-22T02:38:38Z mutant 390 ledger.ts:386 ArithmeticOperator  writer attempt 1 wrote test/pair-moves-order.test.ts (21.2s)
+2026-12-22T02:38:49Z mutant 390 ledger.ts:386 ArithmeticOperator  referee=kept (11.3s)
+2026-12-22T02:38:49Z mutant 390 judged: kept
+2026-12-22T02:38:54Z mutant 393 ledger.ts:394 ConditionalExpression  triage=write
+2026-12-22T02:38:54Z mutant 393 ledger.ts:394 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:39:22Z mutant 393 ledger.ts:394 ConditionalExpression  writer attempt 1 wrote test/fifo-zero-lot.test.ts (28.0s)
+2026-12-22T02:39:34Z mutant 393 ledger.ts:394 ConditionalExpression  referee=kept (11.9s)
+2026-12-22T02:39:34Z mutant 393 judged: kept
+2026-12-22T02:39:40Z mutant 406 ledger.ts:405 LogicalOperator  triage=write
+2026-12-22T02:39:40Z mutant 406 ledger.ts:405 LogicalOperator  writer attempt 1 started
+2026-12-22T02:40:43Z mutant 406 ledger.ts:405 LogicalOperator  writer attempt 1 wrote test/fifo-take.test.ts (63.2s)
+2026-12-22T02:40:54Z mutant 406 ledger.ts:405 LogicalOperator  referee=kept (10.9s)
+2026-12-22T02:40:54Z mutant 406 judged: kept
+2026-12-22T02:40:58Z mutant 419 ledger.ts:418 LogicalOperator  triage=harmless
+2026-12-22T02:40:58Z mutant 419 skipped: triage: harmless: `share` is null exactly when `lot.costUsd` is null (`share = lot.costUsd === null ? null : ...`), so the two operands of the condition always agree. The original `||` and the mutant's `&&` pick the same branch in every reachable state: both-null keeps the null, and non-null cost always subtracts a non-null share. The mutant is therefore equivalent and no test can distinguish it.
+2026-12-22T02:41:02Z mutant 420 ledger.ts:418 ConditionalExpression  triage=harmless
+2026-12-22T02:41:02Z mutant 420 skipped: triage: harmless: `share` is null exactly when `lot.costUsd` is null: it is computed as null only in that case and is otherwise always a Decimal. So `share === null` already covers the `lot.costUsd === null` check, and replacing that check with `false` cannot change the result.
+2026-12-22T02:41:04Z mutant 422 ledger.ts:418 ConditionalExpression  triage=harmless
+2026-12-22T02:41:04Z mutant 422 skipped: triage: harmless: In `take`, `share` is null only when `lot.costUsd` is null (`share = lot.costUsd === null ? null : ...div(lot.qty)`), and `Decimal.div` always returns a Decimal, never null. So when `lot.costUsd` is non-null, `share` is non-null, and `share === null` is always false. The `|| share === null` clause never changes the result, so replacing it with `false` cannot alter behaviour.
+2026-12-22T02:41:10Z mutant 429 ledger.ts:422 LogicalOperator  triage=write
+2026-12-22T02:41:10Z mutant 429 ledger.ts:422 LogicalOperator  writer attempt 1 started
+2026-12-22T02:42:15Z mutant 429 ledger.ts:422 LogicalOperator  writer attempt 1 wrote test/fifo-dust.test.ts (64.1s)
+2026-12-22T02:42:27Z mutant 429 ledger.ts:422 LogicalOperator  referee=kept (11.9s)
+2026-12-22T02:42:27Z mutant 429 judged: kept
+2026-12-22T02:42:30Z mutant 436 ledger.ts:429 MethodExpression  triage=write
+2026-12-22T02:42:30Z mutant 436 ledger.ts:429 MethodExpression  writer attempt 1 started
+2026-12-22T02:43:03Z mutant 436 ledger.ts:429 MethodExpression  writer attempt 1 wrote test/fifo-remaining.test.ts (32.8s)
+2026-12-22T02:43:14Z mutant 436 ledger.ts:429 MethodExpression  referee=kept (11.3s)
+2026-12-22T02:43:14Z mutant 436 judged: kept
+2026-12-22T02:43:18Z mutant 529 ng-2026.ts:136 ConditionalExpression  triage=write
+2026-12-22T02:43:18Z mutant 529 ng-2026.ts:136 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:44:26Z mutant 529 ng-2026.ts:136 ConditionalExpression  writer attempt 1 wrote test/ng-2026-year-edges.test.ts (67.6s)
+2026-12-22T02:44:38Z mutant 529 ng-2026.ts:136 ConditionalExpression  referee=kept (12.4s)
+2026-12-22T02:44:38Z mutant 529 judged: kept
+2026-12-22T02:44:43Z mutant 530 ng-2026.ts:136 EqualityOperator  triage=write
+2026-12-22T02:44:43Z mutant 530 ng-2026.ts:136 EqualityOperator  writer attempt 1 started
+2026-12-22T02:45:26Z mutant 530 ng-2026.ts:136 EqualityOperator  writer attempt 1 wrote test/ng-2026-year-end.test.ts (43.0s)
+2026-12-22T02:45:39Z mutant 530 ng-2026.ts:136 EqualityOperator  referee=kept (13.2s)
+2026-12-22T02:45:39Z mutant 530 judged: kept
+2026-12-22T02:45:43Z mutant 543 ng-2026.ts:147 ConditionalExpression  triage=write
+2026-12-22T02:45:43Z mutant 543 ng-2026.ts:147 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:47:46Z mutant 543 ng-2026.ts:147 ConditionalExpression  writer attempt 1 The test writer changed or deleted tsconfig.base.json. (123.3s)
+2026-12-22T02:47:46Z mutant 543 ng-2026.ts:147 ConditionalExpression  referee=refused writer_broke_rules
+2026-12-22T02:47:46Z mutant 543 ng-2026.ts:147 ConditionalExpression  writer attempt 2 started
+2026-12-22T02:48:29Z mutant 543 ng-2026.ts:147 ConditionalExpression  writer attempt 2 wrote test/ng-2026-nil-rule.test.ts (42.3s)
+2026-12-22T02:48:41Z mutant 543 ng-2026.ts:147 ConditionalExpression  referee=kept (12.0s)
+2026-12-22T02:48:41Z mutant 543 judged: kept
+2026-12-22T02:48:45Z mutant 545 ng-2026.ts:147 StringLiteral  triage=write
+2026-12-22T02:48:45Z mutant 545 ng-2026.ts:147 StringLiteral  writer attempt 1 started
+2026-12-22T02:49:37Z mutant 545 ng-2026.ts:147 StringLiteral  writer attempt 1 wrote test/ng-2026-nil-rules.test.ts (52.7s)
+2026-12-22T02:49:51Z mutant 545 ng-2026.ts:147 StringLiteral  referee=kept (13.2s)
+2026-12-22T02:49:51Z mutant 545 judged: kept
+2026-12-22T02:49:53Z mutant 549 ng-2026.ts:148 ConditionalExpression  triage=write
+2026-12-22T02:49:53Z mutant 549 ng-2026.ts:148 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:50:25Z mutant 549 ng-2026.ts:148 ConditionalExpression  writer attempt 1 wrote test/ng-2026-pair-price.test.ts (32.0s)
+2026-12-22T02:50:37Z mutant 549 ng-2026.ts:148 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T02:50:37Z mutant 549 judged: kept
+2026-12-22T02:50:41Z mutant 551 ng-2026.ts:148 StringLiteral  triage=write
+2026-12-22T02:50:41Z mutant 551 ng-2026.ts:148 StringLiteral  writer attempt 1 started
+2026-12-22T02:51:50Z mutant 551 ng-2026.ts:148 StringLiteral  writer attempt 1 wrote test/ng-2026-pair-price.test.ts (69.2s)
+2026-12-22T02:52:04Z mutant 551 ng-2026.ts:148 StringLiteral  referee=kept (13.1s)
+2026-12-22T02:52:04Z mutant 551 judged: kept
+2026-12-22T02:52:06Z mutant 555 ng-2026.ts:149 ConditionalExpression  triage=write
+2026-12-22T02:52:06Z mutant 555 ng-2026.ts:149 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:53:07Z mutant 555 ng-2026.ts:149 ConditionalExpression  writer attempt 1 wrote test/ng-2026-own-move.test.ts (60.4s)
+2026-12-22T02:53:18Z mutant 555 ng-2026.ts:149 ConditionalExpression  referee=kept (11.5s)
+2026-12-22T02:53:18Z mutant 555 judged: kept
+2026-12-22T02:53:21Z mutant 563 ng-2026.ts:155 ConditionalExpression  triage=write
+2026-12-22T02:53:21Z mutant 563 ng-2026.ts:155 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:53:50Z mutant 563 ng-2026.ts:155 ConditionalExpression  writer attempt 1 wrote test/ng-2026-status.test.ts (28.6s)
+2026-12-22T02:54:02Z mutant 563 ng-2026.ts:155 ConditionalExpression  referee=kept (12.7s)
+2026-12-22T02:54:02Z mutant 563 judged: kept
+2026-12-22T02:54:04Z mutant 567 ng-2026.ts:155 StringLiteral  triage=write
+2026-12-22T02:54:04Z mutant 567 ng-2026.ts:155 StringLiteral  writer attempt 1 started
+2026-12-22T02:55:27Z mutant 567 ng-2026.ts:155 StringLiteral  writer attempt 1 wrote test/ng-2026-status.test.ts (82.4s)
+2026-12-22T02:55:39Z mutant 567 ng-2026.ts:155 StringLiteral  referee=kept (12.3s)
+2026-12-22T02:55:39Z mutant 567 judged: kept
+2026-12-22T02:55:42Z mutant 572 ng-2026.ts:163 ConditionalExpression  triage=write
+2026-12-22T02:55:42Z mutant 572 ng-2026.ts:163 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:56:13Z mutant 572 ng-2026.ts:163 ConditionalExpression  writer attempt 1 wrote test/ng-2026-income-year.test.ts (30.9s)
+2026-12-22T02:56:26Z mutant 572 ng-2026.ts:163 ConditionalExpression  referee=kept (12.8s)
+2026-12-22T02:56:26Z mutant 572 judged: kept
+2026-12-22T02:56:28Z mutant 576 ng-2026.ts:169 ConditionalExpression  triage=write
+2026-12-22T02:56:28Z mutant 576 ng-2026.ts:169 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:57:07Z mutant 576 ng-2026.ts:169 ConditionalExpression  writer attempt 1 wrote test/ng-2026-unpriced-airdrop.test.ts (38.3s)
+2026-12-22T02:57:19Z mutant 576 ng-2026.ts:169 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T02:57:19Z mutant 576 judged: kept
+2026-12-22T02:57:22Z mutant 578 ng-2026.ts:170 ConditionalExpression  triage answer is not valid JSON, retrying
+2026-12-22T02:57:26Z mutant 578 ng-2026.ts:170 ConditionalExpression  triage=write
+2026-12-22T02:57:26Z mutant 578 ng-2026.ts:170 ConditionalExpression  writer attempt 1 started
+2026-12-22T02:58:05Z mutant 578 ng-2026.ts:170 ConditionalExpression  writer attempt 1 wrote test/ng-2026-airdrop-rules.test.ts (39.0s)
+2026-12-22T02:58:16Z mutant 578 ng-2026.ts:170 ConditionalExpression  referee=kept (11.6s)
+2026-12-22T02:58:16Z mutant 578 judged: kept
+2026-12-22T02:58:19Z mutant 585 ng-2026.ts:170 ArrayDeclaration  triage=write
+2026-12-22T02:58:19Z mutant 585 ng-2026.ts:170 ArrayDeclaration  writer attempt 1 started
+2026-12-22T02:58:46Z mutant 585 ng-2026.ts:170 ArrayDeclaration  writer attempt 1 wrote test/ng-2026-airdrop-rules.test.ts (27.6s)
+2026-12-22T02:58:59Z mutant 585 ng-2026.ts:170 ArrayDeclaration  referee=kept (12.6s)
+2026-12-22T02:58:59Z mutant 585 judged: kept
+2026-12-22T02:59:01Z mutant 586 ng-2026.ts:170 StringLiteral  triage=write
+2026-12-22T02:59:01Z mutant 586 ng-2026.ts:170 StringLiteral  writer attempt 1 started
+2026-12-22T02:59:23Z mutant 586 ng-2026.ts:170 StringLiteral  writer attempt 1 wrote test/ng-2026-airdrop-rules.test.ts (22.3s)
+2026-12-22T02:59:37Z mutant 586 ng-2026.ts:170 StringLiteral  referee=kept (13.2s)
+2026-12-22T02:59:37Z mutant 586 judged: kept
+2026-12-22T02:59:40Z mutant 598 ng-2026.ts:183 MethodExpression  triage=write
+2026-12-22T02:59:40Z mutant 598 ng-2026.ts:183 MethodExpression  writer attempt 1 started
+2026-12-22T03:00:33Z mutant 598 ng-2026.ts:183 MethodExpression  writer attempt 1 wrote test/ng-2026-unpriced-airdrop.test.ts (52.6s)
+2026-12-22T03:00:45Z mutant 598 ng-2026.ts:183 MethodExpression  referee=kept (12.1s)
+2026-12-22T03:00:45Z mutant 598 judged: kept
+2026-12-22T03:00:48Z mutant 600 ng-2026.ts:183 ConditionalExpression  triage=write
+2026-12-22T03:00:48Z mutant 600 ng-2026.ts:183 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:01:36Z mutant 600 ng-2026.ts:183 ConditionalExpression  writer attempt 1 wrote test/ng-2026-unpriced-airdrop.test.ts (47.4s)
+2026-12-22T03:01:47Z mutant 600 ng-2026.ts:183 ConditionalExpression  referee=kept (11.5s)
+2026-12-22T03:01:47Z mutant 600 judged: kept
+2026-12-22T03:01:50Z mutant 606 ng-2026.ts:190 StringLiteral  triage=write
+2026-12-22T03:01:50Z mutant 606 ng-2026.ts:190 StringLiteral  writer attempt 1 started
+2026-12-22T03:02:16Z mutant 606 ng-2026.ts:190 StringLiteral  writer attempt 1 wrote test/ng-2026-pack-id.test.ts (25.9s)
+2026-12-22T03:02:28Z mutant 606 ng-2026.ts:190 StringLiteral  referee=kept (12.7s)
+2026-12-22T03:02:28Z mutant 606 judged: kept
+2026-12-22T03:02:31Z mutant 608 ng-2026.ts:195 MethodExpression  triage=write
+2026-12-22T03:02:31Z mutant 608 ng-2026.ts:195 MethodExpression  writer attempt 1 started
+2026-12-22T03:03:18Z mutant 608 ng-2026.ts:195 MethodExpression  writer attempt 1 wrote test/ng-2026-cost-status.test.ts (46.4s)
+2026-12-22T03:03:31Z mutant 608 ng-2026.ts:195 MethodExpression  referee=kept (13.2s)
+2026-12-22T03:03:31Z mutant 608 judged: kept
+2026-12-22T03:03:34Z mutant 609 ng-2026.ts:195 ArrowFunction  triage=write
+2026-12-22T03:03:34Z mutant 609 ng-2026.ts:195 ArrowFunction  writer attempt 1 started
+2026-12-22T03:04:52Z mutant 609 ng-2026.ts:195 ArrowFunction  writer attempt 1 wrote test/ng-2026-counts.test.ts (77.7s)
+2026-12-22T03:05:05Z mutant 609 ng-2026.ts:195 ArrowFunction  referee=kept (13.0s)
+2026-12-22T03:05:05Z mutant 609 judged: kept
+2026-12-22T03:05:07Z mutant 610 ng-2026.ts:195 ConditionalExpression  triage=write
+2026-12-22T03:05:07Z mutant 610 ng-2026.ts:195 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:06:25Z mutant 610 ng-2026.ts:195 ConditionalExpression  writer attempt 1 wrote test/ng-2026-cost-status.test.ts (77.3s)
+2026-12-22T03:06:37Z mutant 610 ng-2026.ts:195 ConditionalExpression  referee=kept (12.6s)
+2026-12-22T03:06:37Z mutant 610 judged: kept
+2026-12-22T03:06:41Z mutant 611 ng-2026.ts:195 ConditionalExpression  triage=write
+2026-12-22T03:06:41Z mutant 611 ng-2026.ts:195 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:07:19Z mutant 611 ng-2026.ts:195 ConditionalExpression  writer attempt 1 wrote test/ng-2026-unknown-cost.test.ts (37.4s)
+2026-12-22T03:07:31Z mutant 611 ng-2026.ts:195 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T03:07:31Z mutant 611 judged: kept
+2026-12-22T03:07:34Z mutant 612 ng-2026.ts:195 EqualityOperator  triage=write
+2026-12-22T03:07:34Z mutant 612 ng-2026.ts:195 EqualityOperator  writer attempt 1 started
+2026-12-22T03:08:37Z mutant 612 ng-2026.ts:195 EqualityOperator  writer attempt 1 wrote test/ng-2026-cost-counts.test.ts (62.9s)
+2026-12-22T03:08:50Z mutant 612 ng-2026.ts:195 EqualityOperator  referee=kept (12.8s)
+2026-12-22T03:08:50Z mutant 612 judged: kept
+2026-12-22T03:08:54Z mutant 613 ng-2026.ts:195 StringLiteral  triage=write
+2026-12-22T03:08:54Z mutant 613 ng-2026.ts:195 StringLiteral  writer attempt 1 started
+2026-12-22T03:09:45Z mutant 613 ng-2026.ts:195 StringLiteral  writer attempt 1 wrote test/ng-2026-cost-status.test.ts (50.9s)
+2026-12-22T03:09:57Z mutant 613 ng-2026.ts:195 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:09:57Z mutant 613 judged: kept
+2026-12-22T03:10:00Z mutant 614 ng-2026.ts:196 MethodExpression  triage=write
+2026-12-22T03:10:00Z mutant 614 ng-2026.ts:196 MethodExpression  writer attempt 1 started
+2026-12-22T03:10:58Z mutant 614 ng-2026.ts:196 MethodExpression  writer attempt 1 wrote test/ng-2026-partial-cost.test.ts (57.9s)
+2026-12-22T03:11:11Z mutant 614 ng-2026.ts:196 MethodExpression  referee=kept (12.8s)
+2026-12-22T03:11:11Z mutant 614 judged: kept
+2026-12-22T03:11:14Z mutant 615 ng-2026.ts:196 ArrowFunction  triage=write
+2026-12-22T03:11:14Z mutant 615 ng-2026.ts:196 ArrowFunction  writer attempt 1 started
+2026-12-22T03:12:33Z mutant 615 ng-2026.ts:196 ArrowFunction  writer attempt 1 wrote test/ng-2026-partial-cost.test.ts (79.6s)
+2026-12-22T03:12:45Z mutant 615 ng-2026.ts:196 ArrowFunction  referee=kept (11.9s)
+2026-12-22T03:12:45Z mutant 615 judged: kept
+2026-12-22T03:12:48Z mutant 616 ng-2026.ts:196 ConditionalExpression  triage=write
+2026-12-22T03:12:48Z mutant 616 ng-2026.ts:196 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:13:49Z mutant 616 ng-2026.ts:196 ConditionalExpression  writer attempt 1 wrote test/ng-2026-partial-cost.test.ts (60.9s)
+2026-12-22T03:14:02Z mutant 616 ng-2026.ts:196 ConditionalExpression  referee=kept (13.3s)
+2026-12-22T03:14:02Z mutant 616 judged: kept
+2026-12-22T03:14:06Z mutant 618 ng-2026.ts:196 EqualityOperator  triage=write
+2026-12-22T03:14:06Z mutant 618 ng-2026.ts:196 EqualityOperator  writer attempt 1 started
+2026-12-22T03:14:53Z mutant 618 ng-2026.ts:196 EqualityOperator  writer attempt 1 wrote test/ng-2026-counts.test.ts (47.1s)
+2026-12-22T03:15:06Z mutant 618 ng-2026.ts:196 EqualityOperator  referee=kept (13.1s)
+2026-12-22T03:15:06Z mutant 618 judged: kept
+2026-12-22T03:15:10Z mutant 617 ng-2026.ts:196 ConditionalExpression  triage=write
+2026-12-22T03:15:10Z mutant 617 ng-2026.ts:196 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:15:51Z mutant 617 ng-2026.ts:196 ConditionalExpression  writer attempt 1 wrote test/ng-2026-cost-counts.test.ts (41.0s)
+2026-12-22T03:16:03Z mutant 617 ng-2026.ts:196 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T03:16:03Z mutant 617 judged: kept
+2026-12-22T03:16:07Z mutant 619 ng-2026.ts:196 StringLiteral  triage=write
+2026-12-22T03:16:07Z mutant 619 ng-2026.ts:196 StringLiteral  writer attempt 1 started
+2026-12-22T03:17:25Z mutant 619 ng-2026.ts:196 StringLiteral  writer attempt 1 wrote test/ng-2026-counts.test.ts (77.8s)
+2026-12-22T03:17:37Z mutant 619 ng-2026.ts:196 StringLiteral  referee=kept (12.2s)
+2026-12-22T03:17:37Z mutant 619 judged: kept
+2026-12-22T03:17:41Z mutant 620 ng-2026.ts:197 MethodExpression  triage=write
+2026-12-22T03:17:41Z mutant 620 ng-2026.ts:197 MethodExpression  writer attempt 1 started
+2026-12-22T03:18:06Z mutant 620 ng-2026.ts:197 MethodExpression  writer attempt 1 wrote test/ng-2026-unpriced-count.test.ts (25.6s)
+2026-12-22T03:18:19Z mutant 620 ng-2026.ts:197 MethodExpression  referee=kept (12.5s)
+2026-12-22T03:18:19Z mutant 620 judged: kept
+2026-12-22T03:18:22Z mutant 622 ng-2026.ts:197 ConditionalExpression  triage=write
+2026-12-22T03:18:22Z mutant 622 ng-2026.ts:197 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:18:54Z mutant 622 ng-2026.ts:197 ConditionalExpression  writer attempt 1 wrote test/ng-2026-unpriced-count.test.ts (31.8s)
+2026-12-22T03:19:06Z mutant 622 ng-2026.ts:197 ConditionalExpression  referee=kept (12.0s)
+2026-12-22T03:19:06Z mutant 622 judged: kept
+2026-12-22T03:19:09Z mutant 628 ng-2026.ts:212 ArrowFunction  triage=write
+2026-12-22T03:19:09Z mutant 628 ng-2026.ts:212 ArrowFunction  writer attempt 1 started
+2026-12-22T03:19:57Z mutant 628 ng-2026.ts:212 ArrowFunction  writer attempt 1 wrote test/ng-2026-gain-usd.test.ts (47.8s)
+2026-12-22T03:20:10Z mutant 628 ng-2026.ts:212 ArrowFunction  referee=kept (12.5s)
+2026-12-22T03:20:10Z mutant 628 judged: kept
+2026-12-22T03:20:13Z mutant 630 ng-2026.ts:212 ConditionalExpression  triage=write
+2026-12-22T03:20:13Z mutant 630 ng-2026.ts:212 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:20:48Z mutant 630 ng-2026.ts:212 ConditionalExpression  writer attempt 1 wrote test/ng-2026-gain-usd.test.ts (34.6s)
+2026-12-22T03:21:00Z mutant 630 ng-2026.ts:212 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T03:21:00Z mutant 630 judged: kept
+2026-12-22T03:21:04Z mutant 464 ng-2026.ts:8 StringLiteral  triage=write
+2026-12-22T03:21:04Z mutant 464 ng-2026.ts:8 StringLiteral  writer attempt 1 started
+2026-12-22T03:21:23Z mutant 464 ng-2026.ts:8 StringLiteral  writer attempt 1 wrote test/ng-2026-citation.test.ts (18.1s)
+2026-12-22T03:21:35Z mutant 464 ng-2026.ts:8 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:21:35Z mutant 464 judged: kept
+2026-12-22T03:21:38Z mutant 473 ng-2026.ts:25 StringLiteral  triage=write
+2026-12-22T03:21:38Z mutant 473 ng-2026.ts:25 StringLiteral  writer attempt 1 started
+2026-12-22T03:22:14Z mutant 473 ng-2026.ts:25 StringLiteral  writer attempt 1 wrote test/ng-2026-pack-id.test.ts (36.0s)
+2026-12-22T03:22:27Z mutant 473 ng-2026.ts:25 StringLiteral  referee=kept (12.3s)
+2026-12-22T03:22:27Z mutant 473 judged: kept
+2026-12-22T03:22:29Z mutant 474 ng-2026.ts:26 StringLiteral  triage=write
+2026-12-22T03:22:29Z mutant 474 ng-2026.ts:26 StringLiteral  writer attempt 1 started
+2026-12-22T03:22:45Z mutant 474 ng-2026.ts:26 StringLiteral  writer attempt 1 wrote test/ng-2026-meta.test.ts (15.5s)
+2026-12-22T03:22:56Z mutant 474 ng-2026.ts:26 StringLiteral  referee=kept (11.2s)
+2026-12-22T03:22:56Z mutant 474 judged: kept
+2026-12-22T03:23:00Z mutant 475 ng-2026.ts:27 StringLiteral  triage=skip
+2026-12-22T03:23:00Z mutant 475 skipped: triage: The mutated value is the human-readable display name of the pack. No tax computation, rule, or date logic reads it, and no existing test reaches this file. A test would only pin cosmetic metadata.
+2026-12-22T03:23:03Z mutant 479 ng-2026.ts:30 StringLiteral  triage=write
+2026-12-22T03:23:03Z mutant 479 ng-2026.ts:30 StringLiteral  writer attempt 1 started
+2026-12-22T03:23:33Z mutant 479 ng-2026.ts:30 StringLiteral  writer attempt 1 wrote test/ng-2026-home-currency.test.ts (29.4s)
+2026-12-22T03:23:45Z mutant 479 ng-2026.ts:30 StringLiteral  referee=kept (12.3s)
+2026-12-22T03:23:45Z mutant 479 judged: kept
+2026-12-22T03:23:48Z mutant 480 ng-2026.ts:31 ArrayDeclaration  triage=write
+2026-12-22T03:23:48Z mutant 480 ng-2026.ts:31 ArrayDeclaration  writer attempt 1 started
+2026-12-22T03:24:05Z mutant 480 ng-2026.ts:31 ArrayDeclaration  writer attempt 1 wrote test/ng-2026-rules.test.ts (16.9s)
+2026-12-22T03:24:18Z mutant 480 ng-2026.ts:31 ArrayDeclaration  referee=kept (12.7s)
+2026-12-22T03:24:18Z mutant 480 judged: kept
+2026-12-22T03:24:21Z mutant 481 ng-2026.ts:32 ObjectLiteral  triage=write
+2026-12-22T03:24:21Z mutant 481 ng-2026.ts:32 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:24:38Z mutant 481 ng-2026.ts:32 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (17.4s)
+2026-12-22T03:24:50Z mutant 481 ng-2026.ts:32 ObjectLiteral  referee=kept (11.6s)
+2026-12-22T03:24:50Z mutant 481 judged: kept
+2026-12-22T03:24:52Z mutant 482 ng-2026.ts:32 StringLiteral  triage=write
+2026-12-22T03:24:52Z mutant 482 ng-2026.ts:32 StringLiteral  writer attempt 1 started
+2026-12-22T03:25:19Z mutant 482 ng-2026.ts:32 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (27.0s)
+2026-12-22T03:25:31Z mutant 482 ng-2026.ts:32 StringLiteral  referee=kept (11.9s)
+2026-12-22T03:25:31Z mutant 482 judged: kept
+2026-12-22T03:25:34Z mutant 483 ng-2026.ts:32 StringLiteral  triage=write
+2026-12-22T03:25:34Z mutant 483 ng-2026.ts:32 StringLiteral  writer attempt 1 started
+2026-12-22T03:26:01Z mutant 483 ng-2026.ts:32 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (27.2s)
+2026-12-22T03:26:13Z mutant 483 ng-2026.ts:32 StringLiteral  referee=kept (11.7s)
+2026-12-22T03:26:13Z mutant 483 judged: kept
+2026-12-22T03:26:15Z mutant 485 ng-2026.ts:33 ObjectLiteral  triage=write
+2026-12-22T03:26:15Z mutant 485 ng-2026.ts:33 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:26:43Z mutant 485 ng-2026.ts:33 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (27.1s)
+2026-12-22T03:26:55Z mutant 485 ng-2026.ts:33 ObjectLiteral  referee=kept (12.4s)
+2026-12-22T03:26:55Z mutant 485 judged: kept
+2026-12-22T03:26:59Z mutant 484 ng-2026.ts:32 StringLiteral  triage=write
+2026-12-22T03:26:59Z mutant 484 ng-2026.ts:32 StringLiteral  writer attempt 1 started
+2026-12-22T03:27:31Z mutant 484 ng-2026.ts:32 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (32.3s)
+2026-12-22T03:27:43Z mutant 484 ng-2026.ts:32 StringLiteral  referee=kept (12.2s)
+2026-12-22T03:27:43Z mutant 484 judged: kept
+2026-12-22T03:27:46Z mutant 486 ng-2026.ts:34 StringLiteral  triage=write
+2026-12-22T03:27:46Z mutant 486 ng-2026.ts:34 StringLiteral  writer attempt 1 started
+2026-12-22T03:28:16Z mutant 486 ng-2026.ts:34 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (30.5s)
+2026-12-22T03:28:28Z mutant 486 ng-2026.ts:34 StringLiteral  referee=kept (11.5s)
+2026-12-22T03:28:28Z mutant 486 judged: kept
+2026-12-22T03:28:30Z mutant 487 ng-2026.ts:35 StringLiteral  triage=write
+2026-12-22T03:28:30Z mutant 487 ng-2026.ts:35 StringLiteral  writer attempt 1 started
+2026-12-22T03:28:48Z mutant 487 ng-2026.ts:35 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (17.7s)
+2026-12-22T03:28:59Z mutant 487 ng-2026.ts:35 StringLiteral  referee=kept (11.5s)
+2026-12-22T03:28:59Z mutant 487 judged: kept
+2026-12-22T03:29:02Z mutant 488 ng-2026.ts:36 StringLiteral  triage=write
+2026-12-22T03:29:02Z mutant 488 ng-2026.ts:36 StringLiteral  writer attempt 1 started
+2026-12-22T03:29:20Z mutant 488 ng-2026.ts:36 StringLiteral  writer attempt 1 wrote test/ng-2026-rule-sources.test.ts (17.6s)
+2026-12-22T03:29:31Z mutant 488 ng-2026.ts:36 StringLiteral  referee=kept (11.2s)
+2026-12-22T03:29:31Z mutant 488 judged: kept
+2026-12-22T03:29:34Z mutant 489 ng-2026.ts:38 ObjectLiteral  triage=write
+2026-12-22T03:29:34Z mutant 489 ng-2026.ts:38 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:30:02Z mutant 489 ng-2026.ts:38 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (28.2s)
+2026-12-22T03:30:14Z mutant 489 ng-2026.ts:38 ObjectLiteral  referee=kept (11.8s)
+2026-12-22T03:30:14Z mutant 489 judged: kept
+2026-12-22T03:30:18Z mutant 490 ng-2026.ts:39 StringLiteral  triage=write
+2026-12-22T03:30:18Z mutant 490 ng-2026.ts:39 StringLiteral  writer attempt 1 started
+2026-12-22T03:30:44Z mutant 490 ng-2026.ts:39 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (25.3s)
+2026-12-22T03:30:56Z mutant 490 ng-2026.ts:39 StringLiteral  referee=kept (12.2s)
+2026-12-22T03:30:56Z mutant 490 judged: kept
+2026-12-22T03:31:00Z mutant 492 ng-2026.ts:41 StringLiteral  triage=write
+2026-12-22T03:31:00Z mutant 492 ng-2026.ts:41 StringLiteral  writer attempt 1 started
+2026-12-22T03:31:31Z mutant 492 ng-2026.ts:41 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (31.3s)
+2026-12-22T03:31:44Z mutant 492 ng-2026.ts:41 StringLiteral  referee=kept (12.4s)
+2026-12-22T03:31:44Z mutant 492 judged: kept
+2026-12-22T03:31:48Z mutant 491 ng-2026.ts:40 StringLiteral  triage=write
+2026-12-22T03:31:48Z mutant 491 ng-2026.ts:40 StringLiteral  writer attempt 1 started
+2026-12-22T03:32:04Z mutant 491 ng-2026.ts:40 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (16.6s)
+2026-12-22T03:32:16Z mutant 491 ng-2026.ts:40 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:32:16Z mutant 491 judged: kept
+2026-12-22T03:32:20Z mutant 493 ng-2026.ts:43 ObjectLiteral  triage=write
+2026-12-22T03:32:20Z mutant 493 ng-2026.ts:43 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:32:49Z mutant 493 ng-2026.ts:43 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (29.3s)
+2026-12-22T03:33:02Z mutant 493 ng-2026.ts:43 ObjectLiteral  referee=kept (12.3s)
+2026-12-22T03:33:02Z mutant 493 judged: kept
+2026-12-22T03:33:04Z mutant 494 ng-2026.ts:44 StringLiteral  triage=write
+2026-12-22T03:33:04Z mutant 494 ng-2026.ts:44 StringLiteral  writer attempt 1 started
+2026-12-22T03:33:31Z mutant 494 ng-2026.ts:44 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (27.1s)
+2026-12-22T03:33:43Z mutant 494 ng-2026.ts:44 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:33:43Z mutant 494 judged: kept
+2026-12-22T03:33:47Z mutant 495 ng-2026.ts:45 StringLiteral  triage=skip
+2026-12-22T03:33:47Z mutant 495 skipped: triage: The mutant blanks a user-facing explanatory string in a rules pack. No test loads this module, and the change affects displayed copy rather than computed tax behaviour. Only a generic 'every rule has non-empty text' check would kill it, which is low value for the effort.
+2026-12-22T03:33:50Z mutant 496 ng-2026.ts:46 StringLiteral  triage=write
+2026-12-22T03:33:50Z mutant 496 ng-2026.ts:46 StringLiteral  writer attempt 1 started
+2026-12-22T03:34:16Z mutant 496 ng-2026.ts:46 StringLiteral  writer attempt 1 wrote test/ng-2026-rule-sources.test.ts (25.5s)
+2026-12-22T03:34:28Z mutant 496 ng-2026.ts:46 StringLiteral  referee=kept (12.3s)
+2026-12-22T03:34:28Z mutant 496 judged: kept
+2026-12-22T03:34:32Z mutant 497 ng-2026.ts:48 ObjectLiteral  triage=write
+2026-12-22T03:34:32Z mutant 497 ng-2026.ts:48 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:35:04Z mutant 497 ng-2026.ts:48 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (31.6s)
+2026-12-22T03:35:15Z mutant 497 ng-2026.ts:48 ObjectLiteral  referee=kept (11.7s)
+2026-12-22T03:35:15Z mutant 497 judged: kept
+2026-12-22T03:35:19Z mutant 498 ng-2026.ts:49 StringLiteral  triage=write
+2026-12-22T03:35:19Z mutant 498 ng-2026.ts:49 StringLiteral  writer attempt 1 started
+2026-12-22T03:35:57Z mutant 498 ng-2026.ts:49 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (37.7s)
+2026-12-22T03:36:09Z mutant 498 ng-2026.ts:49 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:36:09Z mutant 498 judged: kept
+2026-12-22T03:36:13Z mutant 499 ng-2026.ts:50 StringLiteral  triage=write
+2026-12-22T03:36:13Z mutant 499 ng-2026.ts:50 StringLiteral  writer attempt 1 started
+2026-12-22T03:36:44Z mutant 499 ng-2026.ts:50 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (30.3s)
+2026-12-22T03:36:55Z mutant 499 ng-2026.ts:50 StringLiteral  referee=kept (11.3s)
+2026-12-22T03:36:55Z mutant 499 judged: kept
+2026-12-22T03:36:58Z mutant 501 ng-2026.ts:53 ObjectLiteral  triage=write
+2026-12-22T03:36:58Z mutant 501 ng-2026.ts:53 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:37:26Z mutant 501 ng-2026.ts:53 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (28.1s)
+2026-12-22T03:37:39Z mutant 501 ng-2026.ts:53 ObjectLiteral  referee=kept (12.3s)
+2026-12-22T03:37:39Z mutant 501 judged: kept
+2026-12-22T03:37:43Z mutant 500 ng-2026.ts:51 StringLiteral  triage=write
+2026-12-22T03:37:43Z mutant 500 ng-2026.ts:51 StringLiteral  writer attempt 1 started
+2026-12-22T03:38:13Z mutant 500 ng-2026.ts:51 StringLiteral  writer attempt 1 wrote test/ng-2026-rule-sources.test.ts (29.7s)
+2026-12-22T03:38:24Z mutant 500 ng-2026.ts:51 StringLiteral  referee=kept (11.8s)
+2026-12-22T03:38:24Z mutant 500 judged: kept
+2026-12-22T03:38:31Z mutant 502 ng-2026.ts:54 StringLiteral  triage=write
+2026-12-22T03:38:31Z mutant 502 ng-2026.ts:54 StringLiteral  writer attempt 1 started
+2026-12-22T03:39:38Z mutant 502 ng-2026.ts:54 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (67.3s)
+2026-12-22T03:39:50Z mutant 502 ng-2026.ts:54 StringLiteral  referee=kept (12.3s)
+2026-12-22T03:39:50Z mutant 502 judged: kept
+2026-12-22T03:39:54Z mutant 503 ng-2026.ts:55 StringLiteral  triage=write
+2026-12-22T03:39:54Z mutant 503 ng-2026.ts:55 StringLiteral  writer attempt 1 started
+2026-12-22T03:40:20Z mutant 503 ng-2026.ts:55 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (25.7s)
+2026-12-22T03:40:32Z mutant 503 ng-2026.ts:55 StringLiteral  referee=kept (11.7s)
+2026-12-22T03:40:32Z mutant 503 judged: kept
+2026-12-22T03:40:35Z mutant 504 ng-2026.ts:56 StringLiteral  triage=write
+2026-12-22T03:40:35Z mutant 504 ng-2026.ts:56 StringLiteral  writer attempt 1 started
+2026-12-22T03:40:58Z mutant 504 ng-2026.ts:56 StringLiteral  writer attempt 1 wrote test/ng-2026-rule-sources.test.ts (22.1s)
+2026-12-22T03:41:10Z mutant 504 ng-2026.ts:56 StringLiteral  referee=kept (12.2s)
+2026-12-22T03:41:10Z mutant 504 judged: kept
+2026-12-22T03:41:12Z mutant 505 ng-2026.ts:58 ObjectLiteral  triage=write
+2026-12-22T03:41:12Z mutant 505 ng-2026.ts:58 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:41:35Z mutant 505 ng-2026.ts:58 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (22.6s)
+2026-12-22T03:41:47Z mutant 505 ng-2026.ts:58 ObjectLiteral  referee=kept (11.7s)
+2026-12-22T03:41:47Z mutant 505 judged: kept
+2026-12-22T03:41:50Z mutant 506 ng-2026.ts:59 StringLiteral  triage=write
+2026-12-22T03:41:50Z mutant 506 ng-2026.ts:59 StringLiteral  writer attempt 1 started
+2026-12-22T03:42:19Z mutant 506 ng-2026.ts:59 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (28.5s)
+2026-12-22T03:42:31Z mutant 506 ng-2026.ts:59 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:42:31Z mutant 506 judged: kept
+2026-12-22T03:42:33Z mutant 507 ng-2026.ts:60 StringLiteral  triage=write
+2026-12-22T03:42:33Z mutant 507 ng-2026.ts:60 StringLiteral  writer attempt 1 started
+2026-12-22T03:43:06Z mutant 507 ng-2026.ts:60 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (33.0s)
+2026-12-22T03:43:19Z mutant 507 ng-2026.ts:60 StringLiteral  referee=kept (12.9s)
+2026-12-22T03:43:19Z mutant 507 judged: kept
+2026-12-22T03:43:22Z mutant 508 ng-2026.ts:61 StringLiteral  triage=write
+2026-12-22T03:43:22Z mutant 508 ng-2026.ts:61 StringLiteral  writer attempt 1 started
+2026-12-22T03:43:49Z mutant 508 ng-2026.ts:61 StringLiteral  writer attempt 1 wrote test/ng-2026-sources.test.ts (27.6s)
+2026-12-22T03:44:01Z mutant 508 ng-2026.ts:61 StringLiteral  referee=kept (11.9s)
+2026-12-22T03:44:01Z mutant 508 judged: kept
+2026-12-22T03:44:06Z mutant 510 ng-2026.ts:64 StringLiteral  triage=write
+2026-12-22T03:44:06Z mutant 510 ng-2026.ts:64 StringLiteral  writer attempt 1 started
+2026-12-22T03:45:09Z mutant 510 ng-2026.ts:64 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (63.3s)
+2026-12-22T03:45:23Z mutant 510 ng-2026.ts:64 StringLiteral  referee=kept (13.1s)
+2026-12-22T03:45:23Z mutant 510 judged: kept
+2026-12-22T03:45:26Z mutant 509 ng-2026.ts:63 ObjectLiteral  triage=write
+2026-12-22T03:45:26Z mutant 509 ng-2026.ts:63 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:45:47Z mutant 509 ng-2026.ts:63 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (20.6s)
+2026-12-22T03:45:59Z mutant 509 ng-2026.ts:63 ObjectLiteral  referee=kept (11.5s)
+2026-12-22T03:45:59Z mutant 509 judged: kept
+2026-12-22T03:46:01Z mutant 511 ng-2026.ts:65 StringLiteral  triage=write
+2026-12-22T03:46:01Z mutant 511 ng-2026.ts:65 StringLiteral  writer attempt 1 started
+2026-12-22T03:46:30Z mutant 511 ng-2026.ts:65 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (28.3s)
+2026-12-22T03:46:41Z mutant 511 ng-2026.ts:65 StringLiteral  referee=kept (11.9s)
+2026-12-22T03:46:41Z mutant 511 judged: kept
+2026-12-22T03:46:45Z mutant 512 ng-2026.ts:67 StringLiteral  triage=write
+2026-12-22T03:46:45Z mutant 512 ng-2026.ts:67 StringLiteral  writer attempt 1 started
+2026-12-22T03:47:14Z mutant 512 ng-2026.ts:67 StringLiteral  writer attempt 1 wrote test/ng-2026-sources.test.ts (28.7s)
+2026-12-22T03:47:27Z mutant 512 ng-2026.ts:67 StringLiteral  referee=kept (12.8s)
+2026-12-22T03:47:27Z mutant 512 judged: kept
+2026-12-22T03:47:31Z mutant 513 ng-2026.ts:69 ObjectLiteral  triage=write
+2026-12-22T03:47:31Z mutant 513 ng-2026.ts:69 ObjectLiteral  writer attempt 1 started
+2026-12-22T03:47:50Z mutant 513 ng-2026.ts:69 ObjectLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (18.9s)
+2026-12-22T03:48:03Z mutant 513 ng-2026.ts:69 ObjectLiteral  referee=kept (12.8s)
+2026-12-22T03:48:03Z mutant 513 judged: kept
+2026-12-22T03:48:05Z mutant 515 ng-2026.ts:71 StringLiteral  triage=write
+2026-12-22T03:48:05Z mutant 515 ng-2026.ts:71 StringLiteral  writer attempt 1 started
+2026-12-22T03:48:26Z mutant 515 ng-2026.ts:71 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (20.4s)
+2026-12-22T03:48:38Z mutant 515 ng-2026.ts:71 StringLiteral  referee=kept (11.9s)
+2026-12-22T03:48:38Z mutant 515 judged: kept
+2026-12-22T03:48:41Z mutant 514 ng-2026.ts:70 StringLiteral  triage=write
+2026-12-22T03:48:41Z mutant 514 ng-2026.ts:70 StringLiteral  writer attempt 1 started
+2026-12-22T03:49:08Z mutant 514 ng-2026.ts:70 StringLiteral  writer attempt 1 wrote test/ng-2026-rules.test.ts (27.6s)
+2026-12-22T03:49:21Z mutant 514 ng-2026.ts:70 StringLiteral  referee=kept (12.6s)
+2026-12-22T03:49:21Z mutant 514 judged: kept
+2026-12-22T03:49:25Z mutant 516 ng-2026.ts:72 StringLiteral  triage=skip
+2026-12-22T03:49:25Z mutant 516 skipped: triage: The mutated value is a human-readable citation string in a static content pack. No test loads this module, and the change affects only displayed attribution, not computed tax results. A dedicated test would be low value relative to its cost.
+2026-12-22T03:49:29Z mutant 517 ng-2026.ts:75 ArrayDeclaration  triage=write
+2026-12-22T03:49:29Z mutant 517 ng-2026.ts:75 ArrayDeclaration  writer attempt 1 started
+2026-12-22T03:49:54Z mutant 517 ng-2026.ts:75 ArrayDeclaration  writer attempt 1 wrote test/ng-2026-sources.test.ts (25.0s)
+2026-12-22T03:50:06Z mutant 517 ng-2026.ts:75 ArrayDeclaration  referee=kept (12.7s)
+2026-12-22T03:50:06Z mutant 517 judged: kept
+2026-12-22T03:50:10Z mutant 518 ng-2026.ts:77 StringLiteral  triage=write
+2026-12-22T03:50:10Z mutant 518 ng-2026.ts:77 StringLiteral  writer attempt 1 started
+2026-12-22T03:50:38Z mutant 518 ng-2026.ts:77 StringLiteral  writer attempt 1 wrote test/ng-2026-sources.test.ts (28.3s)
+2026-12-22T03:50:51Z mutant 518 ng-2026.ts:77 StringLiteral  referee=kept (12.9s)
+2026-12-22T03:50:51Z mutant 518 judged: kept
+2026-12-22T03:50:53Z mutant 519 ng-2026.ts:78 StringLiteral  triage=write
+2026-12-22T03:50:53Z mutant 519 ng-2026.ts:78 StringLiteral  writer attempt 1 started
+2026-12-22T03:51:11Z mutant 519 ng-2026.ts:78 StringLiteral  writer attempt 1 wrote test/ng-2026-sources.test.ts (17.7s)
+2026-12-22T03:51:23Z mutant 519 ng-2026.ts:78 StringLiteral  referee=kept (12.1s)
+2026-12-22T03:51:23Z mutant 519 judged: kept
+2026-12-22T03:51:27Z mutant 520 ng-2026.ts:79 StringLiteral  triage=write
+2026-12-22T03:51:27Z mutant 520 ng-2026.ts:79 StringLiteral  writer attempt 1 started
+2026-12-22T03:52:29Z mutant 520 ng-2026.ts:79 StringLiteral  writer attempt 1 wrote test/ng-2026-sources.test.ts (62.8s)
+2026-12-22T03:52:42Z mutant 520 ng-2026.ts:79 StringLiteral  referee=kept (12.0s)
+2026-12-22T03:52:42Z mutant 520 judged: kept
+2026-12-22T03:52:45Z mutant 521 ng-2026.ts:80 StringLiteral  triage=write
+2026-12-22T03:52:45Z mutant 521 ng-2026.ts:80 StringLiteral  writer attempt 1 started
+2026-12-22T03:53:01Z mutant 521 ng-2026.ts:80 StringLiteral  writer attempt 1 wrote test/ng-2026-sources.test.ts (16.0s)
+2026-12-22T03:53:13Z mutant 521 ng-2026.ts:80 StringLiteral  referee=kept (12.2s)
+2026-12-22T03:53:13Z mutant 521 judged: kept
+2026-12-22T03:53:17Z mutant 701 uk-2026.ts:161 ConditionalExpression  triage=write
+2026-12-22T03:53:17Z mutant 701 uk-2026.ts:161 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:54:48Z mutant 701 uk-2026.ts:161 ConditionalExpression  writer attempt 1 wrote test/uk-2026-year-end.test.ts (91.8s)
+2026-12-22T03:55:01Z mutant 701 uk-2026.ts:161 ConditionalExpression  referee=kept (12.9s)
+2026-12-22T03:55:01Z mutant 701 judged: kept
+2026-12-22T03:55:04Z mutant 702 uk-2026.ts:161 EqualityOperator  triage=write
+2026-12-22T03:55:04Z mutant 702 uk-2026.ts:161 EqualityOperator  writer attempt 1 started
+2026-12-22T03:55:51Z mutant 702 uk-2026.ts:161 EqualityOperator  writer attempt 1 wrote test/uk-2026-year-end.test.ts (47.1s)
+2026-12-22T03:56:05Z mutant 702 uk-2026.ts:161 EqualityOperator  referee=kept (13.9s)
+2026-12-22T03:56:05Z mutant 702 judged: kept
+2026-12-22T03:56:10Z mutant 714 uk-2026.ts:182 ConditionalExpression  triage=write
+2026-12-22T03:56:10Z mutant 714 uk-2026.ts:182 ConditionalExpression  writer attempt 1 started
+2026-12-22T03:57:40Z mutant 714 uk-2026.ts:182 ConditionalExpression  writer attempt 1 wrote test/uk-info-mapping.test.ts (90.6s)
+2026-12-22T03:57:53Z mutant 714 uk-2026.ts:182 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T03:57:53Z mutant 714 judged: kept
+2026-12-22T03:57:55Z mutant 719 uk-2026.ts:185 MethodExpression  triage=write
+2026-12-22T03:57:55Z mutant 719 uk-2026.ts:185 MethodExpression  writer attempt 1 started
+2026-12-22T03:58:53Z mutant 719 uk-2026.ts:185 MethodExpression  writer attempt 1 wrote test/uk-2026-opening-proven.test.ts (58.2s)
+2026-12-22T03:59:07Z mutant 719 uk-2026.ts:185 MethodExpression  referee=kept (13.3s)
+2026-12-22T03:59:07Z mutant 719 judged: kept
+2026-12-22T03:59:09Z mutant 721 uk-2026.ts:185 ArrayDeclaration  triage=harmless
+2026-12-22T03:59:09Z mutant 721 skipped: triage: harmless: When `input.opening` is undefined, the fallback array holds one string. The string has no `wallet` property, so `l.wallet` is `undefined`. `group` is a Set of real wallet strings, so `group.has(undefined)` is false and the filter drops the element. The `forEach` body never runs, and the output is identical to the original `[]` fallback.
+2026-12-22T03:59:13Z mutant 726 uk-2026.ts:190 StringLiteral  triage=write
+2026-12-22T03:59:13Z mutant 726 uk-2026.ts:190 StringLiteral  writer attempt 1 started
+2026-12-22T03:59:35Z mutant 726 uk-2026.ts:190 StringLiteral  writer attempt 1 The test writer created 0 new files. (21.7s)
+2026-12-22T03:59:35Z mutant 726 uk-2026.ts:190 StringLiteral  referee=refused writer_broke_rules
+2026-12-22T03:59:35Z mutant 726 uk-2026.ts:190 StringLiteral  writer attempt 2 started
+2026-12-22T04:00:18Z mutant 726 uk-2026.ts:190 StringLiteral  writer attempt 2 wrote test/uk-opening-lots.test.ts (42.4s)
+2026-12-22T04:00:31Z mutant 726 uk-2026.ts:190 StringLiteral  referee=kept (13.1s)
+2026-12-22T04:00:31Z mutant 726 judged: kept
+2026-12-22T04:00:34Z mutant 731 uk-2026.ts:203 ConditionalExpression  triage=write
+2026-12-22T04:00:34Z mutant 731 uk-2026.ts:203 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:01:22Z mutant 731 uk-2026.ts:203 ConditionalExpression  writer attempt 1 wrote test/uk-2026-unproven.test.ts (47.9s)
+2026-12-22T04:01:36Z mutant 731 uk-2026.ts:203 ConditionalExpression  referee=kept (13.8s)
+2026-12-22T04:01:36Z mutant 731 judged: kept
+2026-12-22T04:01:40Z mutant 740 uk-2026.ts:210 StringLiteral  triage=write
+2026-12-22T04:01:40Z mutant 740 uk-2026.ts:210 StringLiteral  writer attempt 1 started
+2026-12-22T04:02:16Z mutant 740 uk-2026.ts:210 StringLiteral  writer attempt 1 wrote test/uk-2026-sales.test.ts (36.5s)
+2026-12-22T04:02:30Z mutant 740 uk-2026.ts:210 StringLiteral  referee=kept (13.7s)
+2026-12-22T04:02:30Z mutant 740 judged: kept
+2026-12-22T04:02:36Z mutant 741 uk-2026.ts:213 StringLiteral  triage=write
+2026-12-22T04:02:36Z mutant 741 uk-2026.ts:213 StringLiteral  writer attempt 1 started
+2026-12-22T04:03:34Z mutant 741 uk-2026.ts:213 StringLiteral  writer attempt 1 wrote test/uk-2026-sell-side.test.ts (57.3s)
+2026-12-22T04:03:46Z mutant 741 uk-2026.ts:213 StringLiteral  referee=kept (12.7s)
+2026-12-22T04:03:46Z mutant 741 judged: kept
+2026-12-22T04:03:51Z mutant 746 uk-2026.ts:222 StringLiteral  triage=write
+2026-12-22T04:03:51Z mutant 746 uk-2026.ts:222 StringLiteral  writer attempt 1 started
+2026-12-22T04:05:12Z mutant 746 uk-2026.ts:222 StringLiteral  writer attempt 1 wrote test/uk-2026-buy-ids.test.ts (81.0s)
+2026-12-22T04:05:25Z mutant 746 uk-2026.ts:222 StringLiteral  referee=kept (13.0s)
+2026-12-22T04:05:25Z mutant 746 judged: kept
+2026-12-22T04:05:30Z mutant 749 uk-2026.ts:230 ConditionalExpression  triage=write
+2026-12-22T04:05:30Z mutant 749 uk-2026.ts:230 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:06:09Z mutant 749 uk-2026.ts:230 ConditionalExpression  writer attempt 1 wrote test/uk-2026-income.test.ts (39.1s)
+2026-12-22T04:06:21Z mutant 749 uk-2026.ts:230 ConditionalExpression  referee=kept (12.3s)
+2026-12-22T04:06:21Z mutant 749 judged: kept
+2026-12-22T04:06:25Z mutant 751 uk-2026.ts:230 StringLiteral  triage=write
+2026-12-22T04:06:25Z mutant 751 uk-2026.ts:230 StringLiteral  writer attempt 1 started
+2026-12-22T04:07:07Z mutant 751 uk-2026.ts:230 StringLiteral  writer attempt 1 wrote test/uk-2026-income.test.ts (41.5s)
+2026-12-22T04:07:19Z mutant 751 uk-2026.ts:230 StringLiteral  referee=kept (12.2s)
+2026-12-22T04:07:19Z mutant 751 judged: kept
+2026-12-22T04:07:25Z mutant 762 uk-2026.ts:262 ConditionalExpression  triage=write
+2026-12-22T04:07:25Z mutant 762 uk-2026.ts:262 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:09:16Z mutant 762 uk-2026.ts:262 ConditionalExpression  writer attempt 1 wrote test/uk-2026-own-wallet-move.test.ts (111.2s)
+2026-12-22T04:09:29Z mutant 762 uk-2026.ts:262 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T04:09:29Z mutant 762 judged: kept
+2026-12-22T04:09:34Z mutant 764 uk-2026.ts:264 ConditionalExpression  triage=write
+2026-12-22T04:09:34Z mutant 764 uk-2026.ts:264 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:10:13Z mutant 764 uk-2026.ts:264 ConditionalExpression  writer attempt 1 wrote test/uk-2026-inbound-transfer.test.ts (38.9s)
+2026-12-22T04:10:26Z mutant 764 uk-2026.ts:264 ConditionalExpression  referee=kept (12.8s)
+2026-12-22T04:10:26Z mutant 764 judged: kept
+2026-12-22T04:10:30Z mutant 766 uk-2026.ts:264 StringLiteral  triage=write
+2026-12-22T04:10:30Z mutant 766 uk-2026.ts:264 StringLiteral  writer attempt 1 started
+2026-12-22T04:11:04Z mutant 766 uk-2026.ts:264 StringLiteral  writer attempt 1 wrote test/uk-2026-incoming.test.ts (34.1s)
+2026-12-22T04:11:17Z mutant 766 uk-2026.ts:264 StringLiteral  referee=kept (12.2s)
+2026-12-22T04:11:17Z mutant 766 judged: kept
+2026-12-22T04:11:20Z mutant 767 uk-2026.ts:264 BlockStatement  triage=write
+2026-12-22T04:11:20Z mutant 767 uk-2026.ts:264 BlockStatement  writer attempt 1 started
+2026-12-22T04:12:20Z mutant 767 uk-2026.ts:264 BlockStatement  writer attempt 1 wrote test/uk-2026-inbound.test.ts (60.1s)
+2026-12-22T04:12:34Z mutant 767 uk-2026.ts:264 BlockStatement  referee=kept (13.9s)
+2026-12-22T04:12:34Z mutant 767 judged: kept
+2026-12-22T04:12:39Z mutant 770 uk-2026.ts:272 StringLiteral  triage=write
+2026-12-22T04:12:39Z mutant 770 uk-2026.ts:272 StringLiteral  writer attempt 1 started
+2026-12-22T04:14:24Z mutant 770 uk-2026.ts:272 StringLiteral  writer attempt 1 wrote test/uk-income.test.ts (105.1s)
+2026-12-22T04:14:37Z mutant 770 uk-2026.ts:272 StringLiteral  referee=kept (13.2s)
+2026-12-22T04:14:37Z mutant 770 judged: kept
+2026-12-22T04:14:42Z mutant 774 uk-2026.ts:286 StringLiteral  triage=write
+2026-12-22T04:14:42Z mutant 774 uk-2026.ts:286 StringLiteral  writer attempt 1 started
+2026-12-22T04:15:53Z mutant 774 uk-2026.ts:286 StringLiteral  writer attempt 1 wrote test/uk-2026-outflow.test.ts (70.9s)
+2026-12-22T04:16:05Z mutant 774 uk-2026.ts:286 StringLiteral  referee=kept (12.2s)
+2026-12-22T04:16:05Z mutant 774 judged: kept
+2026-12-22T04:16:08Z mutant 775 uk-2026.ts:290 ObjectLiteral  triage=write
+2026-12-22T04:16:08Z mutant 775 uk-2026.ts:290 ObjectLiteral  writer attempt 1 started
+2026-12-22T04:16:46Z mutant 775 uk-2026.ts:290 ObjectLiteral  writer attempt 1 wrote test/uk-2026-outflow.test.ts (37.9s)
+2026-12-22T04:16:59Z mutant 775 uk-2026.ts:290 ObjectLiteral  referee=kept (13.0s)
+2026-12-22T04:16:59Z mutant 775 judged: kept
+2026-12-22T04:17:04Z mutant 776 uk-2026.ts:290 StringLiteral  triage=write
+2026-12-22T04:17:04Z mutant 776 uk-2026.ts:290 StringLiteral  writer attempt 1 started
+2026-12-22T04:17:55Z mutant 776 uk-2026.ts:290 StringLiteral  writer attempt 1 wrote test/uk-2026-outflow-rules.test.ts (51.0s)
+2026-12-22T04:18:10Z mutant 776 uk-2026.ts:290 StringLiteral  referee=kept (14.7s)
+2026-12-22T04:18:10Z mutant 776 judged: kept
+2026-12-22T04:18:14Z mutant 787 uk-2026.ts:303 StringLiteral  triage=write
+2026-12-22T04:18:14Z mutant 787 uk-2026.ts:303 StringLiteral  writer attempt 1 started
+2026-12-22T04:18:45Z mutant 787 uk-2026.ts:303 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (30.9s)
+2026-12-22T04:18:58Z mutant 787 uk-2026.ts:303 StringLiteral  referee=kept (13.1s)
+2026-12-22T04:18:58Z mutant 787 judged: kept
+2026-12-22T04:19:01Z mutant 789 uk-2026.ts:305 MethodExpression  triage=write
+2026-12-22T04:19:01Z mutant 789 uk-2026.ts:305 MethodExpression  writer attempt 1 started
+2026-12-22T04:19:30Z mutant 789 uk-2026.ts:305 MethodExpression  writer attempt 1 wrote test/uk-2026-no-holding.test.ts (28.8s)
+2026-12-22T04:19:43Z mutant 789 uk-2026.ts:305 MethodExpression  referee=kept (12.3s)
+2026-12-22T04:19:43Z mutant 789 judged: kept
+2026-12-22T04:19:46Z mutant 788 uk-2026.ts:304 StringLiteral  triage=write
+2026-12-22T04:19:46Z mutant 788 uk-2026.ts:304 StringLiteral  writer attempt 1 started
+2026-12-22T04:20:19Z mutant 788 uk-2026.ts:304 StringLiteral  writer attempt 1 wrote test/uk-disposal-rules.test.ts (33.5s)
+2026-12-22T04:20:32Z mutant 788 uk-2026.ts:304 StringLiteral  referee=kept (12.5s)
+2026-12-22T04:20:32Z mutant 788 judged: kept
+2026-12-22T04:20:36Z mutant 791 uk-2026.ts:305 ConditionalExpression  triage=write
+2026-12-22T04:20:36Z mutant 791 uk-2026.ts:305 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:21:10Z mutant 791 uk-2026.ts:305 ConditionalExpression  writer attempt 1 wrote test/uk-rules.test.ts (34.4s)
+2026-12-22T04:21:23Z mutant 791 uk-2026.ts:305 ConditionalExpression  referee=kept (12.6s)
+2026-12-22T04:21:23Z mutant 791 judged: kept
+2026-12-22T04:21:28Z mutant 794 uk-2026.ts:305 StringLiteral  triage=write
+2026-12-22T04:21:28Z mutant 794 uk-2026.ts:305 StringLiteral  writer attempt 1 started
+2026-12-22T04:21:59Z mutant 794 uk-2026.ts:305 StringLiteral  writer attempt 1 wrote test/uk-2026-no-holding.test.ts (31.7s)
+2026-12-22T04:22:12Z mutant 794 uk-2026.ts:305 StringLiteral  referee=kept (12.8s)
+2026-12-22T04:22:12Z mutant 794 judged: kept
+2026-12-22T04:22:15Z mutant 796 uk-2026.ts:306 StringLiteral  triage=write
+2026-12-22T04:22:15Z mutant 796 uk-2026.ts:306 StringLiteral  writer attempt 1 started
+2026-12-22T04:22:58Z mutant 796 uk-2026.ts:306 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (42.0s)
+2026-12-22T04:23:10Z mutant 796 uk-2026.ts:306 StringLiteral  referee=kept (12.9s)
+2026-12-22T04:23:10Z mutant 796 judged: kept
+2026-12-22T04:23:14Z mutant 802 uk-2026.ts:317 ConditionalExpression  triage=write
+2026-12-22T04:23:14Z mutant 802 uk-2026.ts:317 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:24:24Z mutant 802 uk-2026.ts:317 ConditionalExpression  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (70.9s)
+2026-12-22T04:24:38Z mutant 802 uk-2026.ts:317 ConditionalExpression  referee=kept (13.8s)
+2026-12-22T04:24:38Z mutant 802 judged: kept
+2026-12-22T04:24:42Z mutant 801 uk-2026.ts:317 ConditionalExpression  triage=write
+2026-12-22T04:24:42Z mutant 801 uk-2026.ts:317 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:25:48Z mutant 801 uk-2026.ts:317 ConditionalExpression  writer attempt 1 wrote test/uk-2026-status.test.ts (66.8s)
+2026-12-22T04:26:01Z mutant 801 uk-2026.ts:317 ConditionalExpression  referee=kept (12.9s)
+2026-12-22T04:26:01Z mutant 801 judged: kept
+2026-12-22T04:26:04Z mutant 803 uk-2026.ts:317 EqualityOperator  triage=write
+2026-12-22T04:26:04Z mutant 803 uk-2026.ts:317 EqualityOperator  writer attempt 1 started
+2026-12-22T04:26:42Z mutant 803 uk-2026.ts:317 EqualityOperator  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (37.9s)
+2026-12-22T04:26:55Z mutant 803 uk-2026.ts:317 EqualityOperator  referee=kept (12.8s)
+2026-12-22T04:26:55Z mutant 803 judged: kept
+2026-12-22T04:26:58Z mutant 805 uk-2026.ts:317 StringLiteral  triage=write
+2026-12-22T04:26:58Z mutant 805 uk-2026.ts:317 StringLiteral  writer attempt 1 started
+2026-12-22T04:27:38Z mutant 805 uk-2026.ts:317 StringLiteral  writer attempt 1 wrote test/uk-2026-status.test.ts (40.0s)
+2026-12-22T04:27:51Z mutant 805 uk-2026.ts:317 StringLiteral  referee=kept (13.1s)
+2026-12-22T04:27:51Z mutant 805 judged: kept
+2026-12-22T04:27:55Z mutant 806 uk-2026.ts:318 ConditionalExpression  triage=write
+2026-12-22T04:27:55Z mutant 806 uk-2026.ts:318 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:28:23Z mutant 806 uk-2026.ts:318 ConditionalExpression  writer attempt 1 wrote test/uk-2026-rules.test.ts (28.0s)
+2026-12-22T04:28:35Z mutant 806 uk-2026.ts:318 ConditionalExpression  referee=kept (11.9s)
+2026-12-22T04:28:35Z mutant 806 judged: kept
+2026-12-22T04:28:38Z mutant 807 uk-2026.ts:318 ConditionalExpression  triage=write
+2026-12-22T04:28:38Z mutant 807 uk-2026.ts:318 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:29:14Z mutant 807 uk-2026.ts:318 ConditionalExpression  writer attempt 1 wrote test/uk-2026-rules.test.ts (35.1s)
+2026-12-22T04:29:25Z mutant 807 uk-2026.ts:318 ConditionalExpression  referee=kept (11.9s)
+2026-12-22T04:29:25Z mutant 807 judged: kept
+2026-12-22T04:29:29Z mutant 808 uk-2026.ts:318 EqualityOperator  triage=write
+2026-12-22T04:29:29Z mutant 808 uk-2026.ts:318 EqualityOperator  writer attempt 1 started
+2026-12-22T04:30:05Z mutant 808 uk-2026.ts:318 EqualityOperator  writer attempt 1 wrote test/uk-2026-rules.test.ts (35.9s)
+2026-12-22T04:30:18Z mutant 808 uk-2026.ts:318 EqualityOperator  referee=kept (13.4s)
+2026-12-22T04:30:18Z mutant 808 judged: kept
+2026-12-22T04:30:21Z mutant 809 uk-2026.ts:318 StringLiteral  triage=write
+2026-12-22T04:30:21Z mutant 809 uk-2026.ts:318 StringLiteral  writer attempt 1 started
+2026-12-22T04:31:14Z mutant 809 uk-2026.ts:318 StringLiteral  writer attempt 1 wrote test/uk-2026-outflow-rules.test.ts (52.5s)
+2026-12-22T04:31:26Z mutant 809 uk-2026.ts:318 StringLiteral  referee=kept (12.6s)
+2026-12-22T04:31:26Z mutant 809 judged: kept
+2026-12-22T04:31:30Z mutant 810 uk-2026.ts:318 MethodExpression  triage=write
+2026-12-22T04:31:30Z mutant 810 uk-2026.ts:318 MethodExpression  writer attempt 1 started
+2026-12-22T04:32:09Z mutant 810 uk-2026.ts:318 MethodExpression  writer attempt 1 wrote test/uk-2026-outflow-rules.test.ts (39.5s)
+2026-12-22T04:32:21Z mutant 810 uk-2026.ts:318 MethodExpression  referee=kept (11.9s)
+2026-12-22T04:32:21Z mutant 810 judged: kept
+2026-12-22T04:32:24Z mutant 812 uk-2026.ts:318 ConditionalExpression  triage=write
+2026-12-22T04:32:24Z mutant 812 uk-2026.ts:318 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:32:54Z mutant 812 uk-2026.ts:318 ConditionalExpression  writer attempt 1 wrote test/uk-2026-outflow-rules.test.ts (30.6s)
+2026-12-22T04:33:07Z mutant 812 uk-2026.ts:318 ConditionalExpression  referee=kept (12.4s)
+2026-12-22T04:33:07Z mutant 812 judged: kept
+2026-12-22T04:33:10Z mutant 811 uk-2026.ts:318 ArrowFunction  triage=write
+2026-12-22T04:33:10Z mutant 811 uk-2026.ts:318 ArrowFunction  writer attempt 1 started
+2026-12-22T04:33:40Z mutant 811 uk-2026.ts:318 ArrowFunction  writer attempt 1 wrote test/uk-outflow-rules.test.ts (30.3s)
+2026-12-22T04:33:53Z mutant 811 uk-2026.ts:318 ArrowFunction  referee=kept (12.5s)
+2026-12-22T04:33:53Z mutant 811 judged: kept
+2026-12-22T04:33:57Z mutant 813 uk-2026.ts:318 ConditionalExpression  triage=write
+2026-12-22T04:33:57Z mutant 813 uk-2026.ts:318 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:34:28Z mutant 813 uk-2026.ts:318 ConditionalExpression  writer attempt 1 wrote test/uk-2026-outflow-rules.test.ts (31.7s)
+2026-12-22T04:34:41Z mutant 813 uk-2026.ts:318 ConditionalExpression  referee=kept (13.0s)
+2026-12-22T04:34:41Z mutant 813 judged: kept
+2026-12-22T04:34:46Z mutant 814 uk-2026.ts:318 EqualityOperator  triage=write
+2026-12-22T04:34:46Z mutant 814 uk-2026.ts:318 EqualityOperator  writer attempt 1 started
+2026-12-22T04:35:14Z mutant 814 uk-2026.ts:318 EqualityOperator  writer attempt 1 wrote test/uk-2026-outflow-rules.test.ts (27.7s)
+2026-12-22T04:35:27Z mutant 814 uk-2026.ts:318 EqualityOperator  referee=kept (13.1s)
+2026-12-22T04:35:27Z mutant 814 judged: kept
+2026-12-22T04:35:30Z mutant 815 uk-2026.ts:318 StringLiteral  triage=write
+2026-12-22T04:35:30Z mutant 815 uk-2026.ts:318 StringLiteral  writer attempt 1 started
+2026-12-22T04:36:14Z mutant 815 uk-2026.ts:318 StringLiteral  writer attempt 1 wrote test/uk-outflow-rules.test.ts (44.6s)
+2026-12-22T04:36:28Z mutant 815 uk-2026.ts:318 StringLiteral  referee=kept (13.4s)
+2026-12-22T04:36:28Z mutant 815 judged: kept
+2026-12-22T04:36:32Z mutant 821 uk-2026.ts:323 MethodExpression  triage=write
+2026-12-22T04:36:32Z mutant 821 uk-2026.ts:323 MethodExpression  writer attempt 1 started
+2026-12-22T04:37:14Z mutant 821 uk-2026.ts:323 MethodExpression  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (42.0s)
+2026-12-22T04:37:27Z mutant 821 uk-2026.ts:323 MethodExpression  referee=kept (12.7s)
+2026-12-22T04:37:27Z mutant 821 judged: kept
+2026-12-22T04:37:32Z mutant 823 uk-2026.ts:323 ConditionalExpression  triage=write
+2026-12-22T04:37:32Z mutant 823 uk-2026.ts:323 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:38:09Z mutant 823 uk-2026.ts:323 ConditionalExpression  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (36.3s)
+2026-12-22T04:38:21Z mutant 823 uk-2026.ts:323 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T04:38:21Z mutant 823 judged: kept
+2026-12-22T04:38:25Z mutant 827 uk-2026.ts:324 MethodExpression  triage=write
+2026-12-22T04:38:25Z mutant 827 uk-2026.ts:324 MethodExpression  writer attempt 1 started
+2026-12-22T04:39:08Z mutant 827 uk-2026.ts:324 MethodExpression  writer attempt 1 wrote test/uk-2026-totals.test.ts (43.8s)
+2026-12-22T04:39:21Z mutant 827 uk-2026.ts:324 MethodExpression  referee=kept (12.9s)
+2026-12-22T04:39:21Z mutant 827 judged: kept
+2026-12-22T04:39:25Z mutant 830 uk-2026.ts:325 ArrowFunction  triage=write
+2026-12-22T04:39:25Z mutant 830 uk-2026.ts:325 ArrowFunction  writer attempt 1 started
+2026-12-22T04:40:16Z mutant 830 uk-2026.ts:325 ArrowFunction  writer attempt 1 wrote test/uk-2026-totals.test.ts (50.2s)
+2026-12-22T04:40:29Z mutant 830 uk-2026.ts:325 ArrowFunction  referee=kept (13.2s)
+2026-12-22T04:40:29Z mutant 830 judged: kept
+2026-12-22T04:40:31Z mutant 834 uk-2026.ts:342 StringLiteral  triage=write
+2026-12-22T04:40:31Z mutant 834 uk-2026.ts:342 StringLiteral  writer attempt 1 started
+2026-12-22T04:41:02Z mutant 834 uk-2026.ts:342 StringLiteral  writer attempt 1 wrote test/uk-2026-pack.test.ts (31.0s)
+2026-12-22T04:41:15Z mutant 834 uk-2026.ts:342 StringLiteral  referee=kept (12.6s)
+2026-12-22T04:41:15Z mutant 834 judged: kept
+2026-12-22T04:41:19Z mutant 835 uk-2026.ts:347 ObjectLiteral  triage=write
+2026-12-22T04:41:19Z mutant 835 uk-2026.ts:347 ObjectLiteral  writer attempt 1 started
+2026-12-22T04:42:25Z mutant 835 uk-2026.ts:347 ObjectLiteral  writer attempt 1 wrote test/uk-2026-counts.test.ts (66.4s)
+2026-12-22T04:42:38Z mutant 835 uk-2026.ts:347 ObjectLiteral  referee=kept (12.6s)
+2026-12-22T04:42:38Z mutant 835 judged: kept
+2026-12-22T04:42:42Z mutant 837 uk-2026.ts:349 ArrowFunction  triage=write
+2026-12-22T04:42:42Z mutant 837 uk-2026.ts:349 ArrowFunction  writer attempt 1 started
+2026-12-22T04:43:30Z mutant 837 uk-2026.ts:349 ArrowFunction  writer attempt 1 wrote test/uk-unknown-cost.test.ts (47.8s)
+2026-12-22T04:43:42Z mutant 837 uk-2026.ts:349 ArrowFunction  referee=kept (11.9s)
+2026-12-22T04:43:42Z mutant 837 judged: kept
+2026-12-22T04:43:44Z mutant 836 uk-2026.ts:349 MethodExpression  triage=write
+2026-12-22T04:43:44Z mutant 836 uk-2026.ts:349 MethodExpression  writer attempt 1 started
+2026-12-22T04:44:22Z mutant 836 uk-2026.ts:349 MethodExpression  writer attempt 1 wrote test/uk-2026-counts.test.ts (37.2s)
+2026-12-22T04:44:35Z mutant 836 uk-2026.ts:349 MethodExpression  referee=kept (13.3s)
+2026-12-22T04:44:35Z mutant 836 judged: kept
+2026-12-22T04:44:38Z mutant 838 uk-2026.ts:349 ConditionalExpression  triage=write
+2026-12-22T04:44:38Z mutant 838 uk-2026.ts:349 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:45:39Z mutant 838 uk-2026.ts:349 ConditionalExpression  writer attempt 1 wrote test/uk-counts.test.ts (60.4s)
+2026-12-22T04:45:50Z mutant 838 uk-2026.ts:349 ConditionalExpression  referee=kept (11.6s)
+2026-12-22T04:45:50Z mutant 838 judged: kept
+2026-12-22T04:45:54Z mutant 839 uk-2026.ts:349 ConditionalExpression  triage=write
+2026-12-22T04:45:54Z mutant 839 uk-2026.ts:349 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:46:30Z mutant 839 uk-2026.ts:349 ConditionalExpression  writer attempt 1 wrote test/uk-cost-counts.test.ts (35.5s)
+2026-12-22T04:46:42Z mutant 839 uk-2026.ts:349 ConditionalExpression  referee=kept (12.4s)
+2026-12-22T04:46:42Z mutant 839 judged: kept
+2026-12-22T04:46:45Z mutant 840 uk-2026.ts:349 EqualityOperator  triage=write
+2026-12-22T04:46:45Z mutant 840 uk-2026.ts:349 EqualityOperator  writer attempt 1 started
+2026-12-22T04:47:42Z mutant 840 uk-2026.ts:349 EqualityOperator  writer attempt 1 wrote test/uk-2026-unknown-cost.test.ts (56.5s)
+2026-12-22T04:47:54Z mutant 840 uk-2026.ts:349 EqualityOperator  referee=kept (12.5s)
+2026-12-22T04:47:54Z mutant 840 judged: kept
+2026-12-22T04:47:57Z mutant 841 uk-2026.ts:349 StringLiteral  triage=write
+2026-12-22T04:47:57Z mutant 841 uk-2026.ts:349 StringLiteral  writer attempt 1 started
+2026-12-22T04:49:12Z mutant 841 uk-2026.ts:349 StringLiteral  writer attempt 1 wrote test/uk-counts.test.ts (74.3s)
+2026-12-22T04:49:24Z mutant 841 uk-2026.ts:349 StringLiteral  referee=kept (12.3s)
+2026-12-22T04:49:24Z mutant 841 judged: kept
+2026-12-22T04:49:27Z mutant 842 uk-2026.ts:350 MethodExpression  triage=write
+2026-12-22T04:49:27Z mutant 842 uk-2026.ts:350 MethodExpression  writer attempt 1 started
+2026-12-22T04:50:11Z mutant 842 uk-2026.ts:350 MethodExpression  writer attempt 1 wrote test/uk-2026-counts.test.ts (44.8s)
+2026-12-22T04:50:24Z mutant 842 uk-2026.ts:350 MethodExpression  referee=kept (12.2s)
+2026-12-22T04:50:24Z mutant 842 judged: kept
+2026-12-22T04:50:28Z mutant 844 uk-2026.ts:350 ConditionalExpression  triage=write
+2026-12-22T04:50:28Z mutant 844 uk-2026.ts:350 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:51:49Z mutant 844 uk-2026.ts:350 ConditionalExpression  writer attempt 1 wrote test/uk-2026-partial-cost.test.ts (80.8s)
+2026-12-22T04:52:01Z mutant 844 uk-2026.ts:350 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T04:52:01Z mutant 844 judged: kept
+2026-12-22T04:52:05Z mutant 843 uk-2026.ts:350 ArrowFunction  triage=write
+2026-12-22T04:52:05Z mutant 843 uk-2026.ts:350 ArrowFunction  writer attempt 1 started
+2026-12-22T04:53:43Z mutant 843 uk-2026.ts:350 ArrowFunction  writer attempt 1 wrote test/uk-partial-cost.test.ts (98.0s)
+2026-12-22T04:53:55Z mutant 843 uk-2026.ts:350 ArrowFunction  referee=kept (11.5s)
+2026-12-22T04:53:55Z mutant 843 judged: kept
+2026-12-22T04:53:59Z mutant 845 uk-2026.ts:350 ConditionalExpression  triage=write
+2026-12-22T04:53:59Z mutant 845 uk-2026.ts:350 ConditionalExpression  writer attempt 1 started
+2026-12-22T04:54:57Z mutant 845 uk-2026.ts:350 ConditionalExpression  writer attempt 1 wrote test/uk-partial-cost.test.ts (57.6s)
+2026-12-22T04:55:10Z mutant 845 uk-2026.ts:350 ConditionalExpression  referee=kept (13.1s)
+2026-12-22T04:55:10Z mutant 845 judged: kept
+2026-12-22T04:55:14Z mutant 846 uk-2026.ts:350 EqualityOperator  triage=write
+2026-12-22T04:55:14Z mutant 846 uk-2026.ts:350 EqualityOperator  writer attempt 1 started
+2026-12-22T04:56:20Z mutant 846 uk-2026.ts:350 EqualityOperator  writer attempt 1 wrote test/uk-2026-cost-status.test.ts (65.9s)
+2026-12-22T04:56:33Z mutant 846 uk-2026.ts:350 EqualityOperator  referee=kept (13.1s)
+2026-12-22T04:56:33Z mutant 846 judged: kept
+2026-12-22T04:56:38Z mutant 847 uk-2026.ts:350 StringLiteral  triage=write
+2026-12-22T04:56:38Z mutant 847 uk-2026.ts:350 StringLiteral  writer attempt 1 started
+2026-12-22T04:58:27Z mutant 847 uk-2026.ts:350 StringLiteral  writer attempt 1 wrote test/uk-2026-partial-cost.test.ts (109.1s)
+2026-12-22T04:58:39Z mutant 847 uk-2026.ts:350 StringLiteral  referee=kept (12.6s)
+2026-12-22T04:58:39Z mutant 847 judged: kept
+2026-12-22T04:58:42Z mutant 848 uk-2026.ts:351 MethodExpression  triage=write
+2026-12-22T04:58:42Z mutant 848 uk-2026.ts:351 MethodExpression  writer attempt 1 started
+2026-12-22T04:59:19Z mutant 848 uk-2026.ts:351 MethodExpression  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (36.6s)
+2026-12-22T04:59:31Z mutant 848 uk-2026.ts:351 MethodExpression  referee=kept (12.2s)
+2026-12-22T04:59:31Z mutant 848 judged: kept
+2026-12-22T04:59:35Z mutant 849 uk-2026.ts:351 ArrowFunction  triage=write
+2026-12-22T04:59:35Z mutant 849 uk-2026.ts:351 ArrowFunction  writer attempt 1 started
+2026-12-22T05:01:02Z mutant 849 uk-2026.ts:351 ArrowFunction  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (86.9s)
+2026-12-22T05:01:14Z mutant 849 uk-2026.ts:351 ArrowFunction  referee=kept (12.3s)
+2026-12-22T05:01:14Z mutant 849 judged: kept
+2026-12-22T05:01:18Z mutant 850 uk-2026.ts:351 ConditionalExpression  triage=write
+2026-12-22T05:01:18Z mutant 850 uk-2026.ts:351 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:02:30Z mutant 850 uk-2026.ts:351 ConditionalExpression  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (71.7s)
+2026-12-22T05:02:42Z mutant 850 uk-2026.ts:351 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T05:02:42Z mutant 850 judged: kept
+2026-12-22T05:02:46Z mutant 851 uk-2026.ts:351 ConditionalExpression  triage=write
+2026-12-22T05:02:46Z mutant 851 uk-2026.ts:351 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:04:06Z mutant 851 uk-2026.ts:351 ConditionalExpression  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (79.3s)
+2026-12-22T05:04:18Z mutant 851 uk-2026.ts:351 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T05:04:18Z mutant 851 judged: kept
+2026-12-22T05:04:21Z mutant 853 uk-2026.ts:351 StringLiteral  triage=write
+2026-12-22T05:04:21Z mutant 853 uk-2026.ts:351 StringLiteral  writer attempt 1 started
+2026-12-22T05:05:05Z mutant 853 uk-2026.ts:351 StringLiteral  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (43.8s)
+2026-12-22T05:05:19Z mutant 853 uk-2026.ts:351 StringLiteral  referee=kept (13.7s)
+2026-12-22T05:05:19Z mutant 853 judged: kept
+2026-12-22T05:05:23Z mutant 852 uk-2026.ts:351 EqualityOperator  triage=write
+2026-12-22T05:05:23Z mutant 852 uk-2026.ts:351 EqualityOperator  writer attempt 1 started
+2026-12-22T05:06:30Z mutant 852 uk-2026.ts:351 EqualityOperator  writer attempt 1 wrote test/uk-2026-unpriced.test.ts (67.1s)
+2026-12-22T05:06:43Z mutant 852 uk-2026.ts:351 EqualityOperator  referee=kept (12.2s)
+2026-12-22T05:06:43Z mutant 852 judged: kept
+2026-12-22T05:06:47Z mutant 855 uk-2026.ts:365 MethodExpression  triage=write
+2026-12-22T05:06:48Z mutant 855 uk-2026.ts:365 MethodExpression  writer attempt 1 started
+2026-12-22T05:07:48Z mutant 855 uk-2026.ts:365 MethodExpression  writer attempt 1 wrote test/uk-2026-income.test.ts (60.9s)
+2026-12-22T05:08:01Z mutant 855 uk-2026.ts:365 MethodExpression  referee=kept (12.9s)
+2026-12-22T05:08:01Z mutant 855 judged: kept
+2026-12-22T05:08:05Z mutant 856 uk-2026.ts:365 ArrowFunction  triage=write
+2026-12-22T05:08:05Z mutant 856 uk-2026.ts:365 ArrowFunction  writer attempt 1 started
+2026-12-22T05:09:02Z mutant 856 uk-2026.ts:365 ArrowFunction  writer attempt 1 wrote test/uk-2026-income.test.ts (57.5s)
+2026-12-22T05:09:15Z mutant 856 uk-2026.ts:365 ArrowFunction  referee=kept (13.0s)
+2026-12-22T05:09:15Z mutant 856 judged: kept
+2026-12-22T05:09:20Z mutant 860 uk-2026.ts:365 ArrowFunction  triage=write
+2026-12-22T05:09:20Z mutant 860 uk-2026.ts:365 ArrowFunction  writer attempt 1 started
+2026-12-22T05:10:25Z mutant 860 uk-2026.ts:365 ArrowFunction  writer attempt 1 wrote test/uk-2026-income.test.ts (64.3s)
+2026-12-22T05:10:38Z mutant 860 uk-2026.ts:365 ArrowFunction  referee=kept (13.1s)
+2026-12-22T05:10:38Z mutant 860 judged: kept
+2026-12-22T05:10:41Z mutant 633 uk-2026.ts:8 StringLiteral  triage=write
+2026-12-22T05:10:41Z mutant 633 uk-2026.ts:8 StringLiteral  writer attempt 1 started
+2026-12-22T05:11:13Z mutant 633 uk-2026.ts:8 StringLiteral  writer attempt 1 wrote test/uk-2026-citation.test.ts (32.1s)
+2026-12-22T05:11:26Z mutant 633 uk-2026.ts:8 StringLiteral  referee=kept (12.3s)
+2026-12-22T05:11:26Z mutant 633 judged: kept
+2026-12-22T05:11:28Z mutant 636 uk-2026.ts:20 StringLiteral  triage=write
+2026-12-22T05:11:28Z mutant 636 uk-2026.ts:20 StringLiteral  writer attempt 1 started
+2026-12-22T05:11:46Z mutant 636 uk-2026.ts:20 StringLiteral  writer attempt 1 wrote test/uk-2026-pack-id.test.ts (18.3s)
+2026-12-22T05:11:58Z mutant 636 uk-2026.ts:20 StringLiteral  referee=kept (11.7s)
+2026-12-22T05:11:58Z mutant 636 judged: kept
+2026-12-22T05:12:02Z mutant 637 uk-2026.ts:21 StringLiteral  triage=write
+2026-12-22T05:12:02Z mutant 637 uk-2026.ts:21 StringLiteral  writer attempt 1 started
+2026-12-22T05:12:29Z mutant 637 uk-2026.ts:21 StringLiteral  writer attempt 1 wrote test/uk-2026-meta.test.ts (27.6s)
+2026-12-22T05:12:42Z mutant 637 uk-2026.ts:21 StringLiteral  referee=kept (12.5s)
+2026-12-22T05:12:42Z mutant 637 judged: kept
+2026-12-22T05:12:45Z mutant 638 uk-2026.ts:22 StringLiteral  triage=write
+2026-12-22T05:12:45Z mutant 638 uk-2026.ts:22 StringLiteral  writer attempt 1 started
+2026-12-22T05:13:00Z mutant 638 uk-2026.ts:22 StringLiteral  writer attempt 1 wrote test/uk-2026-pack-meta.test.ts (14.6s)
+2026-12-22T05:13:12Z mutant 638 uk-2026.ts:22 StringLiteral  referee=kept (12.7s)
+2026-12-22T05:13:12Z mutant 638 judged: kept
+2026-12-22T05:13:15Z mutant 642 uk-2026.ts:25 StringLiteral  triage=write
+2026-12-22T05:13:15Z mutant 642 uk-2026.ts:25 StringLiteral  writer attempt 1 started
+2026-12-22T05:13:30Z mutant 642 uk-2026.ts:25 StringLiteral  writer attempt 1 wrote test/uk-2026-home-currency.test.ts (15.5s)
+2026-12-22T05:13:43Z mutant 642 uk-2026.ts:25 StringLiteral  referee=kept (12.9s)
+2026-12-22T05:13:43Z mutant 642 judged: kept
+2026-12-22T05:13:45Z mutant 643 uk-2026.ts:26 ArrayDeclaration  triage=write
+2026-12-22T05:13:45Z mutant 643 uk-2026.ts:26 ArrayDeclaration  writer attempt 1 started
+2026-12-22T05:14:14Z mutant 643 uk-2026.ts:26 ArrayDeclaration  writer attempt 1 wrote test/uk-2026-rules.test.ts (28.8s)
+2026-12-22T05:14:26Z mutant 643 uk-2026.ts:26 ArrayDeclaration  referee=kept (12.2s)
+2026-12-22T05:14:27Z mutant 643 judged: kept
+2026-12-22T05:14:29Z mutant 645 uk-2026.ts:28 StringLiteral  triage=write
+2026-12-22T05:14:29Z mutant 645 uk-2026.ts:28 StringLiteral  writer attempt 1 started
+2026-12-22T05:15:04Z mutant 645 uk-2026.ts:28 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (35.0s)
+2026-12-22T05:15:17Z mutant 645 uk-2026.ts:28 StringLiteral  referee=kept (12.9s)
+2026-12-22T05:15:17Z mutant 645 judged: kept
+2026-12-22T05:15:20Z mutant 646 uk-2026.ts:29 StringLiteral  triage=write
+2026-12-22T05:15:20Z mutant 646 uk-2026.ts:29 StringLiteral  writer attempt 1 started
+2026-12-22T05:15:50Z mutant 646 uk-2026.ts:29 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-text.test.ts (30.7s)
+2026-12-22T05:16:03Z mutant 646 uk-2026.ts:29 StringLiteral  referee=kept (12.6s)
+2026-12-22T05:16:03Z mutant 646 judged: kept
+2026-12-22T05:16:05Z mutant 647 uk-2026.ts:30 StringLiteral  triage=skip
+2026-12-22T05:16:05Z mutant 647 skipped: triage: The mutated value is only the `source` citation text in a rule metadata object. Nothing in the test suite exercises this pack (no tests run this code), and the string does not feed any computation. A test would only pin documentation text, which has little value.
+2026-12-22T05:16:09Z mutant 650 uk-2026.ts:34 StringLiteral  triage=write
+2026-12-22T05:16:09Z mutant 650 uk-2026.ts:34 StringLiteral  writer attempt 1 started
+2026-12-22T05:16:35Z mutant 650 uk-2026.ts:34 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-ids.test.ts (25.5s)
+2026-12-22T05:16:48Z mutant 650 uk-2026.ts:34 StringLiteral  referee=kept (12.8s)
+2026-12-22T05:16:48Z mutant 650 judged: kept
+2026-12-22T05:16:50Z mutant 651 uk-2026.ts:35 StringLiteral  triage=skip
+2026-12-22T05:16:50Z mutant 651 skipped: triage: The mutated literal is the explanatory `text` shown for a rule in a static pack. It is not computed from or used by any calculation, and no test runs this code. Asserting on exact prose would be brittle and would test copy, not behaviour.
+2026-12-22T05:16:55Z mutant 652 uk-2026.ts:36 StringLiteral  triage=write
+2026-12-22T05:16:55Z mutant 652 uk-2026.ts:36 StringLiteral  writer attempt 1 started
+2026-12-22T05:17:43Z mutant 652 uk-2026.ts:36 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (48.3s)
+2026-12-22T05:17:55Z mutant 652 uk-2026.ts:36 StringLiteral  referee=kept (12.0s)
+2026-12-22T05:17:55Z mutant 652 judged: kept
+2026-12-22T05:17:58Z mutant 655 uk-2026.ts:40 StringLiteral  triage=write
+2026-12-22T05:17:58Z mutant 655 uk-2026.ts:40 StringLiteral  writer attempt 1 started
+2026-12-22T05:18:29Z mutant 655 uk-2026.ts:40 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-ids.test.ts (30.2s)
+2026-12-22T05:18:41Z mutant 655 uk-2026.ts:40 StringLiteral  referee=kept (12.1s)
+2026-12-22T05:18:41Z mutant 655 judged: kept
+2026-12-22T05:18:44Z mutant 656 uk-2026.ts:41 StringLiteral  triage=write
+2026-12-22T05:18:44Z mutant 656 uk-2026.ts:41 StringLiteral  writer attempt 1 started
+2026-12-22T05:19:05Z mutant 656 uk-2026.ts:41 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (20.5s)
+2026-12-22T05:19:17Z mutant 656 uk-2026.ts:41 StringLiteral  referee=kept (11.9s)
+2026-12-22T05:19:17Z mutant 656 judged: kept
+2026-12-22T05:19:20Z mutant 657 uk-2026.ts:42 StringLiteral  triage=write
+2026-12-22T05:19:20Z mutant 657 uk-2026.ts:42 StringLiteral  writer attempt 1 started
+2026-12-22T05:19:54Z mutant 657 uk-2026.ts:42 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (34.0s)
+2026-12-22T05:20:07Z mutant 657 uk-2026.ts:42 StringLiteral  referee=kept (12.7s)
+2026-12-22T05:20:07Z mutant 657 judged: kept
+2026-12-22T05:20:10Z mutant 660 uk-2026.ts:46 StringLiteral  triage=write
+2026-12-22T05:20:10Z mutant 660 uk-2026.ts:46 StringLiteral  writer attempt 1 started
+2026-12-22T05:20:31Z mutant 660 uk-2026.ts:46 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-ids.test.ts (21.8s)
+2026-12-22T05:20:43Z mutant 660 uk-2026.ts:46 StringLiteral  referee=kept (11.9s)
+2026-12-22T05:20:43Z mutant 660 judged: kept
+2026-12-22T05:20:46Z mutant 661 uk-2026.ts:47 StringLiteral  triage=write
+2026-12-22T05:20:46Z mutant 661 uk-2026.ts:47 StringLiteral  writer attempt 1 started
+2026-12-22T05:21:16Z mutant 661 uk-2026.ts:47 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (29.8s)
+2026-12-22T05:21:29Z mutant 661 uk-2026.ts:47 StringLiteral  referee=kept (12.7s)
+2026-12-22T05:21:29Z mutant 661 judged: kept
+2026-12-22T05:21:32Z mutant 662 uk-2026.ts:48 StringLiteral  triage=skip
+2026-12-22T05:21:32Z mutant 662 skipped: triage: The mutated string is only a citation label in a rules data pack. It affects documentation output, not any computed tax result, and no test exercises this module at all. A test would only pin a citation string, which has little value.
+2026-12-22T05:21:34Z mutant 665 uk-2026.ts:52 StringLiteral  triage=write
+2026-12-22T05:21:34Z mutant 665 uk-2026.ts:52 StringLiteral  writer attempt 1 started
+2026-12-22T05:22:31Z mutant 665 uk-2026.ts:52 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-ids.test.ts (56.9s)
+2026-12-22T05:22:43Z mutant 665 uk-2026.ts:52 StringLiteral  referee=kept (12.1s)
+2026-12-22T05:22:43Z mutant 665 judged: kept
+2026-12-22T05:22:47Z mutant 666 uk-2026.ts:53 StringLiteral  triage=write
+2026-12-22T05:22:47Z mutant 666 uk-2026.ts:53 StringLiteral  writer attempt 1 started
+2026-12-22T05:23:07Z mutant 666 uk-2026.ts:53 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (19.6s)
+2026-12-22T05:23:19Z mutant 666 uk-2026.ts:53 StringLiteral  referee=kept (12.1s)
+2026-12-22T05:23:19Z mutant 666 judged: kept
+2026-12-22T05:23:22Z mutant 667 uk-2026.ts:54 StringLiteral  triage=write
+2026-12-22T05:23:22Z mutant 667 uk-2026.ts:54 StringLiteral  writer attempt 1 started
+2026-12-22T05:24:04Z mutant 667 uk-2026.ts:54 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-sources.test.ts (41.2s)
+2026-12-22T05:24:16Z mutant 667 uk-2026.ts:54 StringLiteral  referee=kept (12.3s)
+2026-12-22T05:24:16Z mutant 667 judged: kept
+2026-12-22T05:24:18Z mutant 670 uk-2026.ts:58 StringLiteral  triage=write
+2026-12-22T05:24:18Z mutant 670 uk-2026.ts:58 StringLiteral  writer attempt 1 started
+2026-12-22T05:25:02Z mutant 670 uk-2026.ts:58 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-ids.test.ts (43.6s)
+2026-12-22T05:25:15Z mutant 670 uk-2026.ts:58 StringLiteral  referee=kept (13.4s)
+2026-12-22T05:25:15Z mutant 670 judged: kept
+2026-12-22T05:25:18Z mutant 671 uk-2026.ts:59 StringLiteral  triage=write
+2026-12-22T05:25:18Z mutant 671 uk-2026.ts:59 StringLiteral  writer attempt 1 started
+2026-12-22T05:25:53Z mutant 671 uk-2026.ts:59 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (34.3s)
+2026-12-22T05:26:05Z mutant 671 uk-2026.ts:59 StringLiteral  referee=kept (12.8s)
+2026-12-22T05:26:05Z mutant 671 judged: kept
+2026-12-22T05:26:10Z mutant 672 uk-2026.ts:60 StringLiteral  triage=write
+2026-12-22T05:26:10Z mutant 672 uk-2026.ts:60 StringLiteral  writer attempt 1 started
+2026-12-22T05:26:27Z mutant 672 uk-2026.ts:60 StringLiteral  writer attempt 1 wrote test/uk-2026-citations.test.ts (17.0s)
+2026-12-22T05:26:40Z mutant 672 uk-2026.ts:60 StringLiteral  referee=kept (12.9s)
+2026-12-22T05:26:40Z mutant 672 judged: kept
+2026-12-22T05:26:42Z mutant 676 uk-2026.ts:65 StringLiteral  triage=write
+2026-12-22T05:26:42Z mutant 676 uk-2026.ts:65 StringLiteral  writer attempt 1 started
+2026-12-22T05:27:21Z mutant 676 uk-2026.ts:65 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (38.3s)
+2026-12-22T05:27:33Z mutant 676 uk-2026.ts:65 StringLiteral  referee=kept (12.6s)
+2026-12-22T05:27:33Z mutant 676 judged: kept
+2026-12-22T05:27:37Z mutant 675 uk-2026.ts:64 StringLiteral  triage=write
+2026-12-22T05:27:37Z mutant 675 uk-2026.ts:64 StringLiteral  writer attempt 1 started
+2026-12-22T05:27:57Z mutant 675 uk-2026.ts:64 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (20.1s)
+2026-12-22T05:28:10Z mutant 675 uk-2026.ts:64 StringLiteral  referee=kept (12.5s)
+2026-12-22T05:28:10Z mutant 675 judged: kept
+2026-12-22T05:28:14Z mutant 677 uk-2026.ts:66 StringLiteral  triage=write
+2026-12-22T05:28:14Z mutant 677 uk-2026.ts:66 StringLiteral  writer attempt 1 started
+2026-12-22T05:28:43Z mutant 677 uk-2026.ts:66 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (28.5s)
+2026-12-22T05:28:55Z mutant 677 uk-2026.ts:66 StringLiteral  referee=kept (12.2s)
+2026-12-22T05:28:55Z mutant 677 judged: kept
+2026-12-22T05:28:59Z mutant 680 uk-2026.ts:70 StringLiteral  triage=write
+2026-12-22T05:28:59Z mutant 680 uk-2026.ts:70 StringLiteral  writer attempt 1 started
+2026-12-22T05:29:56Z mutant 680 uk-2026.ts:70 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-ids.test.ts (56.9s)
+2026-12-22T05:30:08Z mutant 680 uk-2026.ts:70 StringLiteral  referee=kept (12.5s)
+2026-12-22T05:30:08Z mutant 680 judged: kept
+2026-12-22T05:30:12Z mutant 681 uk-2026.ts:71 StringLiteral  triage=write
+2026-12-22T05:30:12Z mutant 681 uk-2026.ts:71 StringLiteral  writer attempt 1 started
+2026-12-22T05:30:45Z mutant 681 uk-2026.ts:71 StringLiteral  writer attempt 1 wrote test/uk-2026-rule-text.test.ts (32.6s)
+2026-12-22T05:30:57Z mutant 681 uk-2026.ts:71 StringLiteral  referee=kept (12.8s)
+2026-12-22T05:30:57Z mutant 681 judged: kept
+2026-12-22T05:31:01Z mutant 682 uk-2026.ts:72 StringLiteral  triage=write
+2026-12-22T05:31:01Z mutant 682 uk-2026.ts:72 StringLiteral  writer attempt 1 started
+2026-12-22T05:31:19Z mutant 682 uk-2026.ts:72 StringLiteral  writer attempt 1 wrote test/uk-2026-citations.test.ts (17.2s)
+2026-12-22T05:31:30Z mutant 682 uk-2026.ts:72 StringLiteral  referee=kept (11.8s)
+2026-12-22T05:31:30Z mutant 682 judged: kept
+2026-12-22T05:31:35Z mutant 685 uk-2026.ts:76 StringLiteral  triage=write
+2026-12-22T05:31:35Z mutant 685 uk-2026.ts:76 StringLiteral  writer attempt 1 started
+2026-12-22T05:31:58Z mutant 685 uk-2026.ts:76 StringLiteral  writer attempt 1 wrote test/uk-2026-rules.test.ts (23.6s)
+2026-12-22T05:32:11Z mutant 685 uk-2026.ts:76 StringLiteral  referee=kept (12.6s)
+2026-12-22T05:32:11Z mutant 685 judged: kept
+2026-12-22T05:32:13Z mutant 686 uk-2026.ts:77 StringLiteral  triage=write
+2026-12-22T05:32:13Z mutant 686 uk-2026.ts:77 StringLiteral  writer attempt 1 started
+2026-12-22T05:32:31Z mutant 686 uk-2026.ts:77 StringLiteral  writer attempt 1 wrote test/uk-2026-notes.test.ts (18.1s)
+2026-12-22T05:32:44Z mutant 686 uk-2026.ts:77 StringLiteral  referee=kept (12.6s)
+2026-12-22T05:32:44Z mutant 686 judged: kept
+2026-12-22T05:32:47Z mutant 687 uk-2026.ts:78 StringLiteral  triage=write
+2026-12-22T05:32:47Z mutant 687 uk-2026.ts:78 StringLiteral  writer attempt 1 started
+2026-12-22T05:33:19Z mutant 687 uk-2026.ts:78 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (31.6s)
+2026-12-22T05:33:32Z mutant 687 uk-2026.ts:78 StringLiteral  referee=kept (13.0s)
+2026-12-22T05:33:32Z mutant 687 judged: kept
+2026-12-22T05:33:34Z mutant 689 uk-2026.ts:82 ArrayDeclaration  triage=write
+2026-12-22T05:33:34Z mutant 689 uk-2026.ts:82 ArrayDeclaration  writer attempt 1 started
+2026-12-22T05:34:00Z mutant 689 uk-2026.ts:82 ArrayDeclaration  writer attempt 1 wrote test/uk-2026-sources.test.ts (25.4s)
+2026-12-22T05:34:12Z mutant 689 uk-2026.ts:82 ArrayDeclaration  referee=kept (12.6s)
+2026-12-22T05:34:12Z mutant 689 judged: kept
+2026-12-22T05:34:15Z mutant 690 uk-2026.ts:83 StringLiteral  triage=write
+2026-12-22T05:34:15Z mutant 690 uk-2026.ts:83 StringLiteral  writer attempt 1 started
+2026-12-22T05:34:40Z mutant 690 uk-2026.ts:83 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (25.0s)
+2026-12-22T05:34:52Z mutant 690 uk-2026.ts:83 StringLiteral  referee=kept (12.2s)
+2026-12-22T05:34:52Z mutant 690 judged: kept
+2026-12-22T05:34:56Z mutant 691 uk-2026.ts:84 StringLiteral  triage=write
+2026-12-22T05:34:56Z mutant 691 uk-2026.ts:84 StringLiteral  writer attempt 1 started
+2026-12-22T05:35:25Z mutant 691 uk-2026.ts:84 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (29.2s)
+2026-12-22T05:35:37Z mutant 691 uk-2026.ts:84 StringLiteral  referee=kept (11.9s)
+2026-12-22T05:35:37Z mutant 691 judged: kept
+2026-12-22T05:35:40Z mutant 692 uk-2026.ts:85 StringLiteral  triage=write
+2026-12-22T05:35:40Z mutant 692 uk-2026.ts:85 StringLiteral  writer attempt 1 started
+2026-12-22T05:36:12Z mutant 692 uk-2026.ts:85 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (32.1s)
+2026-12-22T05:36:24Z mutant 692 uk-2026.ts:85 StringLiteral  referee=kept (12.1s)
+2026-12-22T05:36:24Z mutant 692 judged: kept
+2026-12-22T05:36:30Z mutant 693 uk-2026.ts:86 StringLiteral  triage=write
+2026-12-22T05:36:30Z mutant 693 uk-2026.ts:86 StringLiteral  writer attempt 1 started
+2026-12-22T05:36:46Z mutant 693 uk-2026.ts:86 StringLiteral  writer attempt 1 wrote test/uk-2026-sources.test.ts (15.9s)
+2026-12-22T05:36:58Z mutant 693 uk-2026.ts:86 StringLiteral  referee=kept (12.0s)
+2026-12-22T05:36:58Z mutant 693 judged: kept
+2026-12-22T05:37:02Z mutant 867 uk-match.ts:91 ConditionalExpression  triage=write
+2026-12-22T05:37:02Z mutant 867 uk-match.ts:91 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:38:36Z mutant 867 uk-match.ts:91 ConditionalExpression  writer attempt 1 wrote test/uk-match-nonpositive.test.ts (94.0s)
+2026-12-22T05:38:48Z mutant 867 uk-match.ts:91 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T05:38:48Z mutant 867 judged: kept
+2026-12-22T05:38:52Z mutant 877 uk-match.ts:101 ConditionalExpression  triage=write
+2026-12-22T05:38:52Z mutant 877 uk-match.ts:101 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:39:44Z mutant 877 uk-match.ts:101 ConditionalExpression  writer attempt 1 wrote test/uk-match-pools.test.ts (52.3s)
+2026-12-22T05:39:56Z mutant 877 uk-match.ts:101 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T05:39:56Z mutant 877 judged: kept
+2026-12-22T05:40:00Z mutant 881 uk-match.ts:101 LogicalOperator  triage=write
+2026-12-22T05:40:00Z mutant 881 uk-match.ts:101 LogicalOperator  writer attempt 1 started
+2026-12-22T05:40:33Z mutant 881 uk-match.ts:101 LogicalOperator  writer attempt 1 wrote test/uk-match-pool-symbol.test.ts (33.2s)
+2026-12-22T05:40:45Z mutant 881 uk-match.ts:101 LogicalOperator  referee=kept (12.3s)
+2026-12-22T05:40:45Z mutant 881 judged: kept
+2026-12-22T05:40:48Z mutant 882 uk-match.ts:101 OptionalChaining  triage=harmless
+2026-12-22T05:40:48Z mutant 882 skipped: triage: harmless: `list` is only ever created with `byMint.get(t.mint) ?? []` followed immediately by `list.push(t)`, so every map value has at least one element and `list[0]` is never undefined. Removing `?.` therefore cannot change behaviour. The `?? ""` fallback on `symbol` is untouched and still covers a missing symbol field.
+2026-12-22T05:40:51Z mutant 885 uk-match.ts:103 MethodExpression  triage=write
+2026-12-22T05:40:51Z mutant 885 uk-match.ts:103 MethodExpression  writer attempt 1 started
+2026-12-22T05:41:27Z mutant 885 uk-match.ts:103 MethodExpression  writer attempt 1 wrote test/uk-match-order.test.ts (36.4s)
+2026-12-22T05:41:40Z mutant 885 uk-match.ts:103 MethodExpression  referee=kept (12.2s)
+2026-12-22T05:41:40Z mutant 885 judged: kept
+2026-12-22T05:41:45Z mutant 886 uk-match.ts:103 ArrowFunction  triage=write
+2026-12-22T05:41:45Z mutant 886 uk-match.ts:103 ArrowFunction  writer attempt 1 started
+2026-12-22T05:42:23Z mutant 886 uk-match.ts:103 ArrowFunction  writer attempt 1 wrote test/uk-match-order.test.ts (38.0s)
+2026-12-22T05:42:35Z mutant 886 uk-match.ts:103 ArrowFunction  referee=kept (12.0s)
+2026-12-22T05:42:35Z mutant 886 judged: kept
+2026-12-22T05:42:38Z mutant 887 uk-match.ts:103 ConditionalExpression  triage=write
+2026-12-22T05:42:38Z mutant 887 uk-match.ts:103 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:43:54Z mutant 887 uk-match.ts:103 ConditionalExpression  writer attempt 1 wrote test/uk-match-order.test.ts (75.3s)
+2026-12-22T05:44:06Z mutant 887 uk-match.ts:103 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T05:44:06Z mutant 887 judged: kept
+2026-12-22T05:44:10Z mutant 888 uk-match.ts:103 ConditionalExpression  triage=write
+2026-12-22T05:44:10Z mutant 888 uk-match.ts:103 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:44:56Z mutant 888 uk-match.ts:103 ConditionalExpression  writer attempt 1 wrote test/uk-match-order.test.ts (46.5s)
+2026-12-22T05:45:08Z mutant 888 uk-match.ts:103 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T05:45:08Z mutant 888 judged: kept
+2026-12-22T05:45:15Z mutant 890 uk-match.ts:103 ArithmeticOperator  triage=write
+2026-12-22T05:45:15Z mutant 890 uk-match.ts:103 ArithmeticOperator  writer attempt 1 started
+2026-12-22T05:45:46Z mutant 890 uk-match.ts:103 ArithmeticOperator  writer attempt 1 wrote test/uk-match-order.test.ts (31.1s)
+2026-12-22T05:45:58Z mutant 890 uk-match.ts:103 ArithmeticOperator  referee=kept (12.4s)
+2026-12-22T05:45:58Z mutant 890 judged: kept
+2026-12-22T05:46:04Z mutant 889 uk-match.ts:103 LogicalOperator  triage=write
+2026-12-22T05:46:04Z mutant 889 uk-match.ts:103 LogicalOperator  writer attempt 1 started
+2026-12-22T05:47:07Z mutant 889 uk-match.ts:103 LogicalOperator  writer attempt 1 wrote test/uk-match-order.test.ts (62.6s)
+2026-12-22T05:47:19Z mutant 889 uk-match.ts:103 LogicalOperator  referee=kept (12.4s)
+2026-12-22T05:47:19Z mutant 889 judged: kept
+2026-12-22T05:47:23Z mutant 917 uk-match.ts:129 MethodExpression  triage=write
+2026-12-22T05:47:23Z mutant 917 uk-match.ts:129 MethodExpression  writer attempt 1 started
+2026-12-22T05:48:15Z mutant 917 uk-match.ts:129 MethodExpression  writer attempt 1 wrote test/uk-match-order.test.ts (51.1s)
+2026-12-22T05:48:26Z mutant 917 uk-match.ts:129 MethodExpression  referee=kept (11.6s)
+2026-12-22T05:48:26Z mutant 917 judged: kept
+2026-12-22T05:48:31Z mutant 919 uk-match.ts:129 ArrowFunction  triage=write
+2026-12-22T05:48:31Z mutant 919 uk-match.ts:129 ArrowFunction  writer attempt 1 started
+2026-12-22T05:49:58Z mutant 919 uk-match.ts:129 ArrowFunction  writer attempt 1 wrote test/uk-match-sell-order.test.ts (86.9s)
+2026-12-22T05:50:10Z mutant 919 uk-match.ts:129 ArrowFunction  referee=kept (12.4s)
+2026-12-22T05:50:10Z mutant 919 judged: kept
+2026-12-22T05:50:15Z mutant 921 uk-match.ts:129 ConditionalExpression  triage=write
+2026-12-22T05:50:15Z mutant 921 uk-match.ts:129 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:51:31Z mutant 921 uk-match.ts:129 ConditionalExpression  writer attempt 1 wrote test/uk-match-sell-order.test.ts (76.1s)
+2026-12-22T05:51:43Z mutant 921 uk-match.ts:129 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T05:51:43Z mutant 921 judged: kept
+2026-12-22T05:51:48Z mutant 922 uk-match.ts:129 EqualityOperator  triage=harmless
+2026-12-22T05:51:48Z mutant 922 skipped: triage: harmless: sells is a Map keyed by t.date and each entry's date is that same key, so no two distinct sell entries can have equal dates (assuming dates are strings, as ISO date keys are). The comparator's `<` vs `<=` only differs when a.date === b.date, which then only occurs when the sort compares an element with itself, and sort implementations don't do that. The mutated comparison is therefore equivalent to the original.
+2026-12-22T05:51:55Z mutant 925 uk-match.ts:130 MethodExpression  triage=write
+2026-12-22T05:51:55Z mutant 925 uk-match.ts:130 MethodExpression  writer attempt 1 started
+2026-12-22T05:52:55Z mutant 925 uk-match.ts:130 MethodExpression  writer attempt 1 wrote test/uk-match-reverse-order.test.ts (60.1s)
+2026-12-22T05:53:07Z mutant 925 uk-match.ts:130 MethodExpression  referee=kept (12.2s)
+2026-12-22T05:53:07Z mutant 925 judged: kept
+2026-12-22T05:53:12Z mutant 927 uk-match.ts:130 ArrowFunction  triage=write
+2026-12-22T05:53:12Z mutant 927 uk-match.ts:130 ArrowFunction  writer attempt 1 started
+2026-12-22T05:53:56Z mutant 927 uk-match.ts:130 ArrowFunction  writer attempt 1 wrote test/uk-match-order.test.ts (43.9s)
+2026-12-22T05:54:08Z mutant 927 uk-match.ts:130 ArrowFunction  referee=kept (11.9s)
+2026-12-22T05:54:08Z mutant 927 judged: kept
+2026-12-22T05:54:14Z mutant 929 uk-match.ts:130 ConditionalExpression  triage=harmless
+2026-12-22T05:54:14Z mutant 929 skipped: triage: harmless: The mutated comparator always returns 1, so with TimSort (V8) an already-ascending run is detected as one run and left unchanged. The buys Map is filled in trade order, which is date order, so the original sort is also a no-op. Both versions produce the same buyDays ordering for any input where trades arrive in date order, and no test can separate them.
+2026-12-22T05:54:17Z mutant 930 uk-match.ts:130 EqualityOperator  triage=harmless
+2026-12-22T05:54:17Z mutant 930 skipped: triage: harmless: The buys map appears to be keyed by t.date (mirroring sells.get(t.date)), so each entry has a unique date. The comparator never sees two entries with equal dates, so `<=` and `<` produce the same ordering. This assumes the buys map key is the date; if it were keyed differently, this would need re-examination.
+2026-12-22T05:54:21Z mutant 935 uk-match.ts:134 ConditionalExpression  triage=write
+2026-12-22T05:54:21Z mutant 935 uk-match.ts:134 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:55:35Z mutant 935 uk-match.ts:134 ConditionalExpression  writer attempt 1 wrote test/uk-match-zero-part.test.ts (73.8s)
+2026-12-22T05:55:47Z mutant 935 uk-match.ts:134 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T05:55:47Z mutant 935 judged: kept
+2026-12-22T05:55:55Z mutant 945 uk-match.ts:149 ConditionalExpression  triage=write
+2026-12-22T05:55:55Z mutant 945 uk-match.ts:149 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:56:36Z mutant 945 uk-match.ts:149 ConditionalExpression  writer attempt 1 wrote test/uk-match-dust.test.ts (41.0s)
+2026-12-22T05:56:48Z mutant 945 uk-match.ts:149 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T05:56:48Z mutant 945 judged: kept
+2026-12-22T05:56:56Z mutant 951 uk-match.ts:152 EqualityOperator  triage=harmless
+2026-12-22T05:56:56Z mutant 951 skipped: triage: harmless: Step 1 already matches same-day buys against the sale through buys.get(s.date). If the sale still has quantity left afterwards, that day's buy has been fully consumed, so with b.date < s.date the mutant only adds zero-remaining buys from the same day to step 2. take() on an exhausted buy moves no quantity or cost, so the observable output is unchanged.
+2026-12-22T05:56:59Z mutant 954 uk-match.ts:152 EqualityOperator  triage=write
+2026-12-22T05:56:59Z mutant 954 uk-match.ts:152 EqualityOperator  writer attempt 1 started
+2026-12-22T05:58:01Z mutant 954 uk-match.ts:152 EqualityOperator  writer attempt 1 wrote test/uk-match-window.test.ts (62.5s)
+2026-12-22T05:58:14Z mutant 954 uk-match.ts:152 EqualityOperator  referee=kept (12.6s)
+2026-12-22T05:58:14Z mutant 954 judged: kept
+2026-12-22T05:58:19Z mutant 953 uk-match.ts:152 ConditionalExpression  triage=write
+2026-12-22T05:58:19Z mutant 953 uk-match.ts:152 ConditionalExpression  writer attempt 1 started
+2026-12-22T05:58:56Z mutant 953 uk-match.ts:152 ConditionalExpression  writer attempt 1 wrote test/uk-match-window.test.ts (36.5s)
+2026-12-22T05:59:09Z mutant 953 uk-match.ts:152 ConditionalExpression  referee=kept (13.4s)
+2026-12-22T05:59:09Z mutant 953 judged: kept
+2026-12-22T05:59:15Z mutant 959 uk-match.ts:154 ConditionalExpression  triage=harmless
+2026-12-22T05:59:15Z mutant 959 skipped: triage: harmless: Once s.left is dust, the outer loop has already stopped taking from this disposal. Without the break, later iterations call take(s, b) with zero remaining quantity, which should transfer nothing and leave state unchanged, so only the loop exits early. The break is an optimisation. The existing HMRC examples still pass, which is consistent with this. The one way it could differ is if take records a zero-quantity match; if so, a test asserting the exact match list would catch it, but nothing in the code shown suggests that.
+2026-12-22T05:59:23Z mutant 960 uk-match.ts:162 MethodExpression  triage=write
+2026-12-22T05:59:23Z mutant 960 uk-match.ts:162 MethodExpression  writer attempt 1 started
+2026-12-22T06:00:42Z mutant 960 uk-match.ts:162 MethodExpression  writer attempt 1 wrote test/uk-match-pool-order.test.ts (79.2s)
+2026-12-22T06:00:54Z mutant 960 uk-match.ts:162 MethodExpression  referee=kept (12.3s)
+2026-12-22T06:00:54Z mutant 960 judged: kept
+2026-12-22T06:00:58Z mutant 973 uk-match.ts:175 ConditionalExpression  triage=write
+2026-12-22T06:00:58Z mutant 973 uk-match.ts:175 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:01:31Z mutant 973 uk-match.ts:175 ConditionalExpression  writer attempt 1 wrote test/uk-match-empty-pool.test.ts (33.3s)
+2026-12-22T06:01:44Z mutant 973 uk-match.ts:175 ConditionalExpression  referee=kept (12.9s)
+2026-12-22T06:01:44Z mutant 973 judged: kept
+2026-12-22T06:01:47Z mutant 996 uk-match.ts:208 ConditionalExpression  triage=write
+2026-12-22T06:01:47Z mutant 996 uk-match.ts:208 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:02:23Z mutant 996 uk-match.ts:208 ConditionalExpression  writer attempt 1 wrote test/uk-match-unknown-proceeds.test.ts (35.3s)
+2026-12-22T06:02:35Z mutant 996 uk-match.ts:208 ConditionalExpression  referee=kept (11.9s)
+2026-12-22T06:02:35Z mutant 996 judged: kept
+2026-12-22T06:02:38Z mutant 1067 za-2027.ts:130 ConditionalExpression  triage=write
+2026-12-22T06:02:38Z mutant 1067 za-2027.ts:130 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:03:17Z mutant 1067 za-2027.ts:130 ConditionalExpression  writer attempt 1 wrote test/za-2027-window.test.ts (38.8s)
+2026-12-22T06:03:29Z mutant 1067 za-2027.ts:130 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T06:03:29Z mutant 1067 judged: kept
+2026-12-22T06:03:32Z mutant 1068 za-2027.ts:130 EqualityOperator  triage=write
+2026-12-22T06:03:32Z mutant 1068 za-2027.ts:130 EqualityOperator  writer attempt 1 started
+2026-12-22T06:04:10Z mutant 1068 za-2027.ts:130 EqualityOperator  writer attempt 1 wrote test/za-2027-year-start.test.ts (37.5s)
+2026-12-22T06:04:23Z mutant 1068 za-2027.ts:130 EqualityOperator  referee=kept (13.2s)
+2026-12-22T06:04:23Z mutant 1068 judged: kept
+2026-12-22T06:04:25Z mutant 1080 za-2027.ts:146 ArrayDeclaration  triage=write
+2026-12-22T06:04:25Z mutant 1080 za-2027.ts:146 ArrayDeclaration  writer attempt 1 started
+2026-12-22T06:05:25Z mutant 1080 za-2027.ts:146 ArrayDeclaration  writer attempt 1 wrote test/za-2027-rules.test.ts (60.0s)
+2026-12-22T06:05:39Z mutant 1080 za-2027.ts:146 ArrayDeclaration  referee=kept (13.3s)
+2026-12-22T06:05:39Z mutant 1080 judged: kept
+2026-12-22T06:05:42Z mutant 1082 za-2027.ts:146 StringLiteral  triage=write
+2026-12-22T06:05:42Z mutant 1082 za-2027.ts:146 StringLiteral  writer attempt 1 started
+2026-12-22T06:06:59Z mutant 1082 za-2027.ts:146 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (76.9s)
+2026-12-22T06:07:12Z mutant 1082 za-2027.ts:146 StringLiteral  referee=kept (13.5s)
+2026-12-22T06:07:12Z mutant 1082 judged: kept
+2026-12-22T06:07:16Z mutant 1081 za-2027.ts:146 StringLiteral  triage=write
+2026-12-22T06:07:16Z mutant 1081 za-2027.ts:146 StringLiteral  writer attempt 1 started
+2026-12-22T06:07:50Z mutant 1081 za-2027.ts:146 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (33.8s)
+2026-12-22T06:08:03Z mutant 1081 za-2027.ts:146 StringLiteral  referee=kept (13.2s)
+2026-12-22T06:08:03Z mutant 1081 judged: kept
+2026-12-22T06:08:07Z mutant 1083 za-2027.ts:146 StringLiteral  triage=write
+2026-12-22T06:08:07Z mutant 1083 za-2027.ts:146 StringLiteral  writer attempt 1 started
+2026-12-22T06:08:35Z mutant 1083 za-2027.ts:146 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (27.0s)
+2026-12-22T06:08:47Z mutant 1083 za-2027.ts:146 StringLiteral  referee=kept (12.0s)
+2026-12-22T06:08:47Z mutant 1083 judged: kept
+2026-12-22T06:08:49Z mutant 1084 za-2027.ts:147 ConditionalExpression  triage=write
+2026-12-22T06:08:49Z mutant 1084 za-2027.ts:147 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:09:57Z mutant 1084 za-2027.ts:147 ConditionalExpression  writer attempt 1 wrote test/za-2027-own-move.test.ts (68.3s)
+2026-12-22T06:10:10Z mutant 1084 za-2027.ts:147 ConditionalExpression  referee=kept (12.8s)
+2026-12-22T06:10:10Z mutant 1084 judged: kept
+2026-12-22T06:10:13Z mutant 1085 za-2027.ts:147 ConditionalExpression  triage=write
+2026-12-22T06:10:13Z mutant 1085 za-2027.ts:147 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:11:22Z mutant 1085 za-2027.ts:147 ConditionalExpression  writer attempt 1 wrote test/za-2027-own-move.test.ts (69.3s)
+2026-12-22T06:11:34Z mutant 1085 za-2027.ts:147 ConditionalExpression  referee=kept (11.8s)
+2026-12-22T06:11:34Z mutant 1085 judged: kept
+2026-12-22T06:11:37Z mutant 1088 za-2027.ts:148 ConditionalExpression  triage=write
+2026-12-22T06:11:37Z mutant 1088 za-2027.ts:148 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:12:47Z mutant 1088 za-2027.ts:148 ConditionalExpression  writer attempt 1 wrote test/za-2027-rules.test.ts (70.1s)
+2026-12-22T06:12:59Z mutant 1088 za-2027.ts:148 ConditionalExpression  referee=kept (12.3s)
+2026-12-22T06:12:59Z mutant 1088 judged: kept
+2026-12-22T06:13:02Z mutant 1090 za-2027.ts:148 EqualityOperator  triage=write
+2026-12-22T06:13:02Z mutant 1090 za-2027.ts:148 EqualityOperator  writer attempt 1 started
+2026-12-22T06:13:43Z mutant 1090 za-2027.ts:148 EqualityOperator  writer attempt 1 wrote test/za-2027-rules.test.ts (41.3s)
+2026-12-22T06:13:56Z mutant 1090 za-2027.ts:148 EqualityOperator  referee=kept (12.5s)
+2026-12-22T06:13:56Z mutant 1090 judged: kept
+2026-12-22T06:13:58Z mutant 1089 za-2027.ts:148 ConditionalExpression  triage=write
+2026-12-22T06:13:58Z mutant 1089 za-2027.ts:148 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:15:30Z mutant 1089 za-2027.ts:148 ConditionalExpression  writer attempt 1 wrote test/za-2027-rules.test.ts (92.0s)
+2026-12-22T06:15:43Z mutant 1089 za-2027.ts:148 ConditionalExpression  referee=kept (12.3s)
+2026-12-22T06:15:43Z mutant 1089 judged: kept
+2026-12-22T06:15:48Z mutant 1091 za-2027.ts:148 StringLiteral  triage=write
+2026-12-22T06:15:48Z mutant 1091 za-2027.ts:148 StringLiteral  writer attempt 1 started
+2026-12-22T06:16:59Z mutant 1091 za-2027.ts:148 StringLiteral  writer attempt 1 wrote test/za-2027-nil-rule.test.ts (70.9s)
+2026-12-22T06:17:11Z mutant 1091 za-2027.ts:148 StringLiteral  referee=kept (12.9s)
+2026-12-22T06:17:11Z mutant 1091 judged: kept
+2026-12-22T06:17:14Z mutant 1097 za-2027.ts:152 ConditionalExpression  triage=write
+2026-12-22T06:17:14Z mutant 1097 za-2027.ts:152 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:17:59Z mutant 1097 za-2027.ts:152 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (44.9s)
+2026-12-22T06:18:12Z mutant 1097 za-2027.ts:152 ConditionalExpression  referee=kept (12.9s)
+2026-12-22T06:18:12Z mutant 1097 judged: kept
+2026-12-22T06:18:17Z mutant 1099 za-2027.ts:153 ConditionalExpression  triage=write
+2026-12-22T06:18:17Z mutant 1099 za-2027.ts:153 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:18:55Z mutant 1099 za-2027.ts:153 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (38.2s)
+2026-12-22T06:19:08Z mutant 1099 za-2027.ts:153 ConditionalExpression  referee=kept (12.9s)
+2026-12-22T06:19:08Z mutant 1099 judged: kept
+2026-12-22T06:19:11Z mutant 1100 za-2027.ts:153 ConditionalExpression  triage=write
+2026-12-22T06:19:11Z mutant 1100 za-2027.ts:153 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:20:19Z mutant 1100 za-2027.ts:153 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (68.7s)
+2026-12-22T06:20:31Z mutant 1100 za-2027.ts:153 ConditionalExpression  referee=kept (12.0s)
+2026-12-22T06:20:31Z mutant 1100 judged: kept
+2026-12-22T06:20:36Z mutant 1101 za-2027.ts:153 EqualityOperator  triage=write
+2026-12-22T06:20:36Z mutant 1101 za-2027.ts:153 EqualityOperator  writer attempt 1 started
+2026-12-22T06:21:24Z mutant 1101 za-2027.ts:153 EqualityOperator  writer attempt 1 wrote test/za-2027-unpriced.test.ts (48.0s)
+2026-12-22T06:21:37Z mutant 1101 za-2027.ts:153 EqualityOperator  referee=kept (13.2s)
+2026-12-22T06:21:37Z mutant 1101 judged: kept
+2026-12-22T06:21:40Z mutant 1104 za-2027.ts:157 MethodExpression  triage=write
+2026-12-22T06:21:40Z mutant 1104 za-2027.ts:157 MethodExpression  writer attempt 1 started
+2026-12-22T06:22:33Z mutant 1104 za-2027.ts:157 MethodExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (52.4s)
+2026-12-22T06:22:45Z mutant 1104 za-2027.ts:157 MethodExpression  referee=kept (12.4s)
+2026-12-22T06:22:45Z mutant 1104 judged: kept
+2026-12-22T06:22:48Z mutant 1103 za-2027.ts:153 StringLiteral  triage=write
+2026-12-22T06:22:48Z mutant 1103 za-2027.ts:153 StringLiteral  writer attempt 1 started
+2026-12-22T06:23:49Z mutant 1103 za-2027.ts:153 StringLiteral  writer attempt 1 The test writer created 3 new files (packages/core/tc.txt, packages/core/test/za-2027-status.test.ts, packages/core/vt.txt). (61.5s)
+2026-12-22T06:23:49Z mutant 1103 za-2027.ts:153 StringLiteral  referee=refused writer_broke_rules
+2026-12-22T06:23:49Z mutant 1103 za-2027.ts:153 StringLiteral  writer attempt 2 started
+2026-12-22T06:24:31Z mutant 1103 za-2027.ts:153 StringLiteral  writer attempt 2 wrote test/za-2027-row-status.test.ts (41.9s)
+2026-12-22T06:24:43Z mutant 1103 za-2027.ts:153 StringLiteral  referee=kept (12.0s)
+2026-12-22T06:24:43Z mutant 1103 judged: kept
+2026-12-22T06:24:47Z mutant 1106 za-2027.ts:157 ConditionalExpression  triage=write
+2026-12-22T06:24:47Z mutant 1106 za-2027.ts:157 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:25:58Z mutant 1106 za-2027.ts:157 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (70.3s)
+2026-12-22T06:26:10Z mutant 1106 za-2027.ts:157 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T06:26:10Z mutant 1106 judged: kept
+2026-12-22T06:26:13Z mutant 1118 za-2027.ts:175 StringLiteral  triage=write
+2026-12-22T06:26:13Z mutant 1118 za-2027.ts:175 StringLiteral  writer attempt 1 started
+2026-12-22T06:26:38Z mutant 1118 za-2027.ts:175 StringLiteral  writer attempt 1 wrote test/za-2027-pack.test.ts (25.5s)
+2026-12-22T06:26:51Z mutant 1118 za-2027.ts:175 StringLiteral  referee=kept (12.6s)
+2026-12-22T06:26:51Z mutant 1118 judged: kept
+2026-12-22T06:26:54Z mutant 1120 za-2027.ts:180 MethodExpression  triage=write
+2026-12-22T06:26:54Z mutant 1120 za-2027.ts:180 MethodExpression  writer attempt 1 started
+2026-12-22T06:27:32Z mutant 1120 za-2027.ts:180 MethodExpression  writer attempt 1 wrote test/za-2027-cost-status.test.ts (38.1s)
+2026-12-22T06:27:44Z mutant 1120 za-2027.ts:180 MethodExpression  referee=kept (12.7s)
+2026-12-22T06:27:44Z mutant 1120 judged: kept
+2026-12-22T06:27:48Z mutant 1119 za-2027.ts:178 ObjectLiteral  triage=write
+2026-12-22T06:27:48Z mutant 1119 za-2027.ts:178 ObjectLiteral  writer attempt 1 started
+2026-12-22T06:28:32Z mutant 1119 za-2027.ts:178 ObjectLiteral  writer attempt 1 wrote test/za-2027-counts.test.ts (44.4s)
+2026-12-22T06:28:45Z mutant 1119 za-2027.ts:178 ObjectLiteral  referee=kept (12.6s)
+2026-12-22T06:28:45Z mutant 1119 judged: kept
+2026-12-22T06:28:49Z mutant 1121 za-2027.ts:180 ArrowFunction  triage=write
+2026-12-22T06:28:49Z mutant 1121 za-2027.ts:180 ArrowFunction  writer attempt 1 started
+2026-12-22T06:29:51Z mutant 1121 za-2027.ts:180 ArrowFunction  writer attempt 1 wrote test/za-2027-cost-status.test.ts (61.9s)
+2026-12-22T06:30:04Z mutant 1121 za-2027.ts:180 ArrowFunction  referee=kept (13.4s)
+2026-12-22T06:30:04Z mutant 1121 judged: kept
+2026-12-22T06:30:08Z mutant 1122 za-2027.ts:180 ConditionalExpression  triage=write
+2026-12-22T06:30:08Z mutant 1122 za-2027.ts:180 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:31:33Z mutant 1122 za-2027.ts:180 ConditionalExpression  writer attempt 1 wrote test/za-2027-cost-counts.test.ts (84.9s)
+2026-12-22T06:31:46Z mutant 1122 za-2027.ts:180 ConditionalExpression  referee=kept (12.9s)
+2026-12-22T06:31:46Z mutant 1122 judged: kept
+2026-12-22T06:31:49Z mutant 1123 za-2027.ts:180 ConditionalExpression  triage=write
+2026-12-22T06:31:49Z mutant 1123 za-2027.ts:180 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:32:32Z mutant 1123 za-2027.ts:180 ConditionalExpression  writer attempt 1 wrote test/za-2027-unknown-cost.test.ts (43.7s)
+2026-12-22T06:32:45Z mutant 1123 za-2027.ts:180 ConditionalExpression  referee=kept (12.5s)
+2026-12-22T06:32:45Z mutant 1123 judged: kept
+2026-12-22T06:32:48Z mutant 1124 za-2027.ts:180 EqualityOperator  triage=write
+2026-12-22T06:32:48Z mutant 1124 za-2027.ts:180 EqualityOperator  writer attempt 1 started
+2026-12-22T06:34:22Z mutant 1124 za-2027.ts:180 EqualityOperator  writer attempt 1 wrote test/za-2027-cost-status.test.ts (94.3s)
+2026-12-22T06:34:34Z mutant 1124 za-2027.ts:180 EqualityOperator  referee=kept (12.0s)
+2026-12-22T06:34:34Z mutant 1124 judged: kept
+2026-12-22T06:34:37Z mutant 1126 za-2027.ts:181 MethodExpression  triage=write
+2026-12-22T06:34:37Z mutant 1126 za-2027.ts:181 MethodExpression  writer attempt 1 started
+2026-12-22T06:35:28Z mutant 1126 za-2027.ts:181 MethodExpression  writer attempt 1 wrote test/za-2027-partial-cost.test.ts (50.4s)
+2026-12-22T06:35:41Z mutant 1126 za-2027.ts:181 MethodExpression  referee=kept (12.8s)
+2026-12-22T06:35:41Z mutant 1126 judged: kept
+2026-12-22T06:35:43Z mutant 1125 za-2027.ts:180 StringLiteral  triage=write
+2026-12-22T06:35:43Z mutant 1125 za-2027.ts:180 StringLiteral  writer attempt 1 started
+2026-12-22T06:36:35Z mutant 1125 za-2027.ts:180 StringLiteral  writer attempt 1 wrote test/za-2027-unknown-cost.test.ts (52.1s)
+2026-12-22T06:36:48Z mutant 1125 za-2027.ts:180 StringLiteral  referee=kept (12.2s)
+2026-12-22T06:36:48Z mutant 1125 judged: kept
+2026-12-22T06:36:50Z mutant 1127 za-2027.ts:181 ArrowFunction  triage=write
+2026-12-22T06:36:50Z mutant 1127 za-2027.ts:181 ArrowFunction  writer attempt 1 started
+2026-12-22T06:37:35Z mutant 1127 za-2027.ts:181 ArrowFunction  writer attempt 1 wrote test/za-2027-partial-cost.test.ts (44.4s)
+2026-12-22T06:37:47Z mutant 1127 za-2027.ts:181 ArrowFunction  referee=kept (12.2s)
+2026-12-22T06:37:47Z mutant 1127 judged: kept
+2026-12-22T06:37:50Z mutant 1128 za-2027.ts:181 ConditionalExpression  triage=write
+2026-12-22T06:37:50Z mutant 1128 za-2027.ts:181 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:38:39Z mutant 1128 za-2027.ts:181 ConditionalExpression  writer attempt 1 wrote test/za-2027-counts.test.ts (49.7s)
+2026-12-22T06:38:52Z mutant 1128 za-2027.ts:181 ConditionalExpression  referee=kept (12.2s)
+2026-12-22T06:38:52Z mutant 1128 judged: kept
+2026-12-22T06:38:54Z mutant 1129 za-2027.ts:181 ConditionalExpression  triage=write
+2026-12-22T06:38:54Z mutant 1129 za-2027.ts:181 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:39:27Z mutant 1129 za-2027.ts:181 ConditionalExpression  writer attempt 1 wrote test/za-2027-partial-count.test.ts (32.8s)
+2026-12-22T06:39:40Z mutant 1129 za-2027.ts:181 ConditionalExpression  referee=kept (13.3s)
+2026-12-22T06:39:40Z mutant 1129 judged: kept
+2026-12-22T06:39:42Z mutant 1130 za-2027.ts:181 EqualityOperator  triage=write
+2026-12-22T06:39:42Z mutant 1130 za-2027.ts:181 EqualityOperator  writer attempt 1 started
+2026-12-22T06:40:45Z mutant 1130 za-2027.ts:181 EqualityOperator  writer attempt 1 wrote test/za-2027-cost-status.test.ts (62.3s)
+2026-12-22T06:40:57Z mutant 1130 za-2027.ts:181 EqualityOperator  referee=kept (12.4s)
+2026-12-22T06:40:57Z mutant 1130 judged: kept
+2026-12-22T06:41:00Z mutant 1131 za-2027.ts:181 StringLiteral  triage=write
+2026-12-22T06:41:00Z mutant 1131 za-2027.ts:181 StringLiteral  writer attempt 1 started
+2026-12-22T06:42:13Z mutant 1131 za-2027.ts:181 StringLiteral  writer attempt 1 wrote test/za-2027-cost-status.test.ts (72.6s)
+2026-12-22T06:42:25Z mutant 1131 za-2027.ts:181 StringLiteral  referee=kept (12.5s)
+2026-12-22T06:42:25Z mutant 1131 judged: kept
+2026-12-22T06:42:28Z mutant 1132 za-2027.ts:182 MethodExpression  triage=write
+2026-12-22T06:42:28Z mutant 1132 za-2027.ts:182 MethodExpression  writer attempt 1 started
+2026-12-22T06:43:26Z mutant 1132 za-2027.ts:182 MethodExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (57.6s)
+2026-12-22T06:43:38Z mutant 1132 za-2027.ts:182 MethodExpression  referee=kept (12.6s)
+2026-12-22T06:43:38Z mutant 1132 judged: kept
+2026-12-22T06:43:42Z mutant 1134 za-2027.ts:182 ConditionalExpression  triage=write
+2026-12-22T06:43:42Z mutant 1134 za-2027.ts:182 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:44:45Z mutant 1134 za-2027.ts:182 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (63.5s)
+2026-12-22T06:44:58Z mutant 1134 za-2027.ts:182 ConditionalExpression  referee=kept (12.4s)
+2026-12-22T06:44:58Z mutant 1134 judged: kept
+2026-12-22T06:45:01Z mutant 1133 za-2027.ts:182 ArrowFunction  triage=write
+2026-12-22T06:45:01Z mutant 1133 za-2027.ts:182 ArrowFunction  writer attempt 1 started
+2026-12-22T06:45:39Z mutant 1133 za-2027.ts:182 ArrowFunction  writer attempt 1 wrote test/za-2027-unpriced.test.ts (37.2s)
+2026-12-22T06:45:51Z mutant 1133 za-2027.ts:182 ArrowFunction  referee=kept (12.4s)
+2026-12-22T06:45:51Z mutant 1133 judged: kept
+2026-12-22T06:45:54Z mutant 1135 za-2027.ts:182 ConditionalExpression  triage=write
+2026-12-22T06:45:54Z mutant 1135 za-2027.ts:182 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:46:59Z mutant 1135 za-2027.ts:182 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (64.9s)
+2026-12-22T06:47:12Z mutant 1135 za-2027.ts:182 ConditionalExpression  referee=kept (12.8s)
+2026-12-22T06:47:12Z mutant 1135 judged: kept
+2026-12-22T06:47:17Z mutant 1136 za-2027.ts:182 EqualityOperator  triage=write
+2026-12-22T06:47:17Z mutant 1136 za-2027.ts:182 EqualityOperator  writer attempt 1 started
+2026-12-22T06:48:02Z mutant 1136 za-2027.ts:182 EqualityOperator  writer attempt 1 wrote test/za-2027-unpriced.test.ts (45.1s)
+2026-12-22T06:48:15Z mutant 1136 za-2027.ts:182 EqualityOperator  referee=kept (12.9s)
+2026-12-22T06:48:15Z mutant 1136 judged: kept
+2026-12-22T06:48:18Z mutant 1137 za-2027.ts:182 StringLiteral  triage=write
+2026-12-22T06:48:18Z mutant 1137 za-2027.ts:182 StringLiteral  writer attempt 1 started
+2026-12-22T06:49:45Z mutant 1137 za-2027.ts:182 StringLiteral  writer attempt 1 wrote test/za-2027-unpriced.test.ts (87.0s)
+2026-12-22T06:49:59Z mutant 1137 za-2027.ts:182 StringLiteral  referee=kept (13.3s)
+2026-12-22T06:49:59Z mutant 1137 judged: kept
+2026-12-22T06:50:02Z mutant 1139 za-2027.ts:185 MethodExpression  triage=write
+2026-12-22T06:50:02Z mutant 1139 za-2027.ts:185 MethodExpression  writer attempt 1 started
+2026-12-22T06:50:51Z mutant 1139 za-2027.ts:185 MethodExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (49.2s)
+2026-12-22T06:51:04Z mutant 1139 za-2027.ts:185 MethodExpression  referee=kept (12.5s)
+2026-12-22T06:51:04Z mutant 1139 judged: kept
+2026-12-22T06:51:08Z mutant 1140 za-2027.ts:185 ArrowFunction  triage=write
+2026-12-22T06:51:08Z mutant 1140 za-2027.ts:185 ArrowFunction  writer attempt 1 started
+2026-12-22T06:52:11Z mutant 1140 za-2027.ts:185 ArrowFunction  writer attempt 1 wrote test/za-2027-gain-usd.test.ts (62.7s)
+2026-12-22T06:52:23Z mutant 1140 za-2027.ts:185 ArrowFunction  referee=kept (11.5s)
+2026-12-22T06:52:23Z mutant 1140 judged: kept
+2026-12-22T06:52:26Z mutant 1141 za-2027.ts:185 ConditionalExpression  triage=write
+2026-12-22T06:52:26Z mutant 1141 za-2027.ts:185 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:53:22Z mutant 1141 za-2027.ts:185 ConditionalExpression  writer attempt 1 wrote test/za-2027-unpriced.test.ts (56.6s)
+2026-12-22T06:53:34Z mutant 1141 za-2027.ts:185 ConditionalExpression  referee=kept (12.1s)
+2026-12-22T06:53:34Z mutant 1141 judged: kept
+2026-12-22T06:53:37Z mutant 1143 za-2027.ts:185 EqualityOperator  triage=write
+2026-12-22T06:53:37Z mutant 1143 za-2027.ts:185 EqualityOperator  writer attempt 1 started
+2026-12-22T06:54:44Z mutant 1143 za-2027.ts:185 EqualityOperator  writer attempt 1 wrote test/za-2027-gain-totals.test.ts (66.3s)
+2026-12-22T06:54:57Z mutant 1143 za-2027.ts:185 EqualityOperator  referee=kept (13.2s)
+2026-12-22T06:54:57Z mutant 1143 judged: kept
+2026-12-22T06:55:01Z mutant 1142 za-2027.ts:185 ConditionalExpression  triage=write
+2026-12-22T06:55:01Z mutant 1142 za-2027.ts:185 ConditionalExpression  writer attempt 1 started
+2026-12-22T06:56:22Z mutant 1142 za-2027.ts:185 ConditionalExpression  writer attempt 1 wrote test/za-2027-totals.test.ts (80.9s)
+2026-12-22T06:56:35Z mutant 1142 za-2027.ts:185 ConditionalExpression  referee=kept (13.0s)
+2026-12-22T06:56:35Z mutant 1142 judged: kept
+2026-12-22T06:56:40Z mutant 1013 za-2027.ts:32 StringLiteral  triage=write
+2026-12-22T06:56:40Z mutant 1013 za-2027.ts:32 StringLiteral  writer attempt 1 started
+2026-12-22T06:57:11Z mutant 1013 za-2027.ts:32 StringLiteral  writer attempt 1 wrote test/za-usd-rate.test.ts (31.6s)
+2026-12-22T06:57:23Z mutant 1013 za-2027.ts:32 StringLiteral  referee=kept (11.8s)
+2026-12-22T06:57:23Z mutant 1013 judged: kept
+2026-12-22T06:57:26Z mutant 1014 za-2027.ts:33 StringLiteral  triage=write
+2026-12-22T06:57:26Z mutant 1014 za-2027.ts:33 StringLiteral  writer attempt 1 started
+2026-12-22T06:57:52Z mutant 1014 za-2027.ts:33 StringLiteral  writer attempt 1 wrote test/za-usd-rate.test.ts (25.6s)
+2026-12-22T06:58:05Z mutant 1014 za-2027.ts:33 StringLiteral  referee=kept (12.7s)
+2026-12-22T06:58:05Z mutant 1014 judged: kept
+2026-12-22T06:58:07Z mutant 1016 za-2027.ts:37 StringLiteral  triage=write
+2026-12-22T06:58:07Z mutant 1016 za-2027.ts:37 StringLiteral  writer attempt 1 started
+2026-12-22T06:58:31Z mutant 1016 za-2027.ts:37 StringLiteral  writer attempt 1 wrote test/za-2027-pack-meta.test.ts (23.9s)
+2026-12-22T06:58:43Z mutant 1016 za-2027.ts:37 StringLiteral  referee=kept (12.0s)
+2026-12-22T06:58:43Z mutant 1016 judged: kept
+2026-12-22T06:58:45Z mutant 1017 za-2027.ts:38 StringLiteral  triage=write
+2026-12-22T06:58:45Z mutant 1017 za-2027.ts:38 StringLiteral  writer attempt 1 started
+2026-12-22T06:59:17Z mutant 1017 za-2027.ts:38 StringLiteral  writer attempt 1 wrote test/za-2027-country.test.ts (31.6s)
+2026-12-22T06:59:30Z mutant 1017 za-2027.ts:38 StringLiteral  referee=kept (13.0s)
+2026-12-22T06:59:30Z mutant 1017 judged: kept
+2026-12-22T06:59:32Z mutant 1018 za-2027.ts:39 StringLiteral  triage=skip
+2026-12-22T06:59:32Z mutant 1018 skipped: triage: The mutated string is the pack's display name, which is metadata with no effect on tax calculations or rules. No test executes this file, and a test asserting the display string would only pin cosmetic text.
+2026-12-22T06:59:34Z mutant 1020 za-2027.ts:40 StringLiteral  triage=write
+2026-12-22T06:59:34Z mutant 1020 za-2027.ts:40 StringLiteral  writer attempt 1 started
+2026-12-22T07:00:07Z mutant 1020 za-2027.ts:40 StringLiteral  writer attempt 1 wrote test/za-2027-tax-year.test.ts (32.9s)
+2026-12-22T07:00:20Z mutant 1020 za-2027.ts:40 StringLiteral  referee=kept (12.2s)
+2026-12-22T07:00:20Z mutant 1020 judged: kept
+2026-12-22T07:00:24Z mutant 1022 za-2027.ts:42 StringLiteral  triage=write
+2026-12-22T07:00:24Z mutant 1022 za-2027.ts:42 StringLiteral  writer attempt 1 started
+2026-12-22T07:00:42Z mutant 1022 za-2027.ts:42 StringLiteral  writer attempt 1 wrote test/za-2027-home-currency.test.ts (17.4s)
+2026-12-22T07:00:54Z mutant 1022 za-2027.ts:42 StringLiteral  referee=kept (12.5s)
+2026-12-22T07:00:54Z mutant 1022 judged: kept
+2026-12-22T07:00:57Z mutant 1023 za-2027.ts:43 ArrayDeclaration  triage=write
+2026-12-22T07:00:57Z mutant 1023 za-2027.ts:43 ArrayDeclaration  writer attempt 1 started
+2026-12-22T07:01:20Z mutant 1023 za-2027.ts:43 ArrayDeclaration  writer attempt 1 wrote test/za-2027-rules.test.ts (22.7s)
+2026-12-22T07:01:33Z mutant 1023 za-2027.ts:43 ArrayDeclaration  referee=kept (13.2s)
+2026-12-22T07:01:33Z mutant 1023 judged: kept
+2026-12-22T07:01:37Z mutant 1025 za-2027.ts:45 StringLiteral  triage=write
+2026-12-22T07:01:37Z mutant 1025 za-2027.ts:45 StringLiteral  writer attempt 1 started
+2026-12-22T07:02:11Z mutant 1025 za-2027.ts:45 StringLiteral  writer attempt 1 wrote test/za-2027-rule-ids.test.ts (34.0s)
+2026-12-22T07:02:23Z mutant 1025 za-2027.ts:45 StringLiteral  referee=kept (12.2s)
+2026-12-22T07:02:23Z mutant 1025 judged: kept
+2026-12-22T07:02:26Z mutant 1026 za-2027.ts:46 StringLiteral  triage=write
+2026-12-22T07:02:26Z mutant 1026 za-2027.ts:46 StringLiteral  writer attempt 1 started
+2026-12-22T07:03:14Z mutant 1026 za-2027.ts:46 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (47.3s)
+2026-12-22T07:03:26Z mutant 1026 za-2027.ts:46 StringLiteral  referee=kept (12.0s)
+2026-12-22T07:03:26Z mutant 1026 judged: kept
+2026-12-22T07:03:28Z mutant 1027 za-2027.ts:47 StringLiteral  triage=write
+2026-12-22T07:03:28Z mutant 1027 za-2027.ts:47 StringLiteral  writer attempt 1 started
+2026-12-22T07:03:50Z mutant 1027 za-2027.ts:47 StringLiteral  writer attempt 1 wrote test/za-2027-sources.test.ts (21.7s)
+2026-12-22T07:04:02Z mutant 1027 za-2027.ts:47 StringLiteral  referee=kept (12.0s)
+2026-12-22T07:04:02Z mutant 1027 judged: kept
+2026-12-22T07:04:05Z mutant 1030 za-2027.ts:51 StringLiteral  triage=write
+2026-12-22T07:04:05Z mutant 1030 za-2027.ts:51 StringLiteral  writer attempt 1 started
+2026-12-22T07:04:31Z mutant 1030 za-2027.ts:51 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (26.3s)
+2026-12-22T07:04:43Z mutant 1030 za-2027.ts:51 StringLiteral  referee=kept (12.2s)
+2026-12-22T07:04:43Z mutant 1030 judged: kept
+2026-12-22T07:04:46Z mutant 1031 za-2027.ts:52 StringLiteral  triage=write
+2026-12-22T07:04:46Z mutant 1031 za-2027.ts:52 StringLiteral  writer attempt 1 started
+2026-12-22T07:05:20Z mutant 1031 za-2027.ts:52 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (33.6s)
+2026-12-22T07:05:33Z mutant 1031 za-2027.ts:52 StringLiteral  referee=kept (12.9s)
+2026-12-22T07:05:33Z mutant 1031 judged: kept
+2026-12-22T07:05:37Z mutant 1032 za-2027.ts:54 StringLiteral  triage=write
+2026-12-22T07:05:37Z mutant 1032 za-2027.ts:54 StringLiteral  writer attempt 1 started
+2026-12-22T07:06:36Z mutant 1032 za-2027.ts:54 StringLiteral  writer attempt 1 wrote test/za-2027-sources.test.ts (59.4s)
+2026-12-22T07:06:48Z mutant 1032 za-2027.ts:54 StringLiteral  referee=kept (11.7s)
+2026-12-22T07:06:48Z mutant 1032 judged: kept
+2026-12-22T07:06:53Z mutant 1035 za-2027.ts:59 StringLiteral  triage=write
+2026-12-22T07:06:53Z mutant 1035 za-2027.ts:59 StringLiteral  writer attempt 1 started
+2026-12-22T07:07:11Z mutant 1035 za-2027.ts:59 StringLiteral  writer attempt 1 wrote test/za-2027-pack.test.ts (18.5s)
+2026-12-22T07:07:24Z mutant 1035 za-2027.ts:59 StringLiteral  referee=kept (12.5s)
+2026-12-22T07:07:24Z mutant 1035 judged: kept
+2026-12-22T07:07:27Z mutant 1034 za-2027.ts:58 StringLiteral  triage=write
+2026-12-22T07:07:27Z mutant 1034 za-2027.ts:58 StringLiteral  writer attempt 1 started
+2026-12-22T07:08:06Z mutant 1034 za-2027.ts:58 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (38.9s)
+2026-12-22T07:08:18Z mutant 1034 za-2027.ts:58 StringLiteral  referee=kept (12.1s)
+2026-12-22T07:08:18Z mutant 1034 judged: kept
+2026-12-22T07:08:20Z mutant 1036 za-2027.ts:60 StringLiteral  triage=write
+2026-12-22T07:08:20Z mutant 1036 za-2027.ts:60 StringLiteral  writer attempt 1 started
+2026-12-22T07:08:52Z mutant 1036 za-2027.ts:60 StringLiteral  writer attempt 1 wrote test/za-2027-sources.test.ts (31.7s)
+2026-12-22T07:09:05Z mutant 1036 za-2027.ts:60 StringLiteral  referee=kept (12.5s)
+2026-12-22T07:09:05Z mutant 1036 judged: kept
+2026-12-22T07:09:08Z mutant 1039 za-2027.ts:64 StringLiteral  triage=write
+2026-12-22T07:09:08Z mutant 1039 za-2027.ts:64 StringLiteral  writer attempt 1 started
+2026-12-22T07:09:41Z mutant 1039 za-2027.ts:64 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (33.0s)
+2026-12-22T07:09:52Z mutant 1039 za-2027.ts:64 StringLiteral  referee=kept (11.5s)
+2026-12-22T07:09:52Z mutant 1039 judged: kept
+2026-12-22T07:09:55Z mutant 1040 za-2027.ts:65 StringLiteral  triage=write
+2026-12-22T07:09:55Z mutant 1040 za-2027.ts:65 StringLiteral  writer attempt 1 started
+2026-12-22T07:10:36Z mutant 1040 za-2027.ts:65 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (40.5s)
+2026-12-22T07:10:49Z mutant 1040 za-2027.ts:65 StringLiteral  referee=kept (13.3s)
+2026-12-22T07:10:49Z mutant 1040 judged: kept
+2026-12-22T07:10:53Z mutant 1041 za-2027.ts:66 StringLiteral  triage=write
+2026-12-22T07:10:53Z mutant 1041 za-2027.ts:66 StringLiteral  writer attempt 1 started
+2026-12-22T07:11:23Z mutant 1041 za-2027.ts:66 StringLiteral  writer attempt 1 wrote test/za-2027-sources.test.ts (29.8s)
+2026-12-22T07:11:35Z mutant 1041 za-2027.ts:66 StringLiteral  referee=kept (11.7s)
+2026-12-22T07:11:35Z mutant 1041 judged: kept
+2026-12-22T07:11:37Z mutant 1043 za-2027.ts:70 StringLiteral  triage=write
+2026-12-22T07:11:37Z mutant 1043 za-2027.ts:70 StringLiteral  writer attempt 1 started
+2026-12-22T07:12:28Z mutant 1043 za-2027.ts:70 StringLiteral  writer attempt 1 wrote test/za-2027-rules.test.ts (50.8s)
+2026-12-22T07:12:40Z mutant 1043 za-2027.ts:70 StringLiteral  referee=kept (12.4s)
+2026-12-22T07:12:40Z mutant 1043 judged: kept
+2026-12-22T07:12:43Z mutant 1044 za-2027.ts:71 StringLiteral  triage=write
+2026-12-22T07:12:43Z mutant 1044 za-2027.ts:71 StringLiteral  writer attempt 1 started
+2026-12-22T07:13:04Z mutant 1044 za-2027.ts:71 StringLiteral  writer attempt 1 wrote test/za-2027-capital-rule.test.ts (21.5s)
+2026-12-22T07:13:16Z mutant 1044 za-2027.ts:71 StringLiteral  referee=kept (11.8s)
+2026-12-22T07:13:16Z mutant 1044 judged: kept
+2026-12-22T07:13:19Z mutant 1045 za-2027.ts:72 StringLiteral  triage=write
+2026-12-22T07:13:19Z mutant 1045 za-2027.ts:72 StringLiteral  writer attempt 1 started
+2026-12-22T07:13:51Z mutant 1045 za-2027.ts:72 StringLiteral  writer attempt 1 wrote test/za-2027-sources.test.ts (32.1s)
+2026-12-22T07:14:03Z mutant 1045 za-2027.ts:72 StringLiteral  referee=kept (12.2s)
+2026-12-22T07:14:03Z mutant 1045 judged: kept
+2026-12-22T07:14:03Z stopped: budget $10.0007 of $10.0000 spent
+2026-12-22T07:14:07Z report written to /root/stakeout/runs/2026-12-22-vps-core/report.html

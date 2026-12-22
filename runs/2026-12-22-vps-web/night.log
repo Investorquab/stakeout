@@ -1,0 +1,44 @@
+2026-12-22T10:59:50Z mutator running npx stryker run
+2026-12-22T11:38:44Z night 2026-12-22-vps-web started: 749 survivors
+2026-12-22T11:38:49Z mutant 23 budget.ts:14 EqualityOperator  triage=write
+2026-12-22T11:38:49Z mutant 23 budget.ts:14 EqualityOperator  writer attempt 1 started
+2026-12-22T11:39:05Z mutant 23 budget.ts:14 EqualityOperator  writer attempt 1 wrote test/budget-window-edge.test.ts (16.1s)
+2026-12-22T11:39:27Z mutant 23 budget.ts:14 EqualityOperator  referee=kept (21.5s)
+2026-12-22T11:39:27Z mutant 23 judged: kept
+2026-12-22T11:39:33Z mutant 25 budget.ts:14 ArithmeticOperator  triage=write
+2026-12-22T11:39:33Z mutant 25 budget.ts:14 ArithmeticOperator  writer attempt 1 started
+2026-12-22T11:40:04Z mutant 25 budget.ts:14 ArithmeticOperator  writer attempt 1 wrote test/budget-window.test.ts (31.5s)
+2026-12-22T11:40:28Z mutant 25 budget.ts:14 ArithmeticOperator  referee=kept (23.4s)
+2026-12-22T11:40:28Z mutant 25 judged: kept
+2026-12-22T11:40:38Z mutant 29 budget.ts:17 ConditionalExpression  triage=harmless
+2026-12-22T11:40:38Z mutant 29 skipped: triage: harmless: For valid inputs (numeric n, non-negative limits) the mutant is unobservable. Both counters only grow through checked pushes, so mine.length <= perKey and all.length <= total always hold. For n <= 0 the mutant's guard (mine.length + n > perKey, or all.length + n > total) is therefore false, and the loop does nothing, so it returns true just as the original does. The only extra effects are a used.set and a possible prune, which only drop keys whose windows are already empty, so take() returns the same results. The mutant diverges only for negative limits or non-numeric n, which are misconfigurations.
+2026-12-22T11:40:44Z mutant 30 budget.ts:17 EqualityOperator  triage=harmless
+2026-12-22T11:40:44Z mutant 30 skipped: triage: harmless: For n == 0, the original returns true before touching state. The mutant falls through, but with n = 0 the budget check cannot fail: mine.length and all.length never exceed their limits because pushes only happen within budget, so the guard is false and the loop pushes nothing. The only side effect is used.set(key, []) (plus pruning). A missing key and an empty array both read as [] via `used.get(key) ?? []`, so every later decision is identical. The return value and all observable budget behaviour are unchanged.
+2026-12-22T11:40:52Z mutant 34 budget.ts:18 ArrayDeclaration  triage=write
+2026-12-22T11:40:52Z mutant 34 budget.ts:18 ArrayDeclaration  writer attempt 1 started
+2026-12-22T11:41:30Z mutant 34 budget.ts:18 ArrayDeclaration  writer attempt 1 wrote test/budget-fresh-key.test.ts (38.1s)
+2026-12-22T11:41:37Z mutant 34 budget.ts:18 ArrayDeclaration  referee=refused does_not_catch_mutant (6.8s)
+2026-12-22T11:41:37Z mutant 34 budget.ts:18 ArrayDeclaration  writer attempt 2 started
+2026-12-22T11:41:59Z mutant 34 budget.ts:18 ArrayDeclaration  writer attempt 2 The test writer created 0 new files. (21.9s)
+2026-12-22T11:41:59Z mutant 34 budget.ts:18 ArrayDeclaration  referee=refused writer_broke_rules
+2026-12-22T11:41:59Z mutant 34 judged: refused
+2026-12-22T11:42:05Z mutant 47 budget.ts:21 CallExpression  triage=harmless
+2026-12-22T11:42:05Z mutant 47 skipped: triage: harmless: Removing used.set(key, mine) on the rejection path only changes whether the pruned array is written back to the map. Every read goes through fresh(), which filters out expired timestamps, so the result of take() is the same either way. The only difference is that expired timestamps stay in the map until the next successful take or the size-based cleanup, and that is not observable through take()'s return value. This assumes fresh() is pure and does not mutate its input.
+2026-12-22T11:42:09Z mutant 57 budget.ts:29 ConditionalExpression  triage=harmless
+2026-12-22T11:42:09Z mutant 57 skipped: triage: harmless: The pruning loop only deletes map entries whose timestamps are all expired. `fresh([], now)` and `fresh(expiredList, now)` both yield an empty array, and `take` reads a missing key as `used.get(key) ?? []`, so a deleted key behaves identically to a present key with no fresh timestamps. The current key always has a non-empty `mine` at that point, so it is never deleted. `all` is unaffected. Running the prune on every call only changes `used.size` and the amount of memory held, and nothing in the shown code exposes either. The one residual risk is a size or introspection accessor elsewhere in the module that the shown code does not reveal.
+2026-12-22T11:42:14Z mutant 58 budget.ts:29 ConditionalExpression  triage=harmless
+2026-12-22T11:42:14Z mutant 58 skipped: triage: harmless: The pruning loop only deletes map entries whose timestamps are all expired. A missing key and an expired key both yield an empty list via `fresh(used.get(key) ?? [], now)`, so every `take` result is identical with or without the pruning. The mutant changes only memory retention of stale keys, which the public behaviour cannot reveal.
+2026-12-22T11:42:19Z mutant 60 budget.ts:29 EqualityOperator  triage=harmless
+2026-12-22T11:42:19Z mutant 60 skipped: triage: harmless: Eviction only deletes keys whose timestamp lists are all expired. A missing key and an all-expired key both yield fresh(...) = [] in take(), so every return value is identical either way. The mutant only changes internal map size and when eviction runs (it stops bounding memory above 5000 keys and runs a scan on small maps). That is not observable through take() and no public test can detect it.
+2026-12-22T11:42:22Z mutant 59 budget.ts:29 EqualityOperator  triage=harmless
+2026-12-22T11:42:22Z mutant 59 skipped: triage: harmless: The prune only deletes map entries whose timestamps are all expired. Such an entry behaves exactly like a missing key, since `fresh(used.get(key) ?? [], now)` yields `[]` either way. The current key always has fresh timestamps (n > 0 was just pushed), so it is never deleted. Changing `>` to `>=` only shifts when the prune runs, at size 5000 instead of 5001. Return values of `take` are identical, and nothing visible to callers depends on the map's size.
+2026-12-22T11:42:27Z mutant 17 budget.ts:13 ArrayDeclaration  triage=harmless
+2026-12-22T11:42:27Z mutant 17 skipped: triage: harmless: The sentinel string is filtered out before it can affect anything. Every take call with n > 0 runs `all = fresh(all, now)` before reading `all.length`, and `now - "Stryker was here"` is NaN, so `NaN < windowMs` is false for any windowMs. The sentinel is therefore removed on the first real take, before the total check. Calls with n <= 0 return early without reading `all`. Observable behaviour is identical for all inputs.
+2026-12-22T11:42:31Z mutant 67 budget.ts:37 BlockStatement  triage=write
+2026-12-22T11:42:31Z mutant 67 budget.ts:37 BlockStatement  writer attempt 1 started
+2026-12-22T11:43:22Z mutant 67 budget.ts:37 BlockStatement  writer attempt 1 wrote test/budget-config.test.ts (50.3s)
+2026-12-22T11:43:43Z mutant 67 budget.ts:37 BlockStatement  referee=kept (21.4s)
+2026-12-22T11:43:43Z mutant 67 judged: kept
+2026-12-22T11:43:47Z mutant 68 budget.ts:39 ConditionalExpression  triage=write
+2026-12-22T11:43:47Z mutant 68 budget.ts:39 ConditionalExpression  writer attempt 1 started
+2026-12-22T11:44:25Z mutant 68 budget.ts:39 ConditionalExpression  writer attempt 1 wrote test/budget-env.test.ts (38.1s)
