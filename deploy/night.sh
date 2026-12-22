@@ -13,6 +13,13 @@ prefix=$2
 shift 2
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+# pnpm puts tsx in the crew's own node_modules, where npx run from the root does not find it.
+tsx=apps/crew/node_modules/.bin/tsx
+if [[ ! -x $tsx ]]; then
+  echo "$PWD/$tsx is missing: run 'pnpm install' in $PWD" >&2
+  exit 1
+fi
+
 if [[ -f .env ]]; then
   set -a
   # shellcheck disable=SC1091
@@ -44,7 +51,7 @@ for package in "$@"; do
   night="$prefix-$(basename "$package")"
   while true; do
     code=0
-    npx tsx apps/crew/src/index.ts night --target "$repo/${package%/}" --night "$night" || code=$?
+    "$tsx" apps/crew/src/index.ts night --target "$repo/${package%/}" --night "$night" || code=$?
     stop_if_asked
     ((code == 0)) && break
     log "night $night crashed (exit code $code), restarting in 30 s"
