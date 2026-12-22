@@ -1,0 +1,69 @@
+{"type":"night_started","target":"/home/user/owo/packages/core","configHash":"b77181be2c6764a9","survivorsTotal":391,"scoreBefore":61.15,"at":"2026-12-22T00:11:29.170Z"}
+{"type":"mutant_started","mutantId":"54","at":"2026-12-22T00:11:29.191Z"}
+{"type":"mutant_judged","mutantId":"54","verdict":"kept","testFile":"test/rate-order.test.ts","attempts":1,"costUsd":0.017904200000000002,"durationMs":38529,"at":"2026-12-22T00:12:07.721Z"}
+{"type":"mutant_started","mutantId":"58","at":"2026-12-22T00:12:07.723Z"}
+{"type":"mutant_skipped","mutantId":"58","reason":"triage: The mutant only changes behaviour when two rows share the same date, where the original keeps the first row and the mutant keeps the last. Published CBN rate tables have one rate per business day, so this input shouldn't occur, and the tie-break is unspecified. A test pinning it would protect an arbitrary choice rather than a real requirement.","harmless":false,"costUsd":0.0001637,"at":"2026-12-22T00:12:11.852Z"}
+{"type":"mutant_started","mutantId":"62","at":"2026-12-22T00:12:11.853Z"}
+{"type":"mutant_judged","mutantId":"62","verdict":"kept","testFile":"test/fx-no-rate.test.ts","attempts":1,"costUsd":0.0187085,"durationMs":44721,"at":"2026-12-22T00:12:56.574Z"}
+{"type":"mutant_started","mutantId":"69","at":"2026-12-22T00:12:56.575Z"}
+{"type":"mutant_judged","mutantId":"69","verdict":"kept","testFile":"test/rates-gap.test.ts","attempts":1,"costUsd":0.0179747,"durationMs":38026,"at":"2026-12-22T00:13:34.602Z"}
+{"type":"mutant_started","mutantId":"73","at":"2026-12-22T00:13:34.603Z"}
+{"type":"mutant_judged","mutantId":"73","verdict":"kept","testFile":"test/fx-stale-message.test.ts","attempts":1,"costUsd":0.0171807,"durationMs":36386,"at":"2026-12-22T00:14:10.990Z"}
+{"type":"mutant_started","mutantId":"123","at":"2026-12-22T00:14:10.990Z"}
+{"type":"mutant_judged","mutantId":"123","verdict":"kept","testFile":"test/fx-monthly-gap.test.ts","attempts":1,"costUsd":0.0140659,"durationMs":35366,"at":"2026-12-22T00:14:46.357Z"}
+{"type":"mutant_started","mutantId":"125","at":"2026-12-22T00:14:46.357Z"}
+{"type":"mutant_judged","mutantId":"125","verdict":"kept","testFile":"test/fx-monthly-gap.test.ts","attempts":1,"costUsd":0.0105932,"durationMs":26452,"at":"2026-12-22T00:15:12.809Z"}
+{"type":"mutant_started","mutantId":"136","at":"2026-12-22T00:15:12.810Z"}
+{"type":"mutant_skipped","mutantId":"136","reason":"triage: harmless: The `?.` only matters when `parts.find` returns undefined, i.e. when no part has the requested type. `get` is only called with \"year\", \"month\" and \"day\", and the `Intl.DateTimeFormat` options (en-CA, numeric year, 2-digit month and day) always produce all three part types for any valid timeZone. An invalid timeZone throws in the constructor before `find` runs. So the removed optional chain can never be reached, and the mutant behaves identically.","harmless":true,"costUsd":0.0001775,"at":"2026-12-22T00:15:16.680Z"}
+{"type":"mutant_started","mutantId":"146","at":"2026-12-22T00:15:16.682Z"}
+{"type":"mutant_judged","mutantId":"146","verdict":"kept","testFile":"test/fx-add-days.test.ts","attempts":1,"costUsd":0.0155915,"durationMs":32248,"at":"2026-12-22T00:15:48.930Z"}
+{"type":"mutant_started","mutantId":"147","at":"2026-12-22T00:15:48.931Z"}
+{"type":"mutant_judged","mutantId":"147","verdict":"kept","testFile":"test/fx-add-days.test.ts","attempts":1,"costUsd":0.0227269,"durationMs":39516,"at":"2026-12-22T00:16:28.448Z"}
+{"type":"mutant_started","mutantId":"81","at":"2026-12-22T00:16:28.448Z"}
+{"type":"mutant_judged","mutantId":"81","verdict":"kept","testFile":"test/parse-rate-csv-trim.test.ts","attempts":1,"costUsd":0.0145386,"durationMs":39602,"at":"2026-12-22T00:17:08.050Z"}
+{"type":"mutant_started","mutantId":"85","at":"2026-12-22T00:17:08.051Z"}
+{"type":"mutant_judged","mutantId":"85","verdict":"kept","testFile":"test/parse-rate-csv-malformed.test.ts","attempts":1,"costUsd":0.0063055,"durationMs":25973,"at":"2026-12-22T00:17:34.024Z"}
+{"type":"mutant_started","mutantId":"86","at":"2026-12-22T00:17:34.025Z"}
+{"type":"mutant_judged","mutantId":"86","verdict":"kept","testFile":"test/parse-rate-csv-incomplete-lines.test.ts","attempts":1,"costUsd":0.015431400000000001,"durationMs":45832,"at":"2026-12-22T00:18:19.857Z"}
+{"type":"mutant_started","mutantId":"90","at":"2026-12-22T00:18:19.858Z"}
+{"type":"mutant_judged","mutantId":"90","verdict":"kept","testFile":"test/fx-date-prefix.test.ts","attempts":1,"costUsd":0.0178726,"durationMs":45415,"at":"2026-12-22T00:19:05.273Z"}
+{"type":"mutant_started","mutantId":"91","at":"2026-12-22T00:19:05.274Z"}
+{"type":"mutant_judged","mutantId":"91","verdict":"kept","testFile":"test/fx-date-format.test.ts","attempts":1,"costUsd":0.0174061,"durationMs":40363,"at":"2026-12-22T00:19:45.637Z"}
+{"type":"mutant_started","mutantId":"101","at":"2026-12-22T00:19:45.638Z"}
+{"type":"process_resumed","finished":15,"inFlight":"101","at":"2026-12-22T00:24:03.673Z"}
+{"type":"mutant_judged","mutantId":"101","verdict":"kept","testFile":"test/fx-row-order.test.ts","attempts":1,"costUsd":0.0121063,"durationMs":35772,"at":"2026-12-22T00:24:39.465Z"}
+{"type":"mutant_started","mutantId":"102","at":"2026-12-22T00:24:39.466Z"}
+{"type":"mutant_judged","mutantId":"102","verdict":"kept","testFile":"test/parse-rate-csv.test.ts","attempts":1,"costUsd":0.014476600000000001,"durationMs":36491,"at":"2026-12-22T00:25:15.957Z"}
+{"type":"mutant_started","mutantId":"104","at":"2026-12-22T00:25:15.959Z"}
+{"type":"mutant_judged","mutantId":"104","verdict":"kept","testFile":"test/fx-sort.test.ts","attempts":1,"costUsd":0.0201083,"durationMs":50165,"at":"2026-12-22T00:26:06.124Z"}
+{"type":"mutant_started","mutantId":"105","at":"2026-12-22T00:26:06.125Z"}
+{"type":"mutant_skipped","mutantId":"105","reason":"triage: The mutant only changes the relative order of rows with identical dates. The original comparator is already inconsistent on ties (it returns 1 for both orderings), so the tie order is undefined rather than a contract. Duplicate dates in a rate table are presumably invalid input, and a test would only pin unspecified behaviour.","harmless":false,"costUsd":0.00012059999999999999,"at":"2026-12-22T00:26:12.754Z"}
+{"type":"mutant_started","mutantId":"164","at":"2026-12-22T00:26:12.755Z"}
+{"type":"mutant_judged","mutantId":"164","verdict":"refused","code":"writer_broke_rules","reason":"The test writer created 0 new files.","attempts":2,"costUsd":0.015802800000000002,"durationMs":33621,"at":"2026-12-22T00:26:46.377Z"}
+{"type":"mutant_started","mutantId":"165","at":"2026-12-22T00:26:46.378Z"}
+{"type":"mutant_judged","mutantId":"165","verdict":"refused","code":"writer_broke_rules","reason":"The test writer created 0 new files.","attempts":2,"costUsd":0.0115465,"durationMs":26545,"at":"2026-12-22T00:27:12.925Z"}
+{"type":"mutant_started","mutantId":"167","at":"2026-12-22T00:27:12.925Z"}
+{"type":"mutant_judged","mutantId":"167","verdict":"refused","code":"writer_broke_rules","reason":"The test writer created 0 new files.","attempts":2,"costUsd":0.0223212,"durationMs":58541,"at":"2026-12-22T00:28:11.467Z"}
+{"type":"mutant_started","mutantId":"176","at":"2026-12-22T00:28:11.468Z"}
+{"type":"mutant_skipped","mutantId":"176","reason":"triage: harmless: `reading.moves` is unconditionally overwritten by `reading.moves = pairMoves(moveTransfers)` before `readLedger` returns, so the initial `[]` literal is never observable. The only way the mutated value could matter is if `applySwap` or another step read `reading.moves` during the loop, and nothing in the shown code does that. The mutant is therefore equivalent.","harmless":true,"costUsd":0.0003189,"at":"2026-12-22T00:28:13.784Z"}
+{"type":"mutant_started","mutantId":"177","at":"2026-12-22T00:28:13.785Z"}
+{"type":"mutant_skipped","mutantId":"177","reason":"triage: harmless: The mutated line is the initial value of `reading.lotsLeft`, but `readLedger` unconditionally reassigns it (`reading.lotsLeft = book.remaining()`) before returning, and nothing reads `reading` in between. No code path can observe the initial array, so the change cannot alter any output.","harmless":true,"costUsd":0.00030620000000000007,"at":"2026-12-22T00:28:17.116Z"}
+{"type":"mutant_started","mutantId":"178","at":"2026-12-22T00:28:17.116Z"}
+{"type":"mutant_judged","mutantId":"178","verdict":"kept","testFile":"test/opening-order.test.ts","attempts":1,"costUsd":0.0437812,"durationMs":63963,"at":"2026-12-22T00:29:21.079Z"}
+{"type":"mutant_started","mutantId":"179","at":"2026-12-22T00:29:21.080Z"}
+{"type":"process_resumed","finished":25,"inFlight":"179","at":"2026-12-22T00:38:14.029Z"}
+{"type":"mutant_judged","mutantId":"179","verdict":"kept","testFile":"test/opening-scope.test.ts","attempts":1,"costUsd":0.0239521,"durationMs":36813,"at":"2026-12-22T00:38:50.867Z"}
+{"type":"mutant_started","mutantId":"181","at":"2026-12-22T00:38:50.867Z"}
+{"type":"mutant_skipped","mutantId":"181","reason":"triage: harmless: The mutant only changes the fallback when input.opening is null or undefined. The fallback string has no wallet property, so l.wallet is undefined and group.has(undefined) is false, assuming provenWallets never returns undefined. The filter then drops it, and the sort and forEach do nothing, so no observable behaviour changes.","harmless":true,"costUsd":0.0002269,"at":"2026-12-22T00:38:55.785Z"}
+{"type":"mutant_started","mutantId":"184","at":"2026-12-22T00:38:55.788Z"}
+{"type":"mutant_judged","mutantId":"184","verdict":"kept","testFile":"test/opening-order.test.ts","attempts":1,"costUsd":0.0276229,"durationMs":49774,"at":"2026-12-22T00:39:45.562Z"}
+{"type":"mutant_started","mutantId":"183","at":"2026-12-22T00:39:45.563Z"}
+{"type":"mutant_judged","mutantId":"183","verdict":"kept","testFile":"test/fifo-opening-order.test.ts","attempts":1,"costUsd":0.0304052,"durationMs":54530,"at":"2026-12-22T00:40:40.093Z"}
+{"type":"mutant_started","mutantId":"189","at":"2026-12-22T00:40:40.094Z"}
+{"type":"mutant_judged","mutantId":"189","verdict":"kept","testFile":"test/opening-lots.test.ts","attempts":1,"costUsd":0.041321000000000004,"durationMs":60004,"at":"2026-12-22T00:41:40.098Z"}
+{"type":"mutant_started","mutantId":"190","at":"2026-12-22T00:41:40.099Z"}
+{"type":"mutant_judged","mutantId":"190","verdict":"kept","testFile":"test/opening-lot.test.ts","attempts":1,"costUsd":0.0286306,"durationMs":41082,"at":"2026-12-22T00:42:21.181Z"}
+{"type":"mutant_started","mutantId":"191","at":"2026-12-22T00:42:21.181Z"}
+{"type":"mutant_judged","mutantId":"191","verdict":"kept","testFile":"test/ledger-order.test.ts","attempts":1,"costUsd":0.043807200000000004,"durationMs":65420,"at":"2026-12-22T00:43:26.601Z"}
+{"type":"mutant_started","mutantId":"194","at":"2026-12-22T00:43:26.602Z"}
+{"type":"night_stopped","reason":"signal","detail":"signal, rerun the same command to carry on","at":"2026-12-22T00:44:19.575Z"}

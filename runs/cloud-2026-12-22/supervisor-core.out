@@ -1,0 +1,4263 @@
+2026-12-22T00:07:25Z mutator running npx stryker run
+[33m00:07:26 (14262) WARN ProjectReader[39m Glob pattern "!src/**/*.test.ts" did not exclude any files.
+[32m00:07:26 (14262) INFO ProjectReader[39m Found 12 of 29 file(s) to be mutated.
+[32m00:07:26 (14262) INFO Instrumenter[39m Instrumented 12 source file(s) with 1100 mutant(s)
+[32m00:07:26 (14262) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m00:07:27 (14262) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:07:30 (14262) INFO DryRunExecutor[39m Initial test run succeeded. Ran 61 tests in 2 seconds (net 139.05252100000212 ms, overhead 2349.9474789999977 ms).
+[33m00:07:30 (14262) WARN MutantTestPlanner[39m Detected 217 static mutants (20% of total) that are estimated to take 62% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+
+All tests
+  found-cost.test.ts
+    ✓ found-cost counter counts sales at unknown cost alone, then as each wallet joins [line 23] (killed 54)
+    ✓ found-cost counter keeps sales with no purchase on record apart, and never counts them as found [line 36] (killed 14)
+  ledger.test.ts
+    ✓ FIFO across one person's lots takes the oldest lot first and splits a lot by quantity [line 10] (killed 22)
+    ✓ FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain [line 30] (killed 1)
+    ✓ FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero [line 40] (killed 8)
+    ✓ FIFO across one person's lots returns a shortfall slice when the book is empty [line 56] (killed 1)
+    ✓ wallet groups keeps the purchase cost when a coin moves between your own wallets [line 74] (killed 38)
+    ✓ wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain [line 87] (killed 13)
+    ✓ wallet groups reads the main wallet alone: the move looks like coins sent to someone else [line 95] (killed 3)
+    ✓ wallet groups counts an unproven wallet as someone else's [line 101] (killed 3)
+    ~ wallet groups accepts a wallet marked as mine like a signed one [line 111] (covered 207)
+    ✓ wallet groups uses the oldest lot of the person, whichever wallet holds it [line 120] (killed 1)
+    ~ wallet groups lists coins received from outside the group at unknown cost [line 137] (covered 159)
+    ✓ prices prices a sold token with no market from what was received [line 158] (killed 7)
+    ✓ prices values a nil token at zero (9.6(6)) [line 174] (killed 4)
+    ✓ prices marks a swap with no price on either leg as unpriced [line 184] (killed 3)
+    ~ prices adds the network fee to the cost of what was bought [line 193] (covered 147)
+    ✓ pairing moves pairs by signature first, then by amount within the time window [line 206] (killed 14)
+  ng-2026.test.ts
+    ✓ naira bands, Nigeria Tax Act 2025 taxes nothing on the first 800,000 [line 28] (killed 7)
+    ✓ naira bands, Nigeria Tax Act 2025 taxes 3,000,000 at 15% above 800,000 [line 31] (killed 5)
+    ✓ naira bands, Nigeria Tax Act 2025 reaches the top band above 50,000,000 [line 35] (killed 2)
+    ✓ CBN rate lookup uses the last business day before a weekend [line 43] (killed 13)
+    ✓ CBN rate lookup refuses a stale table [line 49] (killed 2)
+    ✓ Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date [line 55] (killed 55)
+    ✓ Nigeria 2026 pack places an event on its Lagos date [line 73] (killed 3)
+    ✓ Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest [line 86] (killed 9)
+    ~ Nigeria 2026 pack works out the tax the crypto adds on top of other income [line 106] (covered 274)
+    ✓ Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing [line 122] (killed 26)
+    ✓ Nigeria 2026 pack leaves unpriced sales out of the totals and counts them [line 138] (killed 18)
+    ✓ Nigeria 2026 pack skips sales outside 2026 [line 148] (killed 5)
+  rates.test.ts
+    ✘ CBN NFEM table covers every business day read from the CBN page [line 15] (covered 0)
+    ✘ CBN NFEM table is sorted with no repeated days [line 20] (covered 0)
+    ✘ CBN NFEM table never leaves a gap the Nigeria pack would refuse [line 25] (covered 0)
+    ✓ CBN NFEM table returns the published rate for a business day [line 32] (killed 10)
+    ~ CBN NFEM table falls back to the previous business day on a holiday [line 36] (covered 24)
+    ~ generated rate module holds exactly the committed CSV [line 44] (covered 32)
+  uk-2026.test.ts
+    ✓ HMRC monthly rate table has 24 months, Jan 2025 to Dec 2026, in dollars per pound [line 17] (killed 26)
+    ~ HMRC monthly rate table refuses a month it does not have [line 24] (covered 11)
+    ✓ HMRC monthly rate table places times on the UK calendar, with summer time [line 28] (killed 17)
+    ✓ UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds [line 36] (killed 105)
+    ✓ UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them [line 51] (killed 7)
+    ✓ UK 2026 to 2027 treats an unproven wallet as someone else's [line 64] (killed 4)
+    ✓ UK 2026 to 2027 uses the allowance, the basic band and both rates [line 75] (killed 10)
+    ~ UK 2026 to 2027 stops brought forward losses at the allowance and carries the rest [line 95] (covered 279)
+    ✓ UK 2026 to 2027 lists coins sent to a stranger apart from sales [line 110] (killed 8)
+    ✓ UK rule sources links every HMRC and gov.uk source to its own page [line 132] (killed 18)
+  uk-match.test.ts
+    ✓ HMRC matching examples CRYPTO22251: section 104 pool at average cost [line 26] (killed 31)
+    ✓ HMRC matching examples CRYPTO22252: same day disposals combine and match the day's acquisition first [line 39] (killed 7)
+    ✓ HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool [line 55] (killed 14)
+    ✓ HMRC matching examples CRYPTO22256: same day, then 30 days, then the pool [line 74] (killed 2)
+    ✓ HMRC matching examples counts a sale with no holding at zero cost and flags it [line 94] (killed 4)
+    ~ HMRC matching examples carries unknown cost through the pool in proportion [line 102] (covered 105)
+  za-2027.test.ts
+    ✓ South Africa 2027: income tax on R90000 [line 32] (killed 11)
+    ✓ South Africa 2027: income tax on R300000 [line 32] (killed 4)
+    ~ South Africa 2027: income tax on R320000 [line 32] (covered 18)
+    ~ South Africa 2027: income tax on R400000 [line 32] (covered 18)
+    ~ South Africa 2027: income tax matches the cumulative amount at the top bracket [line 35] (covered 18)
+    ✓ South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full [line 42] (killed 32)
+    ✓ South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way [line 51] (killed 3)
+    ✓ South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027 [line 57] (killed 6)
+    ✓ South Africa 2027: a year of gains read both ways links every rule to a SARS page [line 64] (killed 14)
+
+[Survived] ArrayDeclaration
+src/packs/bands.ts:18:29
+-     const lines: BandLine[] = [];
++     const lines: BandLine[] = ["Stryker was here"];
+Tests ran:
+    naira bands, Nigeria Tax Act 2025 taxes nothing on the first 800,000
+    naira bands, Nigeria Tax Act 2025 taxes 3,000,000 at 15% above 800,000
+    naira bands, Nigeria Tax Act 2025 reaches the top band above 50,000,000
+  and 15 more tests!
+
+
+[Survived] ObjectLiteral
+src/packs/bands.ts:27:16
+-       lines.push({ from: floor, to: top, rate, taxed, tax: t });
++       lines.push({});
+Tests ran:
+    naira bands, Nigeria Tax Act 2025 taxes nothing on the first 800,000
+    naira bands, Nigeria Tax Act 2025 taxes 3,000,000 at 15% above 800,000
+    naira bands, Nigeria Tax Act 2025 reaches the top band above 50,000,000
+  and 15 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/bands.ts:29:9
+-       if (top === null) break;
++       if (false) break;
+Tests ran:
+    naira bands, Nigeria Tax Act 2025 taxes nothing on the first 800,000
+    naira bands, Nigeria Tax Act 2025 taxes 3,000,000 at 15% above 800,000
+    naira bands, Nigeria Tax Act 2025 reaches the top band above 50,000,000
+  and 15 more tests!
+
+
+[NoCoverage] StringLiteral
+src/packs/ng-2026.ts:147:44
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (d.price.kind === "nil") rules.push("");
+
+[NoCoverage] StringLiteral
+src/packs/ng-2026.ts:148:47
+-       if (d.price.kind === "candle") rules.push("pair-price");
++       if (d.price.kind === "candle") rules.push("");
+
+[NoCoverage] StringLiteral
+src/packs/ng-2026.ts:149:43
+-       if (d.costFromOtherWallet) rules.push("own-move");
++       if (d.costFromOtherWallet) rules.push("");
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:136:42
+-     return date >= ng2026.taxYear.start && date <= ng2026.taxYear.end;
++     return date >= ng2026.taxYear.start && true;
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/ng-2026.ts:136:42
+-     return date >= ng2026.taxYear.start && date <= ng2026.taxYear.end;
++     return date >= ng2026.taxYear.start && date < ng2026.taxYear.end;
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:147:9
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (false) rules.push("nil");
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:147:26
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (d.price.kind === "") rules.push("nil");
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:148:9
+-       if (d.price.kind === "candle") rules.push("pair-price");
++       if (false) rules.push("pair-price");
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:148:26
+-       if (d.price.kind === "candle") rules.push("pair-price");
++       if (d.price.kind === "") rules.push("pair-price");
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:149:9
+-       if (d.costFromOtherWallet) rules.push("own-move");
++       if (false) rules.push("own-move");
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:155:15
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: true ? "unpriced" : "counted",
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:155:49
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: d.gainUsd === null ? "unpriced" : "",
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:163:9
+-       if (!inYear(date)) continue;
++       if (false) continue;
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:169:17
+-         valueNgn: i.valueUsd === null ? null : i.valueUsd.times(rate.rate),
++         valueNgn: false ? null : i.valueUsd.times(rate.rate),
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:170:14
+-         rules: i.price.kind === "nil" ? ["airdrop", "nil"] : ["airdrop"],
++         rules: true ? ["airdrop", "nil"] : ["airdrop"],
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] ArrayDeclaration
+src/packs/ng-2026.ts:170:60
+-         rules: i.price.kind === "nil" ? ["airdrop", "nil"] : ["airdrop"],
++         rules: i.price.kind === "nil" ? ["airdrop", "nil"] : [],
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:170:61
+-         rules: i.price.kind === "nil" ? ["airdrop", "nil"] : ["airdrop"],
++         rules: i.price.kind === "nil" ? ["airdrop", "nil"] : [""],
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] MethodExpression
+src/packs/ng-2026.ts:183:28
+-     const cryptoIncome = sum(income.filter((i) => i.valueNgn !== null).map((i) => i.valueNgn as Decimal));
++     const cryptoIncome = sum(income.map((i) => i.valueNgn as Decimal));
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:183:49
+-     const cryptoIncome = sum(income.filter((i) => i.valueNgn !== null).map((i) => i.valueNgn as Decimal));
++     const cryptoIncome = sum(income.filter((i) => true).map((i) => i.valueNgn as Decimal));
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:190:11
+-       pack: "ng-2026",
++       pack: "",
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/ng-2026.ts:195:32
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter(() => undefined).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] MethodExpression
+src/packs/ng-2026.ts:195:20
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:195:39
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => true).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:195:39
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => false).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/ng-2026.ts:195:39
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => r.disposal.costStatus !== "unknown").length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:195:65
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => r.disposal.costStatus === "").length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] MethodExpression
+src/packs/ng-2026.ts:196:20
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/ng-2026.ts:196:32
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter(() => undefined).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:196:39
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => true).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:196:39
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => false).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/ng-2026.ts:196:39
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => r.disposal.costStatus !== "partial").length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:196:65
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => r.disposal.costStatus === "").length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] MethodExpression
+src/packs/ng-2026.ts:197:17
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:197:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => true).length,
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/ng-2026.ts:212:32
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.filter(() => undefined).map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/ng-2026.ts:212:39
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.filter((r) => false).map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    Nigeria 2026 pack converts only the dollar gain, at the rate of the disposal date
+    Nigeria 2026 pack places an event on its Lagos date
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:8:3
+-     "NRS Information Circular 2026/21, Guidelines on the Taxation of Virtual Assets (31 Jul 2026)";
++     "";
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:26:12
+-     country: "NG",
++     country: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:25:7
+-     id: "ng-2026",
++     id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:27:9
+-     name: "Nigeria 2026",
++     name: "",
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/packs/ng-2026.ts:31:10
+-     rules: [
+-       { id: "swap", text: "Every swap of one token for another is a disposal.", source: `${CIRCULAR}, 9.1.2` },
+-       {
+-         id: "own-move",
+-         text: "Moving coins between your own wallets is not a disposal.",
+-         source: `${CIRCULAR}, 7.2.2`,
+-       },
+-       {
+-         id: "fifo-usd",
+-         text: "Gains are worked out in US dollars, first in first out across all your lots.",
+-         source: `${CIRCULAR}, 9.1 and 9.3`,
+-       },
+-       {
+-         id: "cbn-rate",
+-         text: "Only the dollar gain is converted to naira, at the CBN NFEM rate of the disposal date (the last business day before it when there is no rate).",
+-         source: `${CIRCULAR}, 9.3.3 and 9.4(2)`,
+-       },
+-       {
+-         id: "pair-price",
+-         text: "A token with no dollar price is priced through its trading pair.",
+-         source: `${CIRCULAR}, 9.2(2)`,
+-       },
+-       {
+-         id: "nil",
+-         text: "A token with no active market, or no issuer and no realisable value, is valued at nil.",
+-         source: `${CIRCULAR}, 9.6(4) and 9.6(6)`,
+-       },
+-       {
+-         id: "airdrop",
+-         text: "Airdrops are income when received, at their value then.",
+-         source: `${CIRCULAR}, 9.6(4)`,
+-       },
+-       {
+-         id: "losses",
+-         text: "Losses on virtual assets reduce gains on virtual assets in the same year and can be carried forward against later virtual asset gains, not against other income.",
+-         source:
+-           "PwC Nigeria tax alert on the circular (Aug 2026); KPMG Nigeria, Taxing the Digital Frontier (Oct 2026)",
+-       },
+-       {
+-         id: "bands",
+-         text: "Net gains and crypto income join your other taxable income and are taxed at 0%, 15%, 18%, 21%, 23% and 25% bands.",
+-         source: "Nigeria Tax Act 2025, personal income tax bands from 1 Jan 2026",
+-       },
+-     ],
++     rules: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:30:17
+-     homeCurrency: "NGN",
++     homeCurrency: "",
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:32:5
+-       { id: "swap", text: "Every swap of one token for another is a disposal.", source: `${CIRCULAR}, 9.1.2` },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:32:11
+-       { id: "swap", text: "Every swap of one token for another is a disposal.", source: `${CIRCULAR}, 9.1.2` },
++       { id: "", text: "Every swap of one token for another is a disposal.", source: `${CIRCULAR}, 9.1.2` },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:32:25
+-       { id: "swap", text: "Every swap of one token for another is a disposal.", source: `${CIRCULAR}, 9.1.2` },
++       { id: "swap", text: "", source: `${CIRCULAR}, 9.1.2` },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:32:87
+-       { id: "swap", text: "Every swap of one token for another is a disposal.", source: `${CIRCULAR}, 9.1.2` },
++       { id: "swap", text: "Every swap of one token for another is a disposal.", source: `` },
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:33:5
+-       {
+-         id: "own-move",
+-         text: "Moving coins between your own wallets is not a disposal.",
+-         source: `${CIRCULAR}, 7.2.2`,
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:34:11
+-         id: "own-move",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:35:13
+-         text: "Moving coins between your own wallets is not a disposal.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:36:15
+-         source: `${CIRCULAR}, 7.2.2`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:38:5
+-       {
+-         id: "fifo-usd",
+-         text: "Gains are worked out in US dollars, first in first out across all your lots.",
+-         source: `${CIRCULAR}, 9.1 and 9.3`,
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:39:11
+-         id: "fifo-usd",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:40:13
+-         text: "Gains are worked out in US dollars, first in first out across all your lots.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:41:15
+-         source: `${CIRCULAR}, 9.1 and 9.3`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:43:5
+-       {
+-         id: "cbn-rate",
+-         text: "Only the dollar gain is converted to naira, at the CBN NFEM rate of the disposal date (the last business day before it when there is no rate).",
+-         source: `${CIRCULAR}, 9.3.3 and 9.4(2)`,
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:44:11
+-         id: "cbn-rate",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:45:13
+-         text: "Only the dollar gain is converted to naira, at the CBN NFEM rate of the disposal date (the last business day before it when there is no rate).",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:46:15
+-         source: `${CIRCULAR}, 9.3.3 and 9.4(2)`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:48:5
+-       {
+-         id: "pair-price",
+-         text: "A token with no dollar price is priced through its trading pair.",
+-         source: `${CIRCULAR}, 9.2(2)`,
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:49:11
+-         id: "pair-price",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:50:13
+-         text: "A token with no dollar price is priced through its trading pair.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:51:15
+-         source: `${CIRCULAR}, 9.2(2)`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:53:5
+-       {
+-         id: "nil",
+-         text: "A token with no active market, or no issuer and no realisable value, is valued at nil.",
+-         source: `${CIRCULAR}, 9.6(4) and 9.6(6)`,
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:54:11
+-         id: "nil",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:55:13
+-         text: "A token with no active market, or no issuer and no realisable value, is valued at nil.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:56:15
+-         source: `${CIRCULAR}, 9.6(4) and 9.6(6)`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:58:5
+-       {
+-         id: "airdrop",
+-         text: "Airdrops are income when received, at their value then.",
+-         source: `${CIRCULAR}, 9.6(4)`,
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:59:11
+-         id: "airdrop",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:60:13
+-         text: "Airdrops are income when received, at their value then.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:61:15
+-         source: `${CIRCULAR}, 9.6(4)`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:63:5
+-       {
+-         id: "losses",
+-         text: "Losses on virtual assets reduce gains on virtual assets in the same year and can be carried forward against later virtual asset gains, not against other income.",
+-         source:
+-           "PwC Nigeria tax alert on the circular (Aug 2026); KPMG Nigeria, Taxing the Digital Frontier (Oct 2026)",
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:64:11
+-         id: "losses",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:65:13
+-         text: "Losses on virtual assets reduce gains on virtual assets in the same year and can be carried forward against later virtual asset gains, not against other income.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/packs/ng-2026.ts:69:5
+-       {
+-         id: "bands",
+-         text: "Net gains and crypto income join your other taxable income and are taxed at 0%, 15%, 18%, 21%, 23% and 25% bands.",
+-         source: "Nigeria Tax Act 2025, personal income tax bands from 1 Jan 2026",
+-       },
++       {},
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:67:9
+-           "PwC Nigeria tax alert on the circular (Aug 2026); KPMG Nigeria, Taxing the Digital Frontier (Oct 2026)",
++           "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:71:13
+-         text: "Net gains and crypto income join your other taxable income and are taxed at 0%, 15%, 18%, 21%, 23% and 25% bands.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:70:11
+-         id: "bands",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/packs/ng-2026.ts:75:12
+-     sources: [
+-       CIRCULAR,
+-       "Nigeria Tax Act 2025",
+-       "CBN NFEM official rate, cbn.gov.ng Exchange Rates",
+-       "PwC Nigeria, Taxing the intangible (Aug 2026)",
+-       "KPMG Nigeria, Taxing the Digital Frontier (Oct 2026)",
+-     ],
++     sources: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:72:15
+-         source: "Nigeria Tax Act 2025, personal income tax bands from 1 Jan 2026",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:77:5
+-       "Nigeria Tax Act 2025",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:78:5
+-       "CBN NFEM official rate, cbn.gov.ng Exchange Rates",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:79:5
+-       "PwC Nigeria, Taxing the intangible (Aug 2026)",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/ng-2026.ts:80:5
+-       "KPMG Nigeria, Taxing the Digital Frontier (Oct 2026)",
++       "",
+Ran all tests for this mutant.
+
+[NoCoverage] BlockStatement
+src/packs/uk-2026.ts:230:37
+-       } else if (e.kind === "income") {
+-         const value = legValue(e.leg);
+-         const date = zonedDate(e.time, UK_TIME_ZONE);
+-         const rate = monthlyRateOn(usdPerGbp, date);
+-         if (inYear(date)) {
+-           income.push({
+-             eventId: e.id,
+-             wallet: e.wallet,
+-             time: e.time,
+-             sig: e.sig,
+-             date,
+-             incomeType: e.incomeType,
+-             mint: e.leg.mint,
+-             symbol: e.leg.symbol,
+-             qty: e.leg.amount,
+-             valueUsd: value,
+-             valueGbp: toGbp(value, rate),
+-             rate,
+-           });
+-         }
+-         push(
+-           {
+-             id: e.id,
+-             mint: e.leg.mint,
+-             symbol: e.leg.symbol,
+-             time: e.time,
+-             wallet: e.wallet,
+-             side: "buy",
+-             qty: e.leg.amount,
+-           },
+-           value,
+-         );
+-       } else if (group.has(e.counterparty)) {
++       } else if (e.kind === "income") {} else if (group.has(e.counterparty)) {
+
+[NoCoverage] ConditionalExpression
+src/packs/uk-2026.ts:234:11
+-         if (inYear(date)) {
++         if (true) {
+
+[NoCoverage] ConditionalExpression
+src/packs/uk-2026.ts:234:11
+-         if (inYear(date)) {
++         if (false) {
+
+[NoCoverage] BlockStatement
+src/packs/uk-2026.ts:234:25
+-         if (inYear(date)) {
+-           income.push({
+-             eventId: e.id,
+-             wallet: e.wallet,
+-             time: e.time,
+-             sig: e.sig,
+-             date,
+-             incomeType: e.incomeType,
+-             mint: e.leg.mint,
+-             symbol: e.leg.symbol,
+-             qty: e.leg.amount,
+-             valueUsd: value,
+-             valueGbp: toGbp(value, rate),
+-             rate,
+-           });
+-         }
++         if (inYear(date)) {}
+
+[NoCoverage] ObjectLiteral
+src/packs/uk-2026.ts:235:21
+-           income.push({
+-             eventId: e.id,
+-             wallet: e.wallet,
+-             time: e.time,
+-             sig: e.sig,
+-             date,
+-             incomeType: e.incomeType,
+-             mint: e.leg.mint,
+-             symbol: e.leg.symbol,
+-             qty: e.leg.amount,
+-             valueUsd: value,
+-             valueGbp: toGbp(value, rate),
+-             rate,
+-           });
++           income.push({});
+
+[NoCoverage] ObjectLiteral
+src/packs/uk-2026.ts:251:9
+-           {
+-             id: e.id,
+-             mint: e.leg.mint,
+-             symbol: e.leg.symbol,
+-             time: e.time,
+-             wallet: e.wallet,
+-             side: "buy",
+-             qty: e.leg.amount,
+-           },
++           {},
+
+[NoCoverage] StringLiteral
+src/packs/uk-2026.ts:257:17
+-             side: "buy",
++             side: "",
+
+[NoCoverage] StringLiteral
+src/packs/uk-2026.ts:316:78
+-         costStatus: d.unknownQty.isZero() ? "known" : unknownAll ? "unknown" : "partial",
++         costStatus: d.unknownQty.isZero() ? "known" : unknownAll ? "unknown" : "",
+
+[NoCoverage] StringLiteral
+src/packs/uk-2026.ts:317:36
+-         status: d.gainGbp === null ? "unpriced" : "counted",
++         status: d.gainGbp === null ? "" : "counted",
+
+[NoCoverage] ConditionalExpression
+src/packs/uk-2026.ts:365:43
+-         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map((i) => i.valueGbp as Decimal)),
++         incomeGbp: sum(income.filter((i) => true).map((i) => i.valueGbp as Decimal)),
+
+[NoCoverage] ConditionalExpression
+src/packs/uk-2026.ts:365:43
+-         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map((i) => i.valueGbp as Decimal)),
++         incomeGbp: sum(income.filter((i) => false).map((i) => i.valueGbp as Decimal)),
+
+[NoCoverage] EqualityOperator
+src/packs/uk-2026.ts:365:43
+-         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map((i) => i.valueGbp as Decimal)),
++         incomeGbp: sum(income.filter((i) => i.valueGbp === null).map((i) => i.valueGbp as Decimal)),
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:161:42
+-     return date >= uk2026.taxYear.start && date <= uk2026.taxYear.end;
++     return date >= uk2026.taxYear.start && true;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:161:42
+-     return date >= uk2026.taxYear.start && date <= uk2026.taxYear.end;
++     return date >= uk2026.taxYear.start && date < uk2026.taxYear.end;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:182:9
+-       if (extra) info.set(t.id, { ...extra, rate });
++       if (true) info.set(t.id, { ...extra, rate });
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:185:3
+-     (input.opening ?? [])
+-       .filter((l) => group.has(l.wallet))
++     input.opening ?? []
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrayDeclaration
+src/packs/uk-2026.ts:185:21
+-     (input.opening ?? [])
++     (input.opening ?? ["Stryker was here"])
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:190:15
+-             id: `opening:${i}`,
++             id: ``,
+Tests ran:
+    UK 2026 to 2027 uses the allowance, the basic band and both rates
+    UK 2026 to 2027 stops brought forward losses at the allowance and carries the rest
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:203:9
+-       if (!group.has(e.wallet)) continue;
++       if (false) continue;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:210:15
+-             id: `${e.id}:sell`,
++             id: ``,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:213:17
+-             side: "sell",
++             side: "",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:222:15
+-             id: `${e.id}:buy`,
++             id: ``,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:230:16
+-       } else if (e.kind === "income") {
++       } else if (false) {
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:230:27
+-       } else if (e.kind === "income") {
++       } else if (e.kind === "") {
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:262:16
+-       } else if (group.has(e.counterparty)) {
++       } else if (false) {
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:264:16
+-       } else if (e.direction === "in") {
++       } else if (false) {
+Tests ran:
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:264:32
+-       } else if (e.direction === "in") {
++       } else if (e.direction === "") {
+Tests ran:
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] BlockStatement
+src/packs/uk-2026.ts:264:38
+-       } else if (e.direction === "in") {
+-         push(
+-           {
+-             id: e.id,
+-             mint: e.leg.mint,
+-             symbol: e.leg.symbol,
+-             time: e.time,
+-             wallet: e.wallet,
+-             side: "buy",
+-             qty: e.leg.amount,
+-           },
+-           null,
+-         );
+-       } else {
++       } else if (e.direction === "in") {} else {
+Tests ran:
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:272:17
+-             side: "buy",
++             side: "",
+Tests ran:
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:286:17
+-             side: "sell",
++             side: "",
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] ObjectLiteral
+src/packs/uk-2026.ts:290:9
+-           { kind: "outflow", eventId: e.id, sig: e.sig, usd: value, price: e.leg.price },
++           {},
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:290:17
+-           { kind: "outflow", eventId: e.id, sig: e.sig, usd: value, price: e.leg.price },
++           { kind: "", eventId: e.id, sig: e.sig, usd: value, price: e.leg.price },
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:303:7
+-         "uk-swap",
++         "",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:304:7
+-         "uk-pool",
++         "",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:305:18
+-         ...new Set(d.parts.filter((p) => p.rule !== "no-holding").map((p) => p.rule)),
++         ...new Set(d.parts.map((p) => p.rule)),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:305:40
+-         ...new Set(d.parts.filter((p) => p.rule !== "no-holding").map((p) => p.rule)),
++         ...new Set(d.parts.filter((p) => true).map((p) => p.rule)),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:305:51
+-         ...new Set(d.parts.filter((p) => p.rule !== "no-holding").map((p) => p.rule)),
++         ...new Set(d.parts.filter((p) => p.rule !== "").map((p) => p.rule)),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:306:7
+-         "gbp-rate",
++         "",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:317:15
+-         status: d.gainGbp === null ? "unpriced" : "counted",
++         status: true ? "unpriced" : "counted",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:317:15
+-         status: d.gainGbp === null ? "unpriced" : "counted",
++         status: false ? "unpriced" : "counted",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:317:15
+-         status: d.gainGbp === null ? "unpriced" : "counted",
++         status: d.gainGbp !== null ? "unpriced" : "counted",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:317:49
+-         status: d.gainGbp === null ? "unpriced" : "counted",
++         status: d.gainGbp === null ? "unpriced" : "",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:318:14
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: true ? rules.filter((r) => r !== "uk-swap") : rules,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:318:14
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: false ? rules.filter((r) => r !== "uk-swap") : rules,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:318:14
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind !== "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:318:28
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "" ? rules.filter((r) => r !== "uk-swap") : rules,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:318:40
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "outflow" ? rules : rules,
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:318:53
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "outflow" ? rules.filter(() => undefined) : rules,
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:318:60
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "outflow" ? rules.filter((r) => true) : rules,
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:318:60
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "outflow" ? rules.filter((r) => false) : rules,
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:318:60
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "outflow" ? rules.filter((r) => r === "uk-swap") : rules,
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:318:66
+-         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "uk-swap") : rules,
++         rules: meta.kind === "outflow" ? rules.filter((r) => r !== "") : rules,
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:323:19
+-     const counted = rows.filter((r) => r.disposal.gainGbp !== null).map((r) => r.disposal.gainGbp as Decimal);
++     const counted = rows.map((r) => r.disposal.gainGbp as Decimal);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:323:38
+-     const counted = rows.filter((r) => r.disposal.gainGbp !== null).map((r) => r.disposal.gainGbp as Decimal);
++     const counted = rows.filter((r) => true).map((r) => r.disposal.gainGbp as Decimal);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:324:24
+-     const gainsGbp = sum(counted.filter((g) => g.gt(0)));
++     const gainsGbp = sum(counted);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:325:40
+-     const lossesGbp = sum(counted.filter((g) => g.lt(0)));
++     const lossesGbp = sum(counted.filter(() => undefined));
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:342:11
+-       pack: "uk-2026",
++       pack: "",
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ObjectLiteral
+src/packs/uk-2026.ts:347:13
+-       counts: {
+-         sales: rows.length,
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
+-       },
++       counts: {},
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:349:20
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
++         unknownCost: rows.length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:349:32
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
++         unknownCost: rows.filter(() => undefined).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:349:39
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => true).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:349:39
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => false).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:349:39
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => r.costStatus !== "unknown").length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:349:56
+-         unknownCost: rows.filter((r) => r.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => r.costStatus === "").length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:350:20
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
++         partialCost: rows.length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:350:32
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
++         partialCost: rows.filter(() => undefined).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:350:39
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
++         partialCost: rows.filter((r) => true).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:350:39
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
++         partialCost: rows.filter((r) => false).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:350:39
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
++         partialCost: rows.filter((r) => r.costStatus !== "partial").length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:350:56
+-         partialCost: rows.filter((r) => r.costStatus === "partial").length,
++         partialCost: rows.filter((r) => r.costStatus === "").length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:351:17
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:351:29
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter(() => undefined).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:351:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => true).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-2026.ts:351:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => false).length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-2026.ts:351:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => r.status !== "unpriced").length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:351:49
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => r.status === "").length,
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-2026.ts:365:22
+-         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map((i) => i.valueGbp as Decimal)),
++         incomeGbp: sum(income.map((i) => i.valueGbp as Decimal)),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:365:36
+-         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map((i) => i.valueGbp as Decimal)),
++         incomeGbp: sum(income.filter(() => undefined).map((i) => i.valueGbp as Decimal)),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-2026.ts:365:68
+-         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map((i) => i.valueGbp as Decimal)),
++         incomeGbp: sum(income.filter((i) => i.valueGbp !== null).map(() => undefined)),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:8:16
+-   const MANUAL = "HMRC Cryptoassets Manual";
++   const MANUAL = "";
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:20:7
+-     id: "uk-2026",
++     id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:21:12
+-     country: "GB",
++     country: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:22:9
+-     name: "UK 2026 to 2027",
++     name: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:25:17
+-     homeCurrency: "GBP",
++     homeCurrency: "",
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/packs/uk-2026.ts:26:10
+-     rules: [
+-       {
+-         id: "uk-swap",
+-         text: "Exchanging one token for another is a disposal.",
+-         source: `${MANUAL}, CRYPTO22100`,
+-         url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22100",
+-       },
+-       {
+-         id: "uk-pool",
+-         text: "Each type of token is one pool per person, whichever of your wallets holds it, so moves between your wallets change nothing.",
+-         source: `${MANUAL}, CRYPTO22200`,
+-         url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22200",
+-       },
+-       {
+-         id: "same-day",
+-         text: "A sale is matched first with tokens of the same type bought on the same day. All of one day's buys count as one buy, and all of its sales as one sale.",
+-         source: `${MANUAL}, CRYPTO22200; example CRYPTO22252`,
+-         url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22252",
+-       },
+-       {
+-         id: "thirty-day",
+-         text: "What is left is matched with tokens bought in the 30 days after the sale, earliest first. Those tokens never enter the pool.",
+-         source: `${MANUAL}, CRYPTO22200; example CRYPTO22253`,
+-         url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22253",
+-       },
+-       {
+-         id: "pool",
+-         text: "Anything still left comes from the pool at its average cost.",
+-         source: `${MANUAL}, CRYPTO22200; example CRYPTO22251`,
+-         url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto22251",
+-       },
+-       {
+-         id: "gbp-rate",
+-         text: "Dollar values are converted to pounds at HMRC's published monthly rate for the month of the trade.",
+-         source: "HMRC monthly exchange rates, trade-tariff.service.gov.uk",
+-         url: "https://www.trade-tariff.service.gov.uk/exchange_rates",
+-       },
+-       {
+-         id: "uk-rates",
+-         text: "Net gains above the £3,000 allowance are taxed at 18% inside your unused basic rate band of £37,700 and at 24% above it.",
+-         source: "gov.uk, Capital Gains Tax rates and allowances, 2026 to 2027",
+-         url: "https://www.gov.uk/capital-gains-tax/rates",
+-       },
+-       {
+-         id: "uk-losses",
+-         text: "Losses in the year reduce gains in full. Losses brought forward only bring gains down to the £3,000 allowance.",
+-         source: "gov.uk, Capital Gains Tax: if you make a loss",
+-         url: "https://www.gov.uk/capital-gains-tax/losses",
+-       },
+-       {
+-         id: "uk-income",
+-         text: "Tokens received as income are listed with their value but not taxed here. An airdrop given for a service is income; one received for nothing generally is not.",
+-         source: `${MANUAL}, CRYPTO21250`,
+-         url: "https://www.gov.uk/hmrc-internal-manuals/cryptoassets-manual/crypto21250",
+-       },
+-     ],
++     rules: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:28:11
+-         id: "uk-swap",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:29:13
+-         text: "Exchanging one token for another is a disposal.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:30:15
+-         source: `${MANUAL}, CRYPTO22100`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:34:11
+-         id: "uk-pool",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:35:13
+-         text: "Each type of token is one pool per person, whichever of your wallets holds it, so moves between your wallets change nothing.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:36:15
+-         source: `${MANUAL}, CRYPTO22200`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:40:11
+-         id: "same-day",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:41:13
+-         text: "A sale is matched first with tokens of the same type bought on the same day. All of one day's buys count as one buy, and all of its sales as one sale.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:42:15
+-         source: `${MANUAL}, CRYPTO22200; example CRYPTO22252`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:46:11
+-         id: "thirty-day",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:47:13
+-         text: "What is left is matched with tokens bought in the 30 days after the sale, earliest first. Those tokens never enter the pool.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:48:15
+-         source: `${MANUAL}, CRYPTO22200; example CRYPTO22253`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:52:11
+-         id: "pool",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:53:13
+-         text: "Anything still left comes from the pool at its average cost.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:54:15
+-         source: `${MANUAL}, CRYPTO22200; example CRYPTO22251`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:58:11
+-         id: "gbp-rate",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:60:15
+-         source: "HMRC monthly exchange rates, trade-tariff.service.gov.uk",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:59:13
+-         text: "Dollar values are converted to pounds at HMRC's published monthly rate for the month of the trade.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:65:13
+-         text: "Net gains above the £3,000 allowance are taxed at 18% inside your unused basic rate band of £37,700 and at 24% above it.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:64:11
+-         id: "uk-rates",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:66:15
+-         source: "gov.uk, Capital Gains Tax rates and allowances, 2026 to 2027",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:70:11
+-         id: "uk-losses",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:71:13
+-         text: "Losses in the year reduce gains in full. Losses brought forward only bring gains down to the £3,000 allowance.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:72:15
+-         source: "gov.uk, Capital Gains Tax: if you make a loss",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:76:11
+-         id: "uk-income",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:77:13
+-         text: "Tokens received as income are listed with their value but not taxed here. An airdrop given for a service is income; one received for nothing generally is not.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:78:15
+-         source: `${MANUAL}, CRYPTO21250`,
++         source: ``,
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/packs/uk-2026.ts:82:12
+-     sources: [
+-       `${MANUAL}, CRYPTO22100, CRYPTO22200 and examples CRYPTO22251 to CRYPTO22256`,
+-       `${MANUAL}, CRYPTO21250`,
+-       "gov.uk, Capital Gains Tax rates and allowances",
+-       "HMRC monthly exchange rates",
+-     ],
++     sources: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:83:5
+-       `${MANUAL}, CRYPTO22100, CRYPTO22200 and examples CRYPTO22251 to CRYPTO22256`,
++       ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:84:5
+-       `${MANUAL}, CRYPTO21250`,
++       ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:85:5
+-       "gov.uk, Capital Gains Tax rates and allowances",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/uk-2026.ts:86:5
+-       "HMRC monthly exchange rates",
++       "",
+Ran all tests for this mutant.
+
+[NoCoverage] StringLiteral
+src/packs/uk-match.ts:101:76
+-       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0]?.symbol ?? "", ...r.pool });
++       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0]?.symbol ?? "Stryker was here!", ...r.pool });
+
+[NoCoverage] ConditionalExpression
+src/packs/uk-match.ts:103:60
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time - b.trade.time || (true ? -1 : 1));
+
+[NoCoverage] ConditionalExpression
+src/packs/uk-match.ts:103:60
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time - b.trade.time || (false ? -1 : 1));
+
+[NoCoverage] EqualityOperator
+src/packs/uk-match.ts:103:60
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id <= b.trade.id ? -1 : 1));
+
+[NoCoverage] EqualityOperator
+src/packs/uk-match.ts:103:60
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id >= b.trade.id ? -1 : 1));
+
+[NoCoverage] UnaryOperator
+src/packs/uk-match.ts:103:86
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? +1 : 1));
+
+[NoCoverage] UnaryOperator
+src/packs/uk-match.ts:129:74
+-     const sellDays = [...sells.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const sellDays = [...sells.values()].sort((a, b) => (a.date < b.date ? +1 : 1));
+
+[NoCoverage] UnaryOperator
+src/packs/uk-match.ts:130:72
+-     const buyDays = [...buys.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const buyDays = [...buys.values()].sort((a, b) => (a.date < b.date ? +1 : 1));
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:91:9
+-       if (t.qty.lte(0)) continue;
++       if (false) continue;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:101:9
+-       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0]?.symbol ?? "", ...r.pool });
++       if (true) pools.push({ mint, symbol: list[0]?.symbol ?? "", ...r.pool });
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] LogicalOperator
+src/packs/uk-match.ts:101:57
+-       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0]?.symbol ?? "", ...r.pool });
++       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0]?.symbol && "", ...r.pool });
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 8 more tests!
+
+
+[Survived] OptionalChaining
+src/packs/uk-match.ts:101:57
+-       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0]?.symbol ?? "", ...r.pool });
++       if (!isDust(r.pool.qty)) pools.push({ mint, symbol: list[0].symbol ?? "", ...r.pool });
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 8 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-match.ts:103:3
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-match.ts:103:18
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort(() => undefined);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:103:28
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => true);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:103:28
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => false);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+src/packs/uk-match.ts:103:28
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time - b.trade.time && (a.trade.id < b.trade.id ? -1 : 1));
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+  and 3 more tests!
+
+
+[Survived] ArithmeticOperator
+src/packs/uk-match.ts:103:28
+-     disposals.sort((a, b) => a.trade.time - b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
++     disposals.sort((a, b) => a.trade.time + b.trade.time || (a.trade.id < b.trade.id ? -1 : 1));
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+  and 3 more tests!
+
+
+[Survived] MethodExpression
+src/packs/uk-match.ts:129:20
+-     const sellDays = [...sells.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const sellDays = [...sells.values()];
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-match.ts:129:45
+-     const sellDays = [...sells.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const sellDays = [...sells.values()].sort(() => undefined);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:129:56
+-     const sellDays = [...sells.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const sellDays = [...sells.values()].sort((a, b) => (false ? -1 : 1));
+Tests ran:
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool
+    HMRC matching examples CRYPTO22256: same day, then 30 days, then the pool
+
+
+[Survived] EqualityOperator
+src/packs/uk-match.ts:129:56
+-     const sellDays = [...sells.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const sellDays = [...sells.values()].sort((a, b) => (a.date <= b.date ? -1 : 1));
+Tests ran:
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool
+    HMRC matching examples CRYPTO22256: same day, then 30 days, then the pool
+
+
+[Survived] MethodExpression
+src/packs/uk-match.ts:130:19
+-     const buyDays = [...buys.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const buyDays = [...buys.values()];
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ArrowFunction
+src/packs/uk-match.ts:130:43
+-     const buyDays = [...buys.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const buyDays = [...buys.values()].sort(() => undefined);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:130:54
+-     const buyDays = [...buys.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const buyDays = [...buys.values()].sort((a, b) => (false ? -1 : 1));
+Tests ran:
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    HMRC matching examples CRYPTO22251: section 104 pool at average cost
+    HMRC matching examples CRYPTO22252: same day disposals combine and match the day's acquisition first
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-match.ts:130:54
+-     const buyDays = [...buys.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
++     const buyDays = [...buys.values()].sort((a, b) => (a.date <= b.date ? -1 : 1));
+Tests ran:
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    HMRC matching examples CRYPTO22251: section 104 pool at average cost
+    HMRC matching examples CRYPTO22252: same day disposals combine and match the day's acquisition first
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:134:9
+-       if (q.lte(0)) return;
++       if (false) return;
+Tests ran:
+    HMRC matching examples CRYPTO22252: same day disposals combine and match the day's acquisition first
+    HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool
+    HMRC matching examples CRYPTO22256: same day, then 30 days, then the pool
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:149:9
+-       if (isDust(s.left)) continue;
++       if (false) continue;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] EqualityOperator
+src/packs/uk-match.ts:152:11
+-         if (b.date <= s.date || b.date > last) continue;
++         if (b.date < s.date || b.date > last) continue;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 8 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:152:31
+-         if (b.date <= s.date || b.date > last) continue;
++         if (b.date <= s.date || false) continue;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/packs/uk-match.ts:152:31
+-         if (b.date <= s.date || b.date > last) continue;
++         if (b.date <= s.date || b.date >= last) continue;
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:154:11
+-         if (isDust(s.left)) break;
++         if (false) break;
+Tests ran:
+    HMRC matching examples CRYPTO22253: the 30 day rule, earliest acquisition first, before the pool
+    HMRC matching examples CRYPTO22256: same day, then 30 days, then the pool
+
+
+[Survived] MethodExpression
+src/packs/uk-match.ts:162:16
+-     const days = [...new Set([...buys.keys(), ...sells.keys()])].sort();
++     const days = [...new Set([...buys.keys(), ...sells.keys()])];
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:175:9
+-       if (fromPool.gt(0)) {
++       if (true) {
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 7 more tests!
+
+
+[Survived] ConditionalExpression
+src/packs/uk-match.ts:208:18
+-           gainGbp: t.gbp === null ? null : t.gbp.minus(costGbp),
++           gainGbp: false ? null : t.gbp.minus(costGbp),
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 9 more tests!
+
+
+[NoCoverage] StringLiteral
+src/packs/za-2027.ts:147:43
+-       if (d.costFromOtherWallet) rules.push("own-move");
++       if (d.costFromOtherWallet) rules.push("");
+
+[NoCoverage] StringLiteral
+src/packs/za-2027.ts:148:44
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (d.price.kind === "nil") rules.push("");
+
+[NoCoverage] StringLiteral
+src/packs/za-2027.ts:153:36
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: d.gainUsd === null ? "" : "counted",
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:130:10
+-     return date >= za2027.taxYear.start && date <= za2027.taxYear.end;
++     return true && date <= za2027.taxYear.end;
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:130:10
+-     return date >= za2027.taxYear.start && date <= za2027.taxYear.end;
++     return date > za2027.taxYear.start && date <= za2027.taxYear.end;
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ArrayDeclaration
+src/packs/za-2027.ts:146:19
+-       const rules = ["za-swap", "za-fifo", "za-rate"];
++       const rules = [];
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:146:20
+-       const rules = ["za-swap", "za-fifo", "za-rate"];
++       const rules = ["", "za-fifo", "za-rate"];
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:146:31
+-       const rules = ["za-swap", "za-fifo", "za-rate"];
++       const rules = ["za-swap", "", "za-rate"];
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:146:42
+-       const rules = ["za-swap", "za-fifo", "za-rate"];
++       const rules = ["za-swap", "za-fifo", ""];
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:147:9
+-       if (d.costFromOtherWallet) rules.push("own-move");
++       if (true) rules.push("own-move");
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:147:9
+-       if (d.costFromOtherWallet) rules.push("own-move");
++       if (false) rules.push("own-move");
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:148:9
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (true) rules.push("nil");
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:148:9
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (false) rules.push("nil");
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:148:9
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (d.price.kind !== "nil") rules.push("nil");
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:148:26
+-       if (d.price.kind === "nil") rules.push("nil");
++       if (d.price.kind === "") rules.push("nil");
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:152:16
+-         gainZar: d.gainUsd === null ? null : d.gainUsd.times(rate),
++         gainZar: false ? null : d.gainUsd.times(rate),
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:153:15
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: true ? "unpriced" : "counted",
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:153:15
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: false ? "unpriced" : "counted",
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:153:15
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: d.gainUsd !== null ? "unpriced" : "counted",
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:153:49
+-         status: d.gainUsd === null ? "unpriced" : "counted",
++         status: d.gainUsd === null ? "unpriced" : "",
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] MethodExpression
+src/packs/za-2027.ts:157:19
+-     const counted = rows.filter((r) => r.gainZar !== null).map((r) => r.gainZar as Decimal);
++     const counted = rows.map((r) => r.gainZar as Decimal);
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:157:38
+-     const counted = rows.filter((r) => r.gainZar !== null).map((r) => r.gainZar as Decimal);
++     const counted = rows.filter((r) => true).map((r) => r.gainZar as Decimal);
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:175:11
+-       pack: "za-2027",
++       pack: "",
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ObjectLiteral
+src/packs/za-2027.ts:178:13
+-       counts: {
+-         sales: rows.length,
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
+-       },
++       counts: {},
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] MethodExpression
+src/packs/za-2027.ts:180:20
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ArrowFunction
+src/packs/za-2027.ts:180:32
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter(() => undefined).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:180:39
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => true).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:180:39
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => false).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:180:39
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => r.disposal.costStatus !== "unknown").length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:180:65
+-         unknownCost: rows.filter((r) => r.disposal.costStatus === "unknown").length,
++         unknownCost: rows.filter((r) => r.disposal.costStatus === "").length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] MethodExpression
+src/packs/za-2027.ts:181:20
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ArrowFunction
+src/packs/za-2027.ts:181:32
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter(() => undefined).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:181:39
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => true).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:181:39
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => false).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:181:39
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => r.disposal.costStatus !== "partial").length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:181:65
+-         partialCost: rows.filter((r) => r.disposal.costStatus === "partial").length,
++         partialCost: rows.filter((r) => r.disposal.costStatus === "").length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] MethodExpression
+src/packs/za-2027.ts:182:17
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ArrowFunction
+src/packs/za-2027.ts:182:29
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter(() => undefined).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:182:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => true).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:182:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => false).length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:182:36
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => r.status !== "unpriced").length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:182:49
+-         unpriced: rows.filter((r) => r.status === "unpriced").length,
++         unpriced: rows.filter((r) => r.status === "").length,
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] MethodExpression
+src/packs/za-2027.ts:185:20
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ArrowFunction
+src/packs/za-2027.ts:185:32
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.filter(() => undefined).map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:185:39
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.filter((r) => true).map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] ConditionalExpression
+src/packs/za-2027.ts:185:39
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.filter((r) => false).map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] EqualityOperator
+src/packs/za-2027.ts:185:39
+-         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd !== null).map((r) => r.disposal.gainUsd as Decimal)),
++         gainUsd: sum(rows.filter((r) => r.disposal.gainUsd === null).map((r) => r.disposal.gainUsd as Decimal)),
+Tests ran:
+    South Africa 2027: a year of gains read both ways as a capital gain: less R50,000, 40% included; as trading income: in full
+    South Africa 2027: a year of gains read both ways carries a net loss forward after the exclusion, with no tax either way
+    South Africa 2027: a year of gains read both ways counts sales in South African time, 1 Mar 2026 to 28 Feb 2027
+
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:32:5
+-       "SARS average rate for the 12 months to November 2026, provisional until SARS publishes the 2027 average",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:33:11
+-     source: `${SARS}/wp-content/uploads/Legal/Rates/Legal-Pub-AER-02-Average-Exchange-Rates-Table-A.pdf`,
++     source: ``,
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:37:7
+-     id: "za-2027",
++     id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:38:12
+-     country: "ZA",
++     country: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:39:9
+-     name: "South Africa 2026 to 2027",
++     name: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:40:21
+-     taxYear: { start: "2026-03-01", end: "2027-02-28" },
++     taxYear: { start: "", end: "2027-02-28" },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:42:17
+-     homeCurrency: "ZAR",
++     homeCurrency: "",
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/packs/za-2027.ts:43:10
+-     rules: [
+-       {
+-         id: "za-swap",
+-         text: "Exchanging one crypto asset for another is a barter: a disposal at the market value of what you receive.",
+-         source: "SARS, Crypto assets and tax; Draft Guide to the Taxation of Crypto Assets (1 Jul 2026), 4.2",
+-         url: `${SARS}/individuals/crypto-assets-tax/`,
+-       },
+-       {
+-         id: "za-fifo",
+-         text: "Identical crypto assets are matched first in first out, across all your wallets. The weighted average method is not available for crypto.",
+-         source:
+-           "SARS Draft Guide to the Taxation of Crypto Assets (1 Jul 2026), example 5; Eighth Schedule par 32(3A)",
+-         url: DRAFT_GUIDE,
+-       },
+-       {
+-         id: "za-rate",
+-         text: "Dollar amounts are turned into rand at SARS's average exchange rate, which an individual may elect for the year (s25D(3)). Until the 2027 average is published, the 12 months to November 2026 stand in for it.",
+-         source: "SARS average exchange rates, Table A; Interpretation Note 63",
+-         url: `${SARS}/legal-counsel/legal-counsel-publications/average-exchange-rates/`,
+-       },
+-       {
+-         id: "za-revenue",
+-         text: "Frequent, business-like trading is taxed as ordinary income, in full, at your marginal rate. SARS's draft guide says Solana-type wallets are typically used for high-frequency trading, which often points to income.",
+-         source: "SARS Budget 2026 FAQ; Draft Guide to the Taxation of Crypto Assets (1 Jul 2026), 3.2.4",
+-         url: DRAFT_GUIDE,
+-       },
+-       {
+-         id: "za-capital",
+-         text: "Held as an investment, the year's net capital gain less the R50,000 annual exclusion is 40% included in taxable income.",
+-         source: "SARS, Capital Gains Tax rates; Budget 2026: annual exclusion R50,000 from 1 Mar 2026",
+-         url: `${SARS}/tax-rates/income-tax/capital-gains-tax-cgt/`,
+-       },
+-       {
+-         id: "za-brackets",
+-         text: "Taxable income is taxed from 18% to 45% for the 2027 year, less the primary rebate of R17,820.",
+-         source: "SARS, Rates of tax for individuals, 2027 tax year",
+-         url: `${SARS}/tax-rates/income-tax/rates-of-tax-for-individuals/`,
+-       },
+-       {
+-         id: "za-losses",
+-         text: "A net capital loss after the annual exclusion is carried forward against future capital gains only, never against other income.",
+-         source: "SARS, Assessed capital loss",
+-         url: `${SARS}/types-of-tax/capital-gains-tax/proceeds/calculation-of-taxable-capital-gains-and-assessed-capital-losses/assessed-capital-loss/`,
+-       },
+-     ],
++     rules: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:45:11
+-         id: "za-swap",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:46:13
+-         text: "Exchanging one crypto asset for another is a barter: a disposal at the market value of what you receive.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:47:15
+-         source: "SARS, Crypto assets and tax; Draft Guide to the Taxation of Crypto Assets (1 Jul 2026), 4.2",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:51:11
+-         id: "za-fifo",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:52:13
+-         text: "Identical crypto assets are matched first in first out, across all your wallets. The weighted average method is not available for crypto.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:54:9
+-           "SARS Draft Guide to the Taxation of Crypto Assets (1 Jul 2026), example 5; Eighth Schedule par 32(3A)",
++           "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:58:11
+-         id: "za-rate",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:59:13
+-         text: "Dollar amounts are turned into rand at SARS's average exchange rate, which an individual may elect for the year (s25D(3)). Until the 2027 average is published, the 12 months to November 2026 stand in for it.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:60:15
+-         source: "SARS average exchange rates, Table A; Interpretation Note 63",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:64:11
+-         id: "za-revenue",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:65:13
+-         text: "Frequent, business-like trading is taxed as ordinary income, in full, at your marginal rate. SARS's draft guide says Solana-type wallets are typically used for high-frequency trading, which often points to income.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:66:15
+-         source: "SARS Budget 2026 FAQ; Draft Guide to the Taxation of Crypto Assets (1 Jul 2026), 3.2.4",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:70:11
+-         id: "za-capital",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:71:13
+-         text: "Held as an investment, the year's net capital gain less the R50,000 annual exclusion is 40% included in taxable income.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:72:15
+-         source: "SARS, Capital Gains Tax rates; Budget 2026: annual exclusion R50,000 from 1 Mar 2026",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:76:11
+-         id: "za-brackets",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:77:13
+-         text: "Taxable income is taxed from 18% to 45% for the 2027 year, less the primary rebate of R17,820.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:78:15
+-         source: "SARS, Rates of tax for individuals, 2027 tax year",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:82:11
+-         id: "za-losses",
++         id: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:84:15
+-         source: "SARS, Assessed capital loss",
++         source: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:83:13
+-         text: "A net capital loss after the annual exclusion is carried forward against future capital gains only, never against other income.",
++         text: "",
+Ran all tests for this mutant.
+
+[Survived] ArrayDeclaration
+src/packs/za-2027.ts:88:12
+-     sources: [
+-       "SARS, Rates of tax for individuals (2027 tax year)",
+-       "SARS, Capital Gains Tax rates; Budget 2026 FAQ",
+-       "SARS, Crypto assets and tax",
+-       "SARS, Draft Guide to the Taxation of Crypto Assets (1 Jul 2026, a draft)",
+-       "SARS, Average exchange rates, Table A (US Dollar)",
+-     ],
++     sources: [],
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:89:5
+-       "SARS, Rates of tax for individuals (2027 tax year)",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:90:5
+-       "SARS, Capital Gains Tax rates; Budget 2026 FAQ",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:91:5
+-       "SARS, Crypto assets and tax",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:92:5
+-       "SARS, Draft Guide to the Taxation of Crypto Assets (1 Jul 2026, a draft)",
++       "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/packs/za-2027.ts:93:5
+-       "SARS, Average exchange rates, Table A (US Dollar)",
++       "",
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/found-cost.ts:38:17
+-     const sales = readings.flatMap((r) => r.disposals).filter((d) => inYear(d.time));
++     const sales = readings.flatMap(r => r.disposals);
+Tests ran:
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+    found-cost counter keeps sales with no purchase on record apart, and never counts them as found
+
+
+[Survived] ConditionalExpression
+src/found-cost.ts:39:42
+-     const gain = sales.reduce((acc, d) => (d.gainUsd === null ? acc : acc.plus(d.gainUsd)), ZERO);
++     const gain = sales.reduce((acc, d) => (false ? acc : acc.plus(d.gainUsd)), ZERO);
+Tests ran:
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+    found-cost counter keeps sales with no purchase on record apart, and never counts them as found
+
+
+[Survived] ArrayDeclaration
+src/found-cost.ts:56:27
+-     opening: OpeningLot[] = [],
++     opening: OpeningLot[] = ["Stryker was here"],
+Tests ran:
+    found-cost counter keeps sales with no purchase on record apart, and never counts them as found
+
+
+[Survived] MethodExpression
+src/found-cost.ts:58:18
+-     const proven = wallets.filter((w) => w.proof !== "unproven");
++     const proven = wallets;
+Tests ran:
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+    found-cost counter keeps sales with no purchase on record apart, and never counts them as found
+
+
+[Survived] ConditionalExpression
+src/found-cost.ts:58:40
+-     const proven = wallets.filter((w) => w.proof !== "unproven");
++     const proven = wallets.filter((w) => true);
+Tests ran:
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+    found-cost counter keeps sales with no purchase on record apart, and never counts them as found
+
+
+[Survived] StringLiteral
+src/found-cost.ts:58:52
+-     const proven = wallets.filter((w) => w.proof !== "unproven");
++     const proven = wallets.filter((w) => w.proof !== "");
+Tests ran:
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+    found-cost counter keeps sales with no purchase on record apart, and never counts them as found
+
+
+[NoCoverage] StringLiteral
+src/fx.ts:39:38
+-     if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
++     if (!found) throw new RateGapError(``);
+
+[NoCoverage] UnaryOperator
+src/fx.ts:55:42
+-     rows.sort((a, b) => (a.date < b.date ? -1 : 1));
++     rows.sort((a, b) => (a.date < b.date ? +1 : 1));
+
+[NoCoverage] StringLiteral
+src/fx.ts:84:78
+-     const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
++     const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "Stryker was here!";
+
+[Survived] ConditionalExpression
+src/fx.ts:37:30
+-       if (row.date <= date && (!found || row.date > found.date)) found = row;
++       if (row.date <= date && (true)) found = row;
+Tests ran:
+    CBN NFEM table returns the published rate for a business day
+    CBN NFEM table falls back to the previous business day on a holiday
+    CBN rate lookup uses the last business day before a weekend
+  and 7 more tests!
+
+
+[Survived] EqualityOperator
+src/fx.ts:37:40
+-       if (row.date <= date && (!found || row.date > found.date)) found = row;
++       if (row.date <= date && (!found || row.date >= found.date)) found = row;
+Tests ran:
+    CBN NFEM table returns the published rate for a business day
+    CBN NFEM table falls back to the previous business day on a holiday
+    CBN rate lookup uses the last business day before a weekend
+  and 6 more tests!
+
+
+[Survived] ConditionalExpression
+src/fx.ts:39:7
+-     if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
++     if (false) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
+Tests ran:
+    CBN NFEM table returns the published rate for a business day
+    CBN NFEM table falls back to the previous business day on a holiday
+    CBN rate lookup uses the last business day before a weekend
+  and 7 more tests!
+
+
+[Survived] EqualityOperator
+src/fx.ts:41:7
+-     if (gap > maxGapDays) {
++     if (gap >= maxGapDays) {
+Tests ran:
+    CBN NFEM table returns the published rate for a business day
+    CBN NFEM table falls back to the previous business day on a holiday
+    CBN rate lookup uses the last business day before a weekend
+  and 7 more tests!
+
+
+[Survived] StringLiteral
+src/fx.ts:42:28
+-       throw new RateGapError(`${table.id}: last rate before ${date} is ${found.date}, ${gap} days earlier`);
++       throw new RateGapError(``);
+Tests ran:
+    CBN rate lookup refuses a stale table
+
+
+[Survived] ConditionalExpression
+src/fx.ts:72:7
+-     if (!row) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);
++     if (false) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);
+Tests ran:
+    HMRC monthly rate table has 24 months, Jan 2025 to Dec 2026, in dollars per pound
+    HMRC monthly rate table refuses a month it does not have
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/fx.ts:72:36
+-     if (!row) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);
++     if (!row) throw new RateGapError(``);
+Tests ran:
+    HMRC monthly rate table refuses a month it does not have
+
+
+[Survived] OptionalChaining
+src/fx.ts:84:33
+-     const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
++     const get = (type: string) => parts.find(p => p.type === type).value ?? "";
+Tests ran:
+    HMRC monthly rate table places times on the UK calendar, with summer time
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+  and 4 more tests!
+
+
+[Survived] BlockStatement
+src/fx.ts:89:61
+-   export function addDays(date: string, days: number): string {
+-     return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+-   }
++   export function addDays(date: string, days: number): string {}
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 8 more tests!
+
+
+[Survived] MethodExpression
+src/fx.ts:90:10
+-     return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
++     return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString();
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 8 more tests!
+
+
+[Survived] MethodExpression
+src/fx.ts:51:53
+-       const [date, rate] = line.split(",").map((s) => s.trim());
++       const [date, rate] = line.split(",").map((s) => s);
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+src/fx.ts:52:9
+-       if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++       if (false || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+Ran all tests for this mutant.
+
+[Survived] LogicalOperator
+src/fx.ts:52:9
+-       if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++       if (!date && !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+Ran all tests for this mutant.
+
+[Survived] Regex
+src/fx.ts:52:28
+-       if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++       if (!date || !rate || !/\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+Ran all tests for this mutant.
+
+[Survived] Regex
+src/fx.ts:52:28
+-       if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++       if (!date || !rate || !/^\d{4}-\d{2}-\d{2}/.test(date)) continue;
+Ran all tests for this mutant.
+
+[Survived] MethodExpression
+src/fx.ts:55:3
+-     rows.sort((a, b) => (a.date < b.date ? -1 : 1));
++     rows;
+Ran all tests for this mutant.
+
+[Survived] ArrowFunction
+src/fx.ts:55:13
+-     rows.sort((a, b) => (a.date < b.date ? -1 : 1));
++     rows.sort(() => undefined);
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+src/fx.ts:55:24
+-     rows.sort((a, b) => (a.date < b.date ? -1 : 1));
++     rows.sort((a, b) => (false ? -1 : 1));
+Ran all tests for this mutant.
+
+[Survived] EqualityOperator
+src/fx.ts:55:24
+-     rows.sort((a, b) => (a.date < b.date ? -1 : 1));
++     rows.sort((a, b) => (a.date <= b.date ? -1 : 1));
+Ran all tests for this mutant.
+
+[NoCoverage] ArrayDeclaration
+src/ledger.ts:146:91
+-   export function readSingle(address: string, events: ChainEvent[], opening: OpeningLot[] = []): Reading {
++   export function readSingle(address: string, events: ChainEvent[], opening: OpeningLot[] = ["Stryker was here"]): Reading {
+
+[NoCoverage] ArithmeticOperator
+src/ledger.ts:355:25
+-           .sort((a, b) => Math.abs(a.time - o.time) - Math.abs(b.time - o.time))[0]
++           .sort((a, b) => Math.abs(a.time - o.time) + Math.abs(b.time - o.time))[0]
+
+[NoCoverage] ArithmeticOperator
+src/ledger.ts:355:34
+-           .sort((a, b) => Math.abs(a.time - o.time) - Math.abs(b.time - o.time))[0]
++           .sort((a, b) => Math.abs(a.time + o.time) - Math.abs(b.time - o.time))[0]
+
+[NoCoverage] ArithmeticOperator
+src/ledger.ts:355:62
+-           .sort((a, b) => Math.abs(a.time - o.time) - Math.abs(b.time - o.time))[0]
++           .sort((a, b) => Math.abs(a.time - o.time) - Math.abs(b.time + o.time))[0]
+
+[Survived] StringLiteral
+src/ledger.ts:148:49
+-       wallets: [{ address, label: address, proof: "signed" }],
++       wallets: [{ address, label: address, proof: "" }],
+Tests ran:
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups reads the main wallet alone: the move looks like coins sent to someone else
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+  and 1 more test!
+
+
+[Survived] MethodExpression
+src/ledger.ts:150:14
+-       opening: opening.filter((l) => l.wallet === address),
++       opening: opening,
+Tests ran:
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups reads the main wallet alone: the move looks like coins sent to someone else
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:150:36
+-       opening: opening.filter((l) => l.wallet === address),
++       opening: opening.filter((l) => true),
+Tests ran:
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups reads the main wallet alone: the move looks like coins sent to someone else
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+
+
+[Survived] ArrayDeclaration
+src/ledger.ts:169:12
+-       moves: [],
++       moves: ["Stryker was here"],
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] ArrayDeclaration
+src/ledger.ts:170:15
+-       lotsLeft: [],
++       lotsLeft: ["Stryker was here"],
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] MethodExpression
+src/ledger.ts:173:19
+-     const opening = (input.opening ?? [])
+-       .filter((l) => group.has(l.wallet))
+-       .sort((a, b) => a.acquiredAt - b.acquiredAt);
++     const opening = (input.opening ?? []).filter(l => group.has(l.wallet));
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] MethodExpression
+src/ledger.ts:173:19
+-     const opening = (input.opening ?? [])
+-       .filter((l) => group.has(l.wallet))
++     const opening = input.opening ?? []
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] ArrayDeclaration
+src/ledger.ts:173:37
+-     const opening = (input.opening ?? [])
++     const opening = (input.opening ?? ["Stryker was here"])
+Tests ran:
+    wallet groups lists coins received from outside the group at unknown cost
+    prices prices a sold token with no market from what was received
+    prices values a nil token at zero (9.6(6))
+  and 3 more tests!
+
+
+[Survived] ArithmeticOperator
+src/ledger.ts:175:21
+-       .sort((a, b) => a.acquiredAt - b.acquiredAt);
++       .sort((a, b) => a.acquiredAt + b.acquiredAt);
+Tests ran:
+    wallet groups uses the oldest lot of the person, whichever wallet holds it
+    Nigeria 2026 pack nets losses against gains, uses losses brought forward, and carries the rest
+
+
+[Survived] ArrowFunction
+src/ledger.ts:175:11
+-       .sort((a, b) => a.acquiredAt - b.acquiredAt);
++       .sort(() => undefined);
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] StringLiteral
+src/ledger.ts:178:11
+-         id: `opening:${i}`,
++         id: ``,
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 15 more tests!
+
+
+[Survived] StringLiteral
+src/ledger.ts:185:15
+-         origin: "opening",
++         origin: "",
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 15 more tests!
+
+
+[Survived] MethodExpression
+src/ledger.ts:190:18
+-     const events = input.events.filter((e) => group.has(e.wallet)).sort(byTimeThenId);
++     const events = input.events.filter(e => group.has(e.wallet));
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] ArrayDeclaration
+src/ledger.ts:191:42
+-     const moveTransfers: TransferEvent[] = [];
++     const moveTransfers: TransferEvent[] = ["Stryker was here"];
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] StringLiteral
+src/ledger.ts:210:62
+-         book.add(lotFrom(e.id, e.wallet, e.time, e.leg, value, "income"));
++         book.add(lotFrom(e.id, e.wallet, e.time, e.leg, value, ""));
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] StringLiteral
+src/ledger.ts:226:61
+-         book.add(lotFrom(e.id, e.wallet, e.time, e.leg, null, "received"));
++         book.add(lotFrom(e.id, e.wallet, e.time, e.leg, null, ""));
+Tests ran:
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups lists coins received from outside the group at unknown cost
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/ledger.ts:215:29
+-         reading.received.push({
+-           eventId: e.id,
+-           wallet: e.wallet,
+-           time: e.time,
+-           sig: e.sig,
+-           counterparty: e.counterparty,
+-           mint: e.leg.mint,
+-           symbol: e.leg.symbol,
+-           qty: e.leg.amount,
+-           valueUsd: value,
+-         });
++         reading.received.push({});
+Tests ran:
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups lists coins received from outside the group at unknown cost
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+  and 1 more test!
+
+
+[Survived] MethodExpression
+src/ledger.ts:277:26
+-       costFromOtherWallet: known.some((s) => s.wallet !== null && s.wallet !== e.wallet),
++       costFromOtherWallet: known.every(s => s.wallet !== null && s.wallet !== e.wallet),
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 22 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:277:44
+-       costFromOtherWallet: known.some((s) => s.wallet !== null && s.wallet !== e.wallet),
++       costFromOtherWallet: known.some((s) => true && s.wallet !== e.wallet),
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 15 more tests!
+
+
+[Survived] StringLiteral
+src/ledger.ts:280:70
+-     book.add(lotFrom(e.id, e.wallet, e.time, e.bought, swapCostUsd(e), "swap"));
++     book.add(lotFrom(e.id, e.wallet, e.time, e.bought, swapCostUsd(e), ""));
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 22 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:294:7
+-     if (isMarketPriced(e.sold)) return { usd: e.sold.usd, price: e.sold.price };
++     if (false) return { usd: e.sold.usd, price: e.sold.price };
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 28 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:295:7
+-     if (isMarketPriced(e.bought)) return { usd: e.bought.usd, price: e.bought.price };
++     if (true) return { usd: e.bought.usd, price: e.bought.price };
+Tests ran:
+    prices prices a sold token with no market from what was received
+    prices values a nil token at zero (9.6(6))
+    prices marks a swap with no price on either leg as unpriced
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+src/ledger.ts:297:30
+-     return { usd: null, price: { kind: "missing" } };
++     return { usd: null, price: {} };
+Tests ran:
+    prices marks a swap with no price on either leg as unpriced
+    Nigeria 2026 pack leaves unpriced sales out of the totals and counts them
+
+
+[Survived] StringLiteral
+src/ledger.ts:297:38
+-     return { usd: null, price: { kind: "missing" } };
++     return { usd: null, price: { kind: "" } };
+Tests ran:
+    prices marks a swap with no price on either leg as unpriced
+    Nigeria 2026 pack leaves unpriced sales out of the totals and counts them
+
+
+[Survived] LogicalOperator
+src/ledger.ts:301:10
+-     return leg.usd !== null && (leg.price.kind === "trade" || leg.price.kind === "candle");
++     return leg.usd !== null || leg.price.kind === "trade" || leg.price.kind === "candle";
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 28 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:301:10
+-     return leg.usd !== null && (leg.price.kind === "trade" || leg.price.kind === "candle");
++     return true && (leg.price.kind === "trade" || leg.price.kind === "candle");
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 28 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:301:31
+-     return leg.usd !== null && (leg.price.kind === "trade" || leg.price.kind === "candle");
++     return leg.usd !== null && (true);
+Tests ran:
+    UK 2026 to 2027 keeps the cost of a coin bought in one wallet and sold in another, in pounds
+    UK 2026 to 2027 ignores sales before 6 April 2026 but still builds the pool from them
+    UK 2026 to 2027 treats an unproven wallet as someone else's
+  and 26 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:306:7
+-     if (leg.price.kind === "nil") return ZERO;
++     if (false) return ZERO;
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups reads the main wallet alone: the move looks like coins sent to someone else
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/ledger.ts:306:26
+-     if (leg.price.kind === "nil") return ZERO;
++     if (leg.price.kind === "") return ZERO;
+Tests ran:
+    UK 2026 to 2027 lists coins sent to a stranger apart from sales
+    wallet groups reads the bot wallet alone the way a single-wallet tool does: unknown cost, whole proceeds as gain
+    wallet groups reads the main wallet alone: the move looks like coins sent to someone else
+  and 5 more tests!
+
+
+[Survived] StringLiteral
+src/ledger.ts:319:9
+-       id: `${eventId}:${leg.mint}`,
++       id: ``,
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] BlockStatement
+src/ledger.ts:331:61
+-   function byTimeThenId(a: ChainEvent, b: ChainEvent): number {
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+-   }
++   function byTimeThenId(a: ChainEvent, b: ChainEvent): number {}
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+  and 14 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:332:10
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return true;
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+  and 14 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:332:10
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return false;
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+  and 14 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:332:30
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (true ? -1 : a.id > b.id ? 1 : 0);
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+  and 2 more tests!
+
+
+[Survived] ArithmeticOperator
+src/ledger.ts:332:10
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time + b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+  and 14 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:332:30
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (false ? -1 : a.id > b.id ? 1 : 0);
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+src/ledger.ts:332:30
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id <= b.id ? -1 : a.id > b.id ? 1 : 0);
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+  and 2 more tests!
+
+
+[Survived] UnaryOperator
+src/ledger.ts:332:44
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id < b.id ? +1 : a.id > b.id ? 1 : 0);
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+  and 1 more test!
+
+
+[Survived] EqualityOperator
+src/ledger.ts:332:30
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id >= b.id ? -1 : a.id > b.id ? 1 : 0);
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:332:49
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id < b.id ? -1 : true ? 1 : 0);
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:332:49
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id < b.id ? -1 : false ? 1 : 0);
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] EqualityOperator
+src/ledger.ts:332:49
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id < b.id ? -1 : a.id >= b.id ? 1 : 0);
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] EqualityOperator
+src/ledger.ts:332:49
+-     return a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
++     return a.time - b.time || (a.id < b.id ? -1 : a.id <= b.id ? 1 : 0);
+Tests ran:
+    Nigeria 2026 pack counts airdrops as income at receipt, and a nil airdrop as nothing
+
+
+[Survived] MethodExpression
+src/ledger.ts:343:24
+-       const candidates = ins.filter(
+-         (i) =>
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
+-           i.leg.mint === o.leg.mint &&
+-           i.leg.amount.eq(o.leg.amount),
+-       );
++       const candidates = ins;
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
+-           i.leg.mint === o.leg.mint &&
+-           i.leg.amount.eq(o.leg.amount),
++           true,
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
+-           i.leg.mint === o.leg.mint &&
+-           i.leg.amount.eq(o.leg.amount),
++           !usedIn.has(i.id) && i.wallet === o.counterparty && i.counterparty === o.wallet && i.leg.mint === o.leg.mint || i.leg.amount.eq(o.leg.amount),
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
+-           i.leg.mint === o.leg.mint &&
++           true &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
+-           i.leg.mint === o.leg.mint &&
++           !usedIn.has(i.id) && i.wallet === o.counterparty && i.counterparty === o.wallet || i.leg.mint === o.leg.mint &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
++           true &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
+-           i.counterparty === o.wallet &&
++           !usedIn.has(i.id) && i.wallet === o.counterparty || i.counterparty === o.wallet &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
++           true &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:345:9
+-           !usedIn.has(i.id) &&
+-           i.wallet === o.counterparty &&
++           !usedIn.has(i.id) || i.wallet === o.counterparty &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:346:9
+-           i.wallet === o.counterparty &&
++           true &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:347:9
+-           i.counterparty === o.wallet &&
++           true &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:348:9
+-           i.leg.mint === o.leg.mint &&
++           true &&
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ArrowFunction
+src/ledger.ts:352:23
+-         candidates.find((i) => i.sig === o.sig) ??
++         candidates.find(() => undefined) ??
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:352:30
+-         candidates.find((i) => i.sig === o.sig) ??
++         candidates.find((i) => false) ??
+Tests ran:
+    wallet groups keeps the purchase cost when a coin moves between your own wallets
+    wallet groups accepts a wallet marked as mine like a signed one
+    pairing moves pairs by signature first, then by amount within the time window
+  and 2 more tests!
+
+
+[Survived] MethodExpression
+src/ledger.ts:353:7
+-         candidates
+-           .filter((i) => Math.abs(i.time - o.time) <= windowSeconds)
+-           .sort((a, b) => Math.abs(a.time - o.time) - Math.abs(b.time - o.time))[0]
++         candidates.filter(i => Math.abs(i.time - o.time) <= windowSeconds)[0]
+Tests ran:
+    pairing moves pairs by signature first, then by amount within the time window
+
+
+[Survived] EqualityOperator
+src/ledger.ts:354:24
+-           .filter((i) => Math.abs(i.time - o.time) <= windowSeconds)
++           .filter((i) => Math.abs(i.time - o.time) < windowSeconds)
+Tests ran:
+    pairing moves pairs by signature first, then by amount within the time window
+
+
+[Survived] ArrowFunction
+src/ledger.ts:355:15
+-           .sort((a, b) => Math.abs(a.time - o.time) - Math.abs(b.time - o.time))[0]
++           .sort(() => undefined)[0]
+Tests ran:
+    pairing moves pairs by signature first, then by amount within the time window
+
+
+[Survived] ObjectLiteral
+src/ledger.ts:375:16
+-       moves.push({
+-         from: i.counterparty,
+-         to: i.wallet,
+-         mint: i.leg.mint,
+-         symbol: i.leg.symbol,
+-         qty: i.leg.amount,
+-         time: i.time,
+-         sig: i.sig,
+-         paired: false,
+-       });
++       moves.push({});
+Tests ran:
+    pairing moves pairs by signature first, then by amount within the time window
+
+
+[Survived] MethodExpression
+src/ledger.ts:386:10
+-     return moves.sort((a, b) => a.time - b.time);
++     return moves;
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 24 more tests!
+
+
+[Survived] ArrowFunction
+src/ledger.ts:386:21
+-     return moves.sort((a, b) => a.time - b.time);
++     return moves.sort(() => undefined);
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 24 more tests!
+
+
+[Survived] ArithmeticOperator
+src/ledger.ts:386:31
+-     return moves.sort((a, b) => a.time - b.time);
++     return moves.sort((a, b) => a.time + b.time);
+Tests ran:
+    pairing moves pairs by signature first, then by amount within the time window
+    found-cost counter counts sales at unknown cost alone, then as each wallet joins
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:394:9
+-       if (lot.qty.lte(0)) return;
++       if (false) return;
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:405:12
+-       while (left.gt(0) && !isDust(left) && q.length > 0) {
++       while (left.gt(0) || !isDust(left) && q.length > 0) {
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:418:21
+-         lot.costUsd = lot.costUsd === null || share === null ? lot.costUsd : lot.costUsd.minus(share);
++         lot.costUsd = lot.costUsd === null && share === null ? lot.costUsd : lot.costUsd.minus(share);
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 18 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:418:21
+-         lot.costUsd = lot.costUsd === null || share === null ? lot.costUsd : lot.costUsd.minus(share);
++         lot.costUsd = false || share === null ? lot.costUsd : lot.costUsd.minus(share);
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 18 more tests!
+
+
+[Survived] ConditionalExpression
+src/ledger.ts:418:45
+-         lot.costUsd = lot.costUsd === null || share === null ? lot.costUsd : lot.costUsd.minus(share);
++         lot.costUsd = lot.costUsd === null || false ? lot.costUsd : lot.costUsd.minus(share);
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 15 more tests!
+
+
+[Survived] LogicalOperator
+src/ledger.ts:422:9
+-       if (left.gt(0) && !isDust(left)) {
++       if (left.gt(0) || !isDust(left)) {
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] MethodExpression
+src/ledger.ts:429:12
+-       return [...this.queues.values()].flat().filter((l) => !isDust(l.qty));
++       return [...this.queues.values()].flat();
+Tests ran:
+    FIFO across one person's lots takes the oldest lot first and splits a lot by quantity
+    FIFO across one person's lots treats a stablecoin spent at par as a sale with no gain
+    FIFO across one person's lots reports the part of a sale with no purchase as unknown cost, counted at zero
+  and 23 more tests!
+
+
+[Survived] ObjectLiteral
+src/money.ts:3:13
+-   Decimal.set({ precision: 40, rounding: Decimal.ROUND_HALF_EVEN });
++   Decimal.set({});
+Ran all tests for this mutant.
+
+[NoCoverage] StringLiteral
+src/types.ts:6:25
+-   export const SOL_MINT = "So11111111111111111111111111111111111111112";
++   export const SOL_MINT = "";
+
+Ran 4.77 tests per mutant on average.
+---------------|------------------|----------|-----------|------------|----------|----------|
+               | % Mutation score |          |           |            |          |          |
+File           |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+All files      |  61.15 |   63.11 |      664 |         5 |        391 |       34 |        6 |
+ packs         |  52.24 |   54.35 |      350 |         0 |        294 |       26 |        2 |
+  bands.ts     |  81.25 |   81.25 |       13 |         0 |          3 |        0 |        0 |
+  ng-2026.ts   |  49.39 |   50.31 |       81 |         0 |         80 |        3 |        0 |
+  uk-2026.ts   |  46.08 |   48.78 |      100 |         0 |        105 |       12 |        0 |
+  uk-match.ts  |  73.28 |   78.05 |       96 |         0 |         27 |        8 |        0 |
+  za-2027.ts   |  42.25 |   43.17 |       60 |         0 |         79 |        3 |        2 |
+ found-cost.ts |  86.96 |   86.96 |       39 |         1 |          6 |        0 |        0 |
+ fx.ts         |  77.32 |   79.79 |       75 |         0 |         19 |        3 |        3 |
+ ledger.ts     |  72.83 |   73.90 |      197 |         4 |         71 |        4 |        0 |
+ money.ts      |  75.00 |   75.00 |        3 |         0 |          1 |        0 |        1 |
+ types.ts      |   0.00 |    0.00 |        0 |         0 |          0 |        1 |        0 |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:11:29 (14262) INFO JsonReporter[39m Your report can be found at: file:///home/user/owo/packages/core/reports/mutation/mutation.json
+[32m00:11:29 (14262) INFO MutationTestExecutor[39m Done in 4 minutes and 2 seconds.
+2026-12-22T00:11:29Z night 2026-12-22-core started: 391 survivors
+2026-12-22T00:11:34Z mutant 54 fx.ts:37 ConditionalExpression  triage=write
+2026-12-22T00:11:34Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:12:00Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 wrote test/rate-order.test.ts (25.6s)
+2026-12-22T00:12:07Z mutant 54 fx.ts:37 ConditionalExpression  referee=kept (7.6s)
+2026-12-22T00:12:07Z mutant 54 judged: kept
+2026-12-22T00:12:11Z mutant 58 fx.ts:37 EqualityOperator  triage=skip
+2026-12-22T00:12:11Z mutant 58 skipped: triage: The mutant only changes behaviour when two rows share the same date, where the original keeps the first row and the mutant keeps the last. Published CBN rate tables have one rate per business day, so this input shouldn't occur, and the tie-break is unspecified. A test pinning it would protect an arbitrary choice rather than a real requirement.
+2026-12-22T00:12:16Z mutant 62 fx.ts:39 ConditionalExpression  triage=write
+2026-12-22T00:12:16Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:12:47Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 wrote test/fx-no-rate.test.ts (31.5s)
+2026-12-22T00:12:56Z mutant 62 fx.ts:39 ConditionalExpression  referee=kept (8.6s)
+2026-12-22T00:12:56Z mutant 62 judged: kept
+2026-12-22T00:13:01Z mutant 69 fx.ts:41 EqualityOperator  triage=write
+2026-12-22T00:13:01Z mutant 69 fx.ts:41 EqualityOperator  writer attempt 1 started
+2026-12-22T00:13:27Z mutant 69 fx.ts:41 EqualityOperator  writer attempt 1 wrote test/rates-gap.test.ts (26.1s)
+2026-12-22T00:13:34Z mutant 69 fx.ts:41 EqualityOperator  referee=kept (7.3s)
+2026-12-22T00:13:34Z mutant 69 judged: kept
+2026-12-22T00:13:38Z mutant 73 fx.ts:42 StringLiteral  triage=write
+2026-12-22T00:13:38Z mutant 73 fx.ts:42 StringLiteral  writer attempt 1 started
+2026-12-22T00:14:04Z mutant 73 fx.ts:42 StringLiteral  writer attempt 1 wrote test/fx-stale-message.test.ts (26.1s)
+2026-12-22T00:14:10Z mutant 73 fx.ts:42 StringLiteral  referee=kept (6.5s)
+2026-12-22T00:14:10Z mutant 73 judged: kept
+2026-12-22T00:14:14Z mutant 123 fx.ts:72 ConditionalExpression  triage=write
+2026-12-22T00:14:14Z mutant 123 fx.ts:72 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:14:39Z mutant 123 fx.ts:72 ConditionalExpression  writer attempt 1 wrote test/fx-monthly-gap.test.ts (24.9s)
+2026-12-22T00:14:46Z mutant 123 fx.ts:72 ConditionalExpression  referee=kept (6.4s)
+2026-12-22T00:14:46Z mutant 123 judged: kept
+2026-12-22T00:14:48Z mutant 125 fx.ts:72 StringLiteral  triage=write
+2026-12-22T00:14:48Z mutant 125 fx.ts:72 StringLiteral  writer attempt 1 started
+2026-12-22T00:15:06Z mutant 125 fx.ts:72 StringLiteral  writer attempt 1 wrote test/fx-monthly-gap.test.ts (17.4s)
+2026-12-22T00:15:12Z mutant 125 fx.ts:72 StringLiteral  referee=kept (6.7s)
+2026-12-22T00:15:12Z mutant 125 judged: kept
+2026-12-22T00:15:16Z mutant 136 fx.ts:84 OptionalChaining  triage=harmless
+2026-12-22T00:15:16Z mutant 136 skipped: triage: harmless: The `?.` only matters when `parts.find` returns undefined, i.e. when no part has the requested type. `get` is only called with "year", "month" and "day", and the `Intl.DateTimeFormat` options (en-CA, numeric year, 2-digit month and day) always produce all three part types for any valid timeZone. An invalid timeZone throws in the constructor before `find` runs. So the removed optional chain can never be reached, and the mutant behaves identically.
+2026-12-22T00:15:21Z mutant 146 fx.ts:89 BlockStatement  triage=write
+2026-12-22T00:15:21Z mutant 146 fx.ts:89 BlockStatement  writer attempt 1 started
+2026-12-22T00:15:42Z mutant 146 fx.ts:89 BlockStatement  writer attempt 1 wrote test/fx-add-days.test.ts (20.8s)
+2026-12-22T00:15:48Z mutant 146 fx.ts:89 BlockStatement  referee=kept (6.7s)
+2026-12-22T00:15:48Z mutant 146 judged: kept
+2026-12-22T00:15:53Z mutant 147 fx.ts:90 MethodExpression  triage=write
+2026-12-22T00:15:53Z mutant 147 fx.ts:90 MethodExpression  writer attempt 1 started
+2026-12-22T00:16:21Z mutant 147 fx.ts:90 MethodExpression  writer attempt 1 wrote test/fx-add-days.test.ts (28.3s)
+2026-12-22T00:16:28Z mutant 147 fx.ts:90 MethodExpression  referee=kept (6.5s)
+2026-12-22T00:16:28Z mutant 147 judged: kept
+2026-12-22T00:16:33Z mutant 81 fx.ts:51 MethodExpression  triage=write
+2026-12-22T00:16:33Z mutant 81 fx.ts:51 MethodExpression  writer attempt 1 started
+2026-12-22T00:17:01Z mutant 81 fx.ts:51 MethodExpression  writer attempt 1 wrote test/parse-rate-csv-trim.test.ts (28.7s)
+2026-12-22T00:17:08Z mutant 81 fx.ts:51 MethodExpression  referee=kept (6.1s)
+2026-12-22T00:17:08Z mutant 81 judged: kept
+2026-12-22T00:17:12Z mutant 85 fx.ts:52 ConditionalExpression  triage=write
+2026-12-22T00:17:12Z mutant 85 fx.ts:52 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:17:27Z mutant 85 fx.ts:52 ConditionalExpression  writer attempt 1 wrote test/parse-rate-csv-malformed.test.ts (14.6s)
+2026-12-22T00:17:34Z mutant 85 fx.ts:52 ConditionalExpression  referee=kept (6.7s)
+2026-12-22T00:17:34Z mutant 85 judged: kept
+2026-12-22T00:17:38Z mutant 86 fx.ts:52 LogicalOperator  triage=write
+2026-12-22T00:17:38Z mutant 86 fx.ts:52 LogicalOperator  writer attempt 1 started
+2026-12-22T00:18:13Z mutant 86 fx.ts:52 LogicalOperator  writer attempt 1 wrote test/parse-rate-csv-incomplete-lines.test.ts (34.9s)
+2026-12-22T00:18:19Z mutant 86 fx.ts:52 LogicalOperator  referee=kept (6.3s)
+2026-12-22T00:18:19Z mutant 86 judged: kept
+2026-12-22T00:18:23Z mutant 90 fx.ts:52 Regex  triage=write
+2026-12-22T00:18:23Z mutant 90 fx.ts:52 Regex  writer attempt 1 started
+2026-12-22T00:18:59Z mutant 90 fx.ts:52 Regex  writer attempt 1 wrote test/fx-date-prefix.test.ts (35.4s)
+2026-12-22T00:19:05Z mutant 90 fx.ts:52 Regex  referee=kept (6.0s)
+2026-12-22T00:19:05Z mutant 90 judged: kept
+2026-12-22T00:19:07Z mutant 91 fx.ts:52 Regex  triage=write
+2026-12-22T00:19:07Z mutant 91 fx.ts:52 Regex  writer attempt 1 started
+2026-12-22T00:19:38Z mutant 91 fx.ts:52 Regex  writer attempt 1 wrote test/fx-date-format.test.ts (31.0s)
+2026-12-22T00:19:45Z mutant 91 fx.ts:52 Regex  referee=kept (6.6s)
+2026-12-22T00:19:45Z mutant 91 judged: kept
+2026-12-22T00:19:49Z mutant 101 fx.ts:55 MethodExpression  triage=write
+2026-12-22T00:19:49Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 started
+2026-12-22T00:24:03Z resumed: 15 of 391 done, mutant 101 was in flight
+2026-12-22T00:24:03Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 started
+2026-12-22T00:24:32Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 wrote test/fx-row-order.test.ts (28.9s)
+2026-12-22T00:24:39Z mutant 101 fx.ts:55 MethodExpression  referee=kept (6.6s)
+2026-12-22T00:24:39Z mutant 101 fx.ts:55 MethodExpression  resumed from its checkpoint
+2026-12-22T00:24:39Z mutant 101 judged: kept
+2026-12-22T00:24:44Z mutant 102 fx.ts:55 ArrowFunction  triage=write
+2026-12-22T00:24:44Z mutant 102 fx.ts:55 ArrowFunction  writer attempt 1 started
+2026-12-22T00:25:09Z mutant 102 fx.ts:55 ArrowFunction  writer attempt 1 wrote test/parse-rate-csv.test.ts (25.4s)
+2026-12-22T00:25:15Z mutant 102 fx.ts:55 ArrowFunction  referee=kept (6.2s)
+2026-12-22T00:25:15Z mutant 102 judged: kept
+2026-12-22T00:25:21Z mutant 104 fx.ts:55 ConditionalExpression  triage=write
+2026-12-22T00:25:21Z mutant 104 fx.ts:55 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:25:59Z mutant 104 fx.ts:55 ConditionalExpression  writer attempt 1 wrote test/fx-sort.test.ts (38.6s)
+2026-12-22T00:26:06Z mutant 104 fx.ts:55 ConditionalExpression  referee=kept (6.2s)
+2026-12-22T00:26:06Z mutant 104 judged: kept
+2026-12-22T00:26:12Z mutant 105 fx.ts:55 EqualityOperator  triage=skip
+2026-12-22T00:26:12Z mutant 105 skipped: triage: The mutant only changes the relative order of rows with identical dates. The original comparator is already inconsistent on ties (it returns 1 for both orderings), so the tie order is undefined rather than a contract. Duplicate dates in a rate table are presumably invalid input, and a test would only pin unspecified behaviour.
+2026-12-22T00:26:19Z mutant 164 ledger.ts:148 StringLiteral  triage=write
+2026-12-22T00:26:19Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 1 started
+2026-12-22T00:26:29Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 1 The test writer created 0 new files. (9.8s)
+2026-12-22T00:26:29Z mutant 164 ledger.ts:148 StringLiteral  referee=refused writer_broke_rules
+2026-12-22T00:26:29Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 2 started
+2026-12-22T00:26:46Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 2 The test writer created 0 new files. (16.8s)
+2026-12-22T00:26:46Z mutant 164 ledger.ts:148 StringLiteral  referee=refused writer_broke_rules
+2026-12-22T00:26:46Z mutant 164 judged: refused
+2026-12-22T00:26:52Z mutant 165 ledger.ts:150 MethodExpression  triage=write
+2026-12-22T00:26:52Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 1 started
+2026-12-22T00:27:02Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 1 The test writer created 0 new files. (10.3s)
+2026-12-22T00:27:02Z mutant 165 ledger.ts:150 MethodExpression  referee=refused writer_broke_rules
+2026-12-22T00:27:02Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 2 started
+2026-12-22T00:27:12Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 2 The test writer created 0 new files. (10.2s)
+2026-12-22T00:27:12Z mutant 165 ledger.ts:150 MethodExpression  referee=refused writer_broke_rules
+2026-12-22T00:27:12Z mutant 165 judged: refused
+2026-12-22T00:27:17Z mutant 167 ledger.ts:150 ConditionalExpression  triage=write
+2026-12-22T00:27:17Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:27:53Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 1 wrote test/read-single.test.ts (36.1s)
+2026-12-22T00:27:58Z mutant 167 ledger.ts:150 ConditionalExpression  referee=refused does_not_catch_mutant (5.1s)
+2026-12-22T00:27:58Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 2 started
+2026-12-22T00:28:11Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 2 The test writer created 0 new files. (12.7s)
+2026-12-22T00:28:11Z mutant 167 ledger.ts:150 ConditionalExpression  referee=refused writer_broke_rules
+2026-12-22T00:28:11Z mutant 167 judged: refused
+2026-12-22T00:28:13Z mutant 176 ledger.ts:169 ArrayDeclaration  triage=harmless
+2026-12-22T00:28:13Z mutant 176 skipped: triage: harmless: `reading.moves` is unconditionally overwritten by `reading.moves = pairMoves(moveTransfers)` before `readLedger` returns, so the initial `[]` literal is never observable. The only way the mutated value could matter is if `applySwap` or another step read `reading.moves` during the loop, and nothing in the shown code does that. The mutant is therefore equivalent.
+2026-12-22T00:28:17Z mutant 177 ledger.ts:170 ArrayDeclaration  triage=harmless
+2026-12-22T00:28:17Z mutant 177 skipped: triage: harmless: The mutated line is the initial value of `reading.lotsLeft`, but `readLedger` unconditionally reassigns it (`reading.lotsLeft = book.remaining()`) before returning, and nothing reads `reading` in between. No code path can observe the initial array, so the change cannot alter any output.
+2026-12-22T00:28:23Z mutant 178 ledger.ts:173 MethodExpression  triage=write
+2026-12-22T00:28:23Z mutant 178 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T00:29:14Z mutant 178 ledger.ts:173 MethodExpression  writer attempt 1 wrote test/opening-order.test.ts (50.7s)
+2026-12-22T00:29:21Z mutant 178 ledger.ts:173 MethodExpression  referee=kept (6.8s)
+2026-12-22T00:29:21Z mutant 178 judged: kept
+2026-12-22T00:29:25Z mutant 179 ledger.ts:173 MethodExpression  triage=write
+2026-12-22T00:29:25Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T00:38:14Z resumed: 25 of 391 done, mutant 179 was in flight
+2026-12-22T00:38:14Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T00:38:44Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 wrote test/opening-scope.test.ts (30.2s)
+2026-12-22T00:38:50Z mutant 179 ledger.ts:173 MethodExpression  referee=kept (6.4s)
+2026-12-22T00:38:50Z mutant 179 ledger.ts:173 MethodExpression  resumed from its checkpoint
+2026-12-22T00:38:50Z mutant 179 judged: kept
+2026-12-22T00:38:55Z mutant 181 ledger.ts:173 ArrayDeclaration  triage=harmless
+2026-12-22T00:38:55Z mutant 181 skipped: triage: harmless: The mutant only changes the fallback when input.opening is null or undefined. The fallback string has no wallet property, so l.wallet is undefined and group.has(undefined) is false, assuming provenWallets never returns undefined. The filter then drops it, and the sort and forEach do nothing, so no observable behaviour changes.
+2026-12-22T00:38:59Z mutant 184 ledger.ts:175 ArithmeticOperator  triage=write
+2026-12-22T00:38:59Z mutant 184 ledger.ts:175 ArithmeticOperator  writer attempt 1 started
+2026-12-22T00:39:38Z mutant 184 ledger.ts:175 ArithmeticOperator  writer attempt 1 wrote test/opening-order.test.ts (39.4s)
+2026-12-22T00:39:45Z mutant 184 ledger.ts:175 ArithmeticOperator  referee=kept (6.7s)
+2026-12-22T00:39:45Z mutant 184 judged: kept
+2026-12-22T00:39:49Z mutant 183 ledger.ts:175 ArrowFunction  triage=write
+2026-12-22T00:39:49Z mutant 183 ledger.ts:175 ArrowFunction  writer attempt 1 started
+2026-12-22T00:40:32Z mutant 183 ledger.ts:175 ArrowFunction  writer attempt 1 wrote test/fifo-opening-order.test.ts (42.9s)
+2026-12-22T00:40:40Z mutant 183 ledger.ts:175 ArrowFunction  referee=kept (7.2s)
+2026-12-22T00:40:40Z mutant 183 judged: kept
+2026-12-22T00:40:45Z mutant 189 ledger.ts:178 StringLiteral  triage=write
+2026-12-22T00:40:45Z mutant 189 ledger.ts:178 StringLiteral  writer attempt 1 started
+2026-12-22T00:41:33Z mutant 189 ledger.ts:178 StringLiteral  writer attempt 1 wrote test/opening-lots.test.ts (48.6s)
+2026-12-22T00:41:40Z mutant 189 ledger.ts:178 StringLiteral  referee=kept (6.3s)
+2026-12-22T00:41:40Z mutant 189 judged: kept
+2026-12-22T00:41:44Z mutant 190 ledger.ts:185 StringLiteral  triage=write
+2026-12-22T00:41:44Z mutant 190 ledger.ts:185 StringLiteral  writer attempt 1 started
+2026-12-22T00:42:14Z mutant 190 ledger.ts:185 StringLiteral  writer attempt 1 wrote test/opening-lot.test.ts (29.8s)
+2026-12-22T00:42:21Z mutant 190 ledger.ts:185 StringLiteral  referee=kept (6.3s)
+2026-12-22T00:42:21Z mutant 190 judged: kept
+2026-12-22T00:42:25Z mutant 191 ledger.ts:190 MethodExpression  triage=write
+2026-12-22T00:42:25Z mutant 191 ledger.ts:190 MethodExpression  writer attempt 1 started
+2026-12-22T00:43:20Z mutant 191 ledger.ts:190 MethodExpression  writer attempt 1 wrote test/ledger-order.test.ts (55.4s)
+2026-12-22T00:43:26Z mutant 191 ledger.ts:190 MethodExpression  referee=kept (5.8s)
+2026-12-22T00:43:26Z mutant 191 judged: kept
+2026-12-22T00:43:34Z mutant 194 ledger.ts:191 ArrayDeclaration  triage=write
+2026-12-22T00:43:34Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 1 started
+stopping after the current step
+2026-12-22T00:44:19Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 1 wrote test/moves.test.ts (44.8s)
+2026-12-22T00:44:19Z stopped: signal, rerun the same command to carry on
+2026-12-22T00:44:19Z report written to /home/user/mutant-night/runs/2026-12-22-core/report.html
+32 of 391 survivors done: 23 kept, 3 refused, 6 skipped, $0.5435. See /home/user/mutant-night/runs/2026-12-22-core

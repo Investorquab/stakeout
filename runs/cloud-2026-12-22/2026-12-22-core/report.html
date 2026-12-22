@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll Call · night 2026-12-22-core</title>
+<style>
+:root{--ink:#111;--red:#D7263D;--green:#1A7F4B}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Inter Tight","Archivo",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0;font-size:2rem;text-transform:uppercase;letter-spacing:.04em}
+h2{margin:40px 0 12px;border-bottom:3px solid var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+summary h2{display:inline-block;cursor:pointer}
+pre{overflow-x:auto;border:1px solid var(--ink);padding:8px;margin:8px 0}
+.score{font-size:clamp(2.4rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 0}
+.facts{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:2px solid var(--ink);padding:14px;min-width:0;overflow-wrap:anywhere}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px double currentColor;padding:2px 10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.caught .stamp{color:var(--green)}
+.atlarge .stamp{color:var(--red)}
+.strip{display:flex;overflow-x:auto;list-style:none;margin:0;padding:8px 0}
+.strip li{flex:1 0 150px;border-top:4px solid var(--ink);padding:8px 12px 0 0;font-variant-numeric:tabular-nums;font-size:.85rem}
+.strip li.gap{border-top:4px dashed var(--ink);text-align:center;font-weight:700}
+time{display:block}
+footer{margin-top:40px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Roll Call · night 2026-12-22-core</h1>
+
+<p class="score">61.2% → 63.3%</p>
+<p class="facts">Projected: 669 killed + 23 kept of 1094 mutants.<br>
+Cost $0.5435 · crashes 2 · resumes 2</p>
+<h2>The night</h2>
+<ol class="strip"><li><time>2026-12-22 00:11:29Z</time>started</li><li class="gap"><time>crashed, last seen 2026-12-22 00:19:45Z</time>picked up at mutant 101<time>2026-12-22 00:24:03Z</time></li><li class="gap"><time>crashed, last seen 2026-12-22 00:29:21Z</time>picked up at mutant 179<time>2026-12-22 00:38:14Z</time></li><li><time>2026-12-22 00:44:19Z</time>stopped (signal): signal, rerun the same command to carry on</li></ol>
+<h2>Caught (23)</h2><div class="cards"><article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 54</strong> · src/fx.ts:37 · ConditionalExpression</p>
+<pre>if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;</pre>
+<p>Mutation: <code>true</code></p>
+<p>Test: <code>test/rate-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -35,5 +35,5 @@
+   let found: RateRow | undefined;
+   for (const row of table.rows) {
+-    if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;
++    if (row.date &lt;= date &amp;&amp; (true)) found = row;
+   }
+   if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { rateOn, type RateTable } from &quot;../src/fx&quot;;
+import { D } from &quot;../src/money&quot;;
+
+// Rows deliberately out of ascending date order: rateOn must still pick the latest row
+// on or before the requested date, not the last row in the array.
+const table: RateTable = {
+  id: &quot;test-unsorted&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+  rows: [
+    { date: &quot;2026-01-05&quot;, rate: D(&quot;1400&quot;) },
+    { date: &quot;2026-01-02&quot;, rate: D(&quot;1500&quot;) },
+  ],
+};
+
+describe(&quot;rateOn with unsorted rows&quot;, () =&gt; {
+  it(&quot;uses the latest row on or before the request, whatever the row order&quot;, () =&gt; {
+    const used = rateOn(table, &quot;2026-01-06&quot;);
+    expect(used.date).toBe(&quot;2026-01-05&quot;);
+    expect(used.rate.toString()).toBe(&quot;1400&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 62</strong> · src/fx.ts:39 · ConditionalExpression</p>
+<pre>if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/fx-no-rate.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -37,5 +37,5 @@
+     if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;
+   }
+-  if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
++  if (false) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
+   const gap = (Date.parse(date) - Date.parse(found.date)) / 86_400_000;
+   if (gap &gt; maxGapDays) {</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv, RateGapError, rateOn } from &quot;../src/fx&quot;;
+
+const meta = { id: &quot;cbn-nfem-usdngn&quot;, pair: &quot;NGN per USD&quot;, source: &quot;CBN NFEM&quot;, retrieved: &quot;2026-12-13&quot; };
+
+describe(&quot;rateOn with no row on or before the date&quot;, () =&gt; {
+  it(&quot;throws RateGapError naming the table and date when every row is after the date&quot;, () =&gt; {
+    const table = parseRateCsv([&quot;2026-03-06,1500&quot;, &quot;2026-03-09,1510&quot;].join(&quot;\n&quot;), meta);
+    expect(() =&gt; rateOn(table, &quot;2026-03-01&quot;)).toThrow(RateGapError);
+    expect(() =&gt; rateOn(table, &quot;2026-03-01&quot;)).toThrow(
+      /cbn-nfem-usdngn has no rate on or before 2026-03-01/,
+    );
+  });
+
+  it(&quot;throws RateGapError naming the table and date when the table has no rows&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;&quot;, meta);
+    expect(() =&gt; rateOn(table, &quot;2026-03-01&quot;)).toThrow(RateGapError);
+    expect(() =&gt; rateOn(table, &quot;2026-03-01&quot;)).toThrow(
+      /cbn-nfem-usdngn has no rate on or before 2026-03-01/,
+    );
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 69</strong> · src/fx.ts:41 · EqualityOperator</p>
+<pre>if (gap &gt; maxGapDays) {</pre>
+<p>Mutation: <code>gap &gt;= maxGapDays</code></p>
+<p>Test: <code>test/rates-gap.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -39,5 +39,5 @@
+   if (!found) throw new RateGapError(`${table.id} has no rate on or before ${date}`);
+   const gap = (Date.parse(date) - Date.parse(found.date)) / 86_400_000;
+-  if (gap &gt; maxGapDays) {
++  if (gap &gt;= maxGapDays) {
+     throw new RateGapError(`${table.id}: last rate before ${date} is ${found.date}, ${gap} days earlier`);
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv, RateGapError, rateOn } from &quot;../src/fx&quot;;
+
+const meta = { id: &quot;gap-test&quot;, pair: &quot;NGN per USD&quot;, source: &quot;test&quot;, retrieved: &quot;2026-12-13&quot; };
+
+describe(&quot;rateOn gap boundary&quot;, () =&gt; {
+  it(&quot;accepts a rate exactly maxGapDays (7) days before the asked date&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;2026-03-02,1500&quot;, meta);
+    const used = rateOn(table, &quot;2026-03-09&quot;);
+    expect(used.date).toBe(&quot;2026-03-02&quot;);
+    expect(used.rate.toString()).toBe(&quot;1500&quot;);
+  });
+
+  it(&quot;refuses a rate 8 days before the asked date&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;2026-03-01,1500&quot;, meta);
+    expect(() =&gt; rateOn(table, &quot;2026-03-09&quot;)).toThrow(RateGapError);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 73</strong> · src/fx.ts:42 · StringLiteral</p>
+<pre>throw new RateGapError(`${table.id}: last rate before ${date} is ${found.date}, ${gap} days earlier`);</pre>
+<p>Mutation: <code>``</code></p>
+<p>Test: <code>test/fx-stale-message.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -40,5 +40,5 @@
+   const gap = (Date.parse(date) - Date.parse(found.date)) / 86_400_000;
+   if (gap &gt; maxGapDays) {
+-    throw new RateGapError(`${table.id}: last rate before ${date} is ${found.date}, ${gap} days earlier`);
++    throw new RateGapError(``);
+   }
+   return { table: table.id, asked: date, date: found.date, rate: found.rate };</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv, RateGapError, rateOn } from &quot;../src/fx&quot;;
+
+// Same shape as the stale-table case in ng-2026.test.ts: the last row is 6 Mar 2026, so asking
+// for 1 May 2026 is 56 days later, past the default 7-day limit.
+const table = parseRateCsv([&quot;date,rate&quot;, &quot;2026-03-06,1500&quot;].join(&quot;\n&quot;), {
+  id: &quot;cbn-nfem-usdngn&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;CBN NFEM&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+});
+
+describe(&quot;CBN rate gap message&quot;, () =&gt; {
+  it(&quot;refuses a stale table with a message naming the table, dates and gap&quot;, () =&gt; {
+    expect(() =&gt; rateOn(table, &quot;2026-05-01&quot;)).toThrow(RateGapError);
+    expect(() =&gt; rateOn(table, &quot;2026-05-01&quot;)).toThrow(
+      /^cbn-nfem-usdngn: last rate before 2026-05-01 is 2026-03-06, 56 days earlier$/,
+    );
+  });
+
+  it(&quot;names each piece of the stale-table message&quot;, () =&gt; {
+    let message = &quot;&quot;;
+    try {
+      rateOn(table, &quot;2026-05-01&quot;);
+    } catch (err) {
+      message = (err as Error).message;
+    }
+    expect(message).toMatch(/cbn-nfem-usdngn/);
+    expect(message).toContain(&quot;2026-05-01&quot;);
+    expect(message).toContain(&quot;2026-03-06&quot;);
+    expect(message).toMatch(/\b56 days earlier\b/);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 123</strong> · src/fx.ts:72 · ConditionalExpression</p>
+<pre>if (!row) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/fx-monthly-gap.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -70,5 +70,5 @@
+   const month = `${date.slice(0, 7)}-01`;
+   const row = table.rows.find((r) =&gt; r.date === month);
+-  if (!row) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);
++  if (false) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);
+   return { table: table.id, asked: date, date: row.date, rate: row.rate };
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { monthlyRateOn, RateGapError } from &quot;../src/fx&quot;;
+import { hmrcUsdMonthly } from &quot;../src/rates/hmrc-monthly&quot;;
+
+describe(&quot;monthlyRateOn missing month&quot;, () =&gt; {
+  const rates = hmrcUsdMonthly();
+
+  it(&quot;refuses a month it does not have with a RateGapError, not a TypeError&quot;, () =&gt; {
+    const attempt = () =&gt; monthlyRateOn(rates, &quot;2027-01-02&quot;);
+    expect(attempt).toThrow(RateGapError);
+    expect(attempt).not.toThrow(TypeError);
+    expect(attempt).toThrow(`${rates.id} has no rate for the month of 2027-01-02`);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 125</strong> · src/fx.ts:72 · StringLiteral</p>
+<pre>if (!row) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);</pre>
+<p>Mutation: <code>``</code></p>
+<p>Test: <code>test/fx-monthly-gap.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -70,5 +70,5 @@
+   const month = `${date.slice(0, 7)}-01`;
+   const row = table.rows.find((r) =&gt; r.date === month);
+-  if (!row) throw new RateGapError(`${table.id} has no rate for the month of ${date}`);
++  if (!row) throw new RateGapError(``);
+   return { table: table.id, asked: date, date: row.date, rate: row.rate };
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { monthlyRateOn, RateGapError } from &quot;../src/fx&quot;;
+import { hmrcUsdMonthly } from &quot;../src/rates/hmrc-monthly&quot;;
+
+describe(&quot;monthlyRateOn missing month error&quot;, () =&gt; {
+  it(&quot;names the table and the requested date when the month has no row&quot;, () =&gt; {
+    const table = hmrcUsdMonthly();
+    const date = &quot;2027-01-02&quot;;
+    let caught: unknown;
+    try {
+      monthlyRateOn(table, date);
+    } catch (e) {
+      caught = e;
+    }
+    expect(caught).toBeInstanceOf(RateGapError);
+    const message = (caught as Error).message;
+    expect(message).toContain(table.id);
+    expect(message).toContain(date);
+    expect(message).toMatch(new RegExp(`${table.id}.*${date}`));
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 146</strong> · src/fx.ts:89 · BlockStatement</p>
+<pre>export function addDays(date: string, days: number): string {</pre>
+<p>Mutation: <code>{}</code></p>
+<p>Test: <code>test/fx-add-days.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -87,5 +87,3 @@
+ 
+ /** Adds whole days to a YYYY-MM-DD date. */
+-export function addDays(date: string, days: number): string {
+-  return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+-}
++export function addDays(date: string, days: number): string {}</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { addDays } from &quot;../src/fx&quot;;
+
+describe(&quot;addDays&quot;, () =&gt; {
+  it(&quot;adds one whole day to a YYYY-MM-DD date&quot;, () =&gt; {
+    expect(addDays(&quot;2026-04-05&quot;, 1)).toBe(&quot;2026-04-06&quot;);
+  });
+
+  it(&quot;subtracts days, crossing a month boundary&quot;, () =&gt; {
+    expect(addDays(&quot;2026-03-01&quot;, -1)).toBe(&quot;2026-02-28&quot;);
+  });
+
+  it(&quot;crosses a year boundary&quot;, () =&gt; {
+    expect(addDays(&quot;2026-12-31&quot;, 1)).toBe(&quot;2027-01-01&quot;);
+  });
+
+  it(&quot;adds zero days unchanged&quot;, () =&gt; {
+    expect(addDays(&quot;2026-04-05&quot;, 0)).toBe(&quot;2026-04-05&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 147</strong> · src/fx.ts:90 · MethodExpression</p>
+<pre>return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);</pre>
+<p>Mutation: <code>new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString()</code></p>
+<p>Test: <code>test/fx-add-days.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -88,4 +88,4 @@
+ /** Adds whole days to a YYYY-MM-DD date. */
+ export function addDays(date: string, days: number): string {
+-  return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
++  return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString();
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { addDays } from &quot;../src/fx&quot;;
+
+describe(&quot;addDays&quot;, () =&gt; {
+  it(&quot;returns a YYYY-MM-DD string, not a full ISO timestamp&quot;, () =&gt; {
+    expect(addDays(&quot;2026-04-05&quot;, 1)).toBe(&quot;2026-04-06&quot;);
+    expect(addDays(&quot;2026-03-31&quot;, 7)).toBe(&quot;2026-04-07&quot;);
+  });
+
+  it(&quot;crosses a month boundary&quot;, () =&gt; {
+    expect(addDays(&quot;2026-02-27&quot;, 2)).toBe(&quot;2026-03-01&quot;);
+    expect(addDays(&quot;2026-03-31&quot;, 1)).toBe(&quot;2026-04-01&quot;);
+  });
+
+  it(&quot;crosses a year boundary&quot;, () =&gt; {
+    expect(addDays(&quot;2026-12-31&quot;, 1)).toBe(&quot;2027-01-01&quot;);
+  });
+
+  it(&quot;subtracts days, including across a boundary&quot;, () =&gt; {
+    expect(addDays(&quot;2027-01-01&quot;, -1)).toBe(&quot;2026-12-31&quot;);
+    expect(addDays(&quot;2026-04-06&quot;, 0)).toBe(&quot;2026-04-06&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 81</strong> · src/fx.ts:51 · MethodExpression</p>
+<pre>const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s.trim());</pre>
+<p>Mutation: <code>s</code></p>
+<p>Test: <code>test/parse-rate-csv-trim.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -49,5 +49,5 @@
+   const rows: RateRow[] = [];
+   for (const line of text.split(/\r?\n/)) {
+-    const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s.trim());
++    const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s);
+     if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+     rows.push({ date, rate: D(rate) });</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+import { D } from &quot;../src/money&quot;;
+
+const meta = { id: &quot;test-pair&quot;, pair: &quot;NGN per USD&quot;, source: &quot;test&quot;, retrieved: &quot;2026-12-13&quot; };
+
+describe(&quot;parseRateCsv whitespace handling&quot;, () =&gt; {
+  it(&quot;trims padding around date and rate so padded rows are kept&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;2024-01-02 , 1.25 \n2024-01-03,  1.30&quot;, meta);
+
+    expect(table.rows.length).toBe(2);
+    expect(table.rows[0]?.date).toBe(&quot;2024-01-02&quot;);
+    expect(table.rows[0]?.rate.toString()).toBe(D(&quot;1.25&quot;).toString());
+    expect(table.rows[1]?.date).toBe(&quot;2024-01-03&quot;);
+    expect(table.rows[1]?.rate.toString()).toBe(D(&quot;1.30&quot;).toString());
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 85</strong> · src/fx.ts:52 · ConditionalExpression</p>
+<pre>if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/parse-rate-csv-malformed.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -50,5 +50,5 @@
+   for (const line of text.split(/\r?\n/)) {
+     const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s.trim());
+-    if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++    if (false || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+     rows.push({ date, rate: D(rate) });
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test&quot;,
+  retrieved: &quot;2026-12-22&quot;,
+};
+
+describe(&quot;parseRateCsv malformed rows&quot;, () =&gt; {
+  it(&quot;skips a row missing its rate and keeps the valid row&quot;, () =&gt; {
+    const text = &quot;2024-01-02,1400.5\n2024-01-03,&quot;;
+    let table: ReturnType&lt;typeof parseRateCsv&gt; | undefined;
+    expect(() =&gt; {
+      table = parseRateCsv(text, meta);
+    }).not.toThrow();
+    expect(table?.rows.map((r) =&gt; r.date)).toEqual([&quot;2024-01-02&quot;]);
+    expect(table?.rows[0]?.rate.toString()).toBe(&quot;1400.5&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 86</strong> · src/fx.ts:52 · LogicalOperator</p>
+<pre>if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;</pre>
+<p>Mutation: <code>!date &amp;&amp; !rate</code></p>
+<p>Test: <code>test/parse-rate-csv-incomplete-lines.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -50,5 +50,5 @@
+   for (const line of text.split(/\r?\n/)) {
+     const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s.trim());
+-    if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++    if (!date &amp;&amp; !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+     rows.push({ date, rate: D(rate) });
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+};
+
+describe(&quot;parseRateCsv incomplete lines&quot;, () =&gt; {
+  it(&quot;drops well-formed date lines that have no rate&quot;, () =&gt; {
+    const text = [&quot;2024-01-02,1500.25&quot;, &quot;2024-01-02,&quot;, &quot;2024-01-03&quot;, &quot;2024-01-04,1501.5&quot;].join(&quot;\n&quot;);
+
+    const table = parseRateCsv(text, meta);
+
+    expect(table.rows.map((r) =&gt; [r.date, r.rate.toString()])).toEqual([
+      [&quot;2024-01-02&quot;, &quot;1500.25&quot;],
+      [&quot;2024-01-04&quot;, &quot;1501.5&quot;],
+    ]);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 90</strong> · src/fx.ts:52 · Regex</p>
+<pre>if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;</pre>
+<p>Mutation: <code>/\d{4}-\d{2}-\d{2}$/</code></p>
+<p>Test: <code>test/fx-date-prefix.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -50,5 +50,5 @@
+   for (const line of text.split(/\r?\n/)) {
+     const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s.trim());
+-    if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++    if (!date || !rate || !/\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+     rows.push({ date, rate: D(rate) });
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+};
+
+describe(&quot;parseRateCsv date validation&quot;, () =&gt; {
+  it(&quot;skips a row whose date has a prefix before a valid date&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;x2024-01-02,1.10\n2024-01-03,1.11&quot;, meta);
+    expect(table.rows.map((r) =&gt; r.date)).toEqual([&quot;2024-01-03&quot;]);
+    expect(table.rows[0]?.rate.toString()).toBe(&quot;1.11&quot;);
+  });
+
+  it(&quot;skips a row whose date has a suffix after a valid date&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;2024-01-02x,1.10\n2024-01-03,1.11&quot;, meta);
+    expect(table.rows.map((r) =&gt; r.date)).toEqual([&quot;2024-01-03&quot;]);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 91</strong> · src/fx.ts:52 · Regex</p>
+<pre>if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;</pre>
+<p>Mutation: <code>/^\d{4}-\d{2}-\d{2}/</code></p>
+<p>Test: <code>test/fx-date-format.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -50,5 +50,5 @@
+   for (const line of text.split(/\r?\n/)) {
+     const [date, rate] = line.split(&quot;,&quot;).map((s) =&gt; s.trim());
+-    if (!date || !rate || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
++    if (!date || !rate || !/^\d{4}-\d{2}-\d{2}/.test(date)) continue;
+     rows.push({ date, rate: D(rate) });
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = { id: &quot;test-table&quot;, pair: &quot;NGN per USD&quot;, source: &quot;test&quot;, retrieved: &quot;2024-01-05&quot; };
+
+describe(&quot;parseRateCsv date validation&quot;, () =&gt; {
+  it(&quot;skips rows whose date has trailing garbage and keeps the valid row&quot;, () =&gt; {
+    const text = [
+      &quot;2024-01-01x,1.1&quot;,
+      &quot;2024-01-011,1.2&quot;,
+      &quot;2024-01-01T00:00,1.3&quot;,
+      &quot;2024-01-02,1.5&quot;,
+    ].join(&quot;\n&quot;);
+    const table = parseRateCsv(text, meta);
+    expect(table.rows.map((r) =&gt; ({ date: r.date, rate: r.rate.toString() }))).toEqual([
+      { date: &quot;2024-01-02&quot;, rate: &quot;1.5&quot; },
+    ]);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 101</strong> · src/fx.ts:55 · MethodExpression</p>
+<pre>rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));</pre>
+<p>Mutation: <code>rows</code></p>
+<p>Test: <code>test/fx-row-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -53,5 +53,5 @@
+     rows.push({ date, rate: D(rate) });
+   }
+-  rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));
++  rows;
+   return { ...meta, rows };
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test source&quot;,
+  retrieved: &quot;2026-01-01&quot;,
+};
+
+describe(&quot;parseRateCsv row order&quot;, () =&gt; {
+  it(&quot;returns rows sorted ascending by date when the CSV is out of order&quot;, () =&gt; {
+    const csv = [&quot;date,rate&quot;, &quot;2024-03-01,1500&quot;, &quot;2024-01-15,1450&quot;, &quot;2024-02-10,1480&quot;, &quot;2024-01-02,1440&quot;].join(&quot;\n&quot;);
+    const table = parseRateCsv(csv, meta);
+    expect(table.rows.map((r) =&gt; r.date)).toEqual([&quot;2024-01-02&quot;, &quot;2024-01-15&quot;, &quot;2024-02-10&quot;, &quot;2024-03-01&quot;]);
+  });
+
+  it(&quot;keeps each rate with its own date when sorting&quot;, () =&gt; {
+    const csv = &quot;2024-03-01,1500\n2024-01-15,1450\n2024-02-10,1480&quot;;
+    const table = parseRateCsv(csv, meta);
+    const byDate = Object.fromEntries(table.rows.map((r) =&gt; [r.date, r.rate.toString()]));
+    expect(byDate[&quot;2024-01-15&quot;]).toBe(&quot;1450&quot;);
+    expect(byDate[&quot;2024-02-10&quot;]).toBe(&quot;1480&quot;);
+    expect(byDate[&quot;2024-03-01&quot;]).toBe(&quot;1500&quot;);
+  });
+
+  it(&quot;spreads the meta fields into the result&quot;, () =&gt; {
+    const table = parseRateCsv(&quot;2024-01-15,1450\n2024-01-02,1440&quot;, meta);
+    expect(table.id).toBe(meta.id);
+    expect(table.pair).toBe(meta.pair);
+    expect(table.source).toBe(meta.source);
+    expect(table.retrieved).toBe(meta.retrieved);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 102</strong> · src/fx.ts:55 · ArrowFunction</p>
+<pre>rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));</pre>
+<p>Mutation: <code>() =&gt; undefined</code></p>
+<p>Test: <code>test/parse-rate-csv.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -53,5 +53,5 @@
+     rows.push({ date, rate: D(rate) });
+   }
+-  rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));
++  rows.sort(() =&gt; undefined);
+   return { ...meta, rows };
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;unit test&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+};
+
+describe(&quot;parseRateCsv ordering&quot;, () =&gt; {
+  it(&quot;sorts rows ascending by date when the CSV is out of order&quot;, () =&gt; {
+    const text = [&quot;2024-03-02,1410.75&quot;, &quot;2024-01-15,1390.25&quot;, &quot;2024-02-10,1400.5&quot;].join(&quot;\n&quot;);
+    const table = parseRateCsv(text, meta);
+    expect(table.rows.map((r) =&gt; r.date)).toEqual([&quot;2024-01-15&quot;, &quot;2024-02-10&quot;, &quot;2024-03-02&quot;]);
+    expect(table.rows.map((r) =&gt; r.rate.toString())).toEqual([&quot;1390.25&quot;, &quot;1400.5&quot;, &quot;1410.75&quot;]);
+  });
+
+  it(&quot;preserves the meta fields alongside the sorted rows&quot;, () =&gt; {
+    const text = [&quot;2024-03-02,1410.75&quot;, &quot;2024-01-15,1390.25&quot;].join(&quot;\n&quot;);
+    const table = parseRateCsv(text, meta);
+    expect(table.id).toBe(meta.id);
+    expect(table.pair).toBe(meta.pair);
+    expect(table.source).toBe(meta.source);
+    expect(table.retrieved).toBe(meta.retrieved);
+    expect(table.rows.length).toBe(2);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 104</strong> · src/fx.ts:55 · ConditionalExpression</p>
+<pre>rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/fx-sort.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/fx.ts
++++ b/src/fx.ts
+@@ -53,5 +53,5 @@
+     rows.push({ date, rate: D(rate) });
+   }
+-  rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));
++  rows.sort((a, b) =&gt; (false ? -1 : 1));
+   return { ...meta, rows };
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { parseRateCsv } from &quot;../src/fx&quot;;
+
+const meta = {
+  id: &quot;test-table&quot;,
+  pair: &quot;NGN per USD&quot;,
+  source: &quot;test&quot;,
+  retrieved: &quot;2026-12-13&quot;,
+};
+
+describe(&quot;parseRateCsv row order&quot;, () =&gt; {
+  it(&quot;sorts shuffled CSV lines ascending by date and keeps each rate with its date&quot;, () =&gt; {
+    const text = [
+      &quot;2024-03-01,1500.25&quot;,
+      &quot;2024-01-15,1450.10&quot;,
+      &quot;2024-02-10,1475.75&quot;,
+    ].join(&quot;\n&quot;);
+
+    const table = parseRateCsv(text, meta);
+
+    expect(table.rows.map((r) =&gt; r.date)).toEqual([&quot;2024-01-15&quot;, &quot;2024-02-10&quot;, &quot;2024-03-01&quot;]);
+    expect(table.rows.map((r) =&gt; r.rate.toString())).toEqual([&quot;1450.1&quot;, &quot;1475.75&quot;, &quot;1500.25&quot;]);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 178</strong> · src/ledger.ts:173 · MethodExpression</p>
+<pre>const opening = (input.opening ?? [])</pre>
+<p>Mutation: <code>(input.opening ?? []).filter(l =&gt; group.has(l.wallet))</code></p>
+<p>Test: <code>test/opening-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -171,7 +171,5 @@
+   };
+ 
+-  const opening = (input.opening ?? [])
+-    .filter((l) =&gt; group.has(l.wallet))
+-    .sort((a, b) =&gt; a.acquiredAt - b.acquiredAt);
++  const opening = (input.opening ?? []).filter(l =&gt; group.has(l.wallet));
+   opening.forEach((l, i) =&gt; {
+     book.add({</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import type { GroupWallet } from &quot;../src/types&quot;;
+import { BONK, leg, MAIN, opening, swap, t, USDC } from &quot;./build&quot;;
+
+const signed = (address: string): GroupWallet =&gt; ({ address, label: address, proof: &quot;signed&quot; });
+
+describe(&quot;opening lots are ordered by acquisition time&quot;, () =&gt; {
+  // Two opening BONK lots for one wallet, listed newest first.
+  // Old: 10 BONK bought 2025-06-01 for $100. New: 10 BONK bought 2025-09-01 for $200.
+  const newer = { ...opening(MAIN, BONK, &quot;10&quot;, &quot;200&quot;), acquiredAt: t(&quot;2025-09-01T00:00:00Z&quot;) };
+  const older = { ...opening(MAIN, BONK, &quot;10&quot;, &quot;100&quot;), acquiredAt: t(&quot;2025-06-01T00:00:00Z&quot;) };
+  const sell = swap(MAIN, &quot;2026-01-01T10:00:00Z&quot;, leg(BONK, &quot;5&quot;, &quot;250&quot;), leg(USDC, &quot;250&quot;, &quot;250&quot;));
+
+  it(&quot;consumes the oldest opening lot first even when it is listed last&quot;, () =&gt; {
+    const r = readLedger({ wallets: [signed(MAIN)], events: [sell], opening: [newer, older] });
+
+    // FIFO: the 5 sold come from the older lot at $10 each, so cost $50 and gain $200.
+    const sale = r.disposals[0];
+    expect(sale?.costUsd.toString()).toBe(&quot;50&quot;);
+    expect(sale?.gainUsd?.toString()).toBe(&quot;200&quot;);
+    expect(sale?.slices).toHaveLength(1);
+    expect(sale?.slices[0]?.lotId).toBe(&quot;opening:0&quot;);
+    expect(sale?.slices[0]?.acquiredAt).toBe(t(&quot;2025-06-01T00:00:00Z&quot;));
+    expect(sale?.slices[0]?.qty.toString()).toBe(&quot;5&quot;);
+  });
+
+  it(&quot;lists the remaining lots in acquisition order, oldest as opening:0&quot;, () =&gt; {
+    const r = readLedger({ wallets: [signed(MAIN)], events: [sell], opening: [newer, older] });
+
+    const bonk = r.lotsLeft.filter((l) =&gt; l.mint === BONK);
+    expect(bonk.map((l) =&gt; l.id)).toEqual([&quot;opening:0&quot;, &quot;opening:1&quot;]);
+    expect(bonk.map((l) =&gt; l.acquiredAt)).toEqual([t(&quot;2025-06-01T00:00:00Z&quot;), t(&quot;2025-09-01T00:00:00Z&quot;)]);
+    expect(bonk.map((l) =&gt; l.qty.toString())).toEqual([&quot;5&quot;, &quot;10&quot;]);
+    expect(bonk.map((l) =&gt; l.costUsd?.toString())).toEqual([&quot;50&quot;, &quot;200&quot;]);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 179</strong> · src/ledger.ts:173 · MethodExpression</p>
+<pre>const opening = (input.opening ?? [])</pre>
+<p>Mutation: <code>input.opening ?? []</code></p>
+<p>Test: <code>test/opening-scope.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -171,6 +171,5 @@
+   };
+ 
+-  const opening = (input.opening ?? [])
+-    .filter((l) =&gt; group.has(l.wallet))
++  const opening = input.opening ?? []
+     .sort((a, b) =&gt; a.acquiredAt - b.acquiredAt);
+   opening.forEach((l, i) =&gt; {</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import type { GroupWallet } from &quot;../src/types&quot;;
+import { BONK, BOT, leg, MAIN, opening, swap, USDC } from &quot;./build&quot;;
+
+describe(&quot;opening lots from outside the group&quot;, () =&gt; {
+  const wallets: GroupWallet[] = [
+    { address: MAIN, label: &quot;Main&quot;, proof: &quot;signed&quot; },
+    { address: BOT, label: &quot;Bot&quot;, proof: &quot;unproven&quot; },
+  ];
+
+  it(&quot;does not let an outside wallet&#39;s opening lot pay for a group sale&quot;, () =&gt; {
+    // The unproven BOT holds an opening lot of 10 BONK at $100. MAIN sells 10 BONK with no
+    // purchase of its own on record, so the cost must stay unknown.
+    const r = readLedger({
+      wallets,
+      events: [swap(MAIN, &quot;2026-02-01T10:00:00Z&quot;, leg(BONK, &quot;10&quot;, &quot;100&quot;), leg(USDC, &quot;100&quot;, &quot;100&quot;))],
+      opening: [opening(BOT, BONK, &quot;10&quot;, &quot;100&quot;)],
+    });
+    const sale = r.disposals.find((d) =&gt; d.mint === BONK);
+    expect(sale?.costStatus).toBe(&quot;unknown&quot;);
+    expect(sale?.costUsd.toString()).toBe(&quot;0&quot;);
+    expect(sale?.unknownQty.toString()).toBe(&quot;10&quot;);
+    expect(sale?.noRecordQty.toString()).toBe(&quot;10&quot;);
+    expect(sale?.slices.map((s) =&gt; s.wallet)).toEqual([null]);
+    expect(sale?.slices.every((s) =&gt; s.wallet !== BOT &amp;&amp; s.origin === &quot;none&quot;)).toBe(true);
+    expect(r.lotsLeft.some((l) =&gt; l.wallet === BOT || l.mint === BONK)).toBe(false);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 184</strong> · src/ledger.ts:175 · ArithmeticOperator</p>
+<pre>.sort((a, b) =&gt; a.acquiredAt - b.acquiredAt);</pre>
+<p>Mutation: <code>a.acquiredAt + b.acquiredAt</code></p>
+<p>Test: <code>test/opening-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -173,5 +173,5 @@
+   const opening = (input.opening ?? [])
+     .filter((l) =&gt; group.has(l.wallet))
+-    .sort((a, b) =&gt; a.acquiredAt - b.acquiredAt);
++    .sort((a, b) =&gt; a.acquiredAt + b.acquiredAt);
+   opening.forEach((l, i) =&gt; {
+     book.add({</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import { D } from &quot;../src/money&quot;;
+import type { GroupWallet, OpeningLot } from &quot;../src/types&quot;;
+import { BONK, BOT, leg, MAIN, swap, t, USDC } from &quot;./build&quot;;
+
+const signed = (address: string): GroupWallet =&gt; ({ address, label: address, proof: &quot;signed&quot; });
+
+const lot = (wallet: string, acquiredAt: string, qty: string, costUsd: string): OpeningLot =&gt; ({
+  wallet,
+  mint: BONK,
+  symbol: &quot;BONK&quot;,
+  qty: D(qty),
+  costUsd: D(costUsd),
+  acquiredAt: t(acquiredAt),
+});
+
+describe(&quot;opening lots are ordered oldest first&quot;, () =&gt; {
+  it(&quot;draws the first sale from the oldest opening lot when the input is newest first&quot;, () =&gt; {
+    // Two BONK lots in one wallet, given newest first. The oldest costs $50, the newest $200.
+    const newer = lot(MAIN, &quot;2025-09-01T00:00:00Z&quot;, &quot;10&quot;, &quot;200&quot;);
+    const older = lot(MAIN, &quot;2025-01-01T00:00:00Z&quot;, &quot;10&quot;, &quot;50&quot;);
+    const r = readLedger({
+      wallets: [signed(MAIN)],
+      events: [swap(MAIN, &quot;2026-01-10T00:00:00Z&quot;, leg(BONK, &quot;10&quot;, &quot;300&quot;), leg(USDC, &quot;300&quot;, &quot;300&quot;))],
+      opening: [newer, older],
+    });
+
+    const sale = r.disposals.find((d) =&gt; d.mint === BONK);
+    expect(sale?.slices).toHaveLength(1);
+    expect(sale?.slices[0]?.lotId).toBe(&quot;opening:0&quot;);
+    expect(sale?.slices[0]?.acquiredAt).toBe(t(&quot;2025-01-01T00:00:00Z&quot;));
+    expect(sale?.costUsd.toString()).toBe(&quot;50&quot;);
+    expect(sale?.gainUsd?.toString()).toBe(&quot;250&quot;);
+
+    // The newer lot is what is left, still at its own $200 cost.
+    const left = r.lotsLeft.find((l) =&gt; l.mint === BONK);
+    expect(left?.id).toBe(&quot;opening:1&quot;);
+    expect(left?.acquiredAt).toBe(t(&quot;2025-09-01T00:00:00Z&quot;));
+    expect(left?.costUsd?.toString()).toBe(&quot;200&quot;);
+  });
+
+  it(&quot;orders opening lots across two wallets of the same person by acquisition time&quot;, () =&gt; {
+    // The bot wallet holds the older lot, the main wallet the newer one; both are listed newest first.
+    const newer = lot(MAIN, &quot;2025-09-01T00:00:00Z&quot;, &quot;10&quot;, &quot;200&quot;);
+    const older = lot(BOT, &quot;2025-01-01T00:00:00Z&quot;, &quot;10&quot;, &quot;50&quot;);
+    const r = readLedger({
+      wallets: [signed(MAIN), signed(BOT)],
+      events: [swap(MAIN, &quot;2026-01-10T00:00:00Z&quot;, leg(BONK, &quot;10&quot;, &quot;300&quot;), leg(USDC, &quot;300&quot;, &quot;300&quot;))],
+      opening: [newer, older],
+    });
+
+    const sale = r.disposals.find((d) =&gt; d.mint === BONK);
+    expect(sale?.slices[0]?.wallet).toBe(BOT);
+    expect(sale?.slices[0]?.lotId).toBe(&quot;opening:0&quot;);
+    expect(sale?.costUsd.toString()).toBe(&quot;50&quot;);
+    expect(sale?.gainUsd?.toString()).toBe(&quot;250&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 183</strong> · src/ledger.ts:175 · ArrowFunction</p>
+<pre>.sort((a, b) =&gt; a.acquiredAt - b.acquiredAt);</pre>
+<p>Mutation: <code>() =&gt; undefined</code></p>
+<p>Test: <code>test/fifo-opening-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -173,5 +173,5 @@
+   const opening = (input.opening ?? [])
+     .filter((l) =&gt; group.has(l.wallet))
+-    .sort((a, b) =&gt; a.acquiredAt - b.acquiredAt);
++    .sort(() =&gt; undefined);
+   opening.forEach((l, i) =&gt; {
+     book.add({</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import type { GroupWallet } from &quot;../src/types&quot;;
+import { BONK, leg, MAIN, opening, swap, t, USDC } from &quot;./build&quot;;
+
+const wallets: GroupWallet[] = [{ address: MAIN, label: &quot;Main&quot;, proof: &quot;signed&quot; }];
+
+describe(&quot;opening lots are consumed oldest-first, whatever the input order&quot;, () =&gt; {
+  it(&quot;takes the slice from the older opening lot even when the newer one is listed first&quot;, () =&gt; {
+    const older = t(&quot;2026-01-10T00:00:00Z&quot;);
+    const newer = t(&quot;2026-02-10T00:00:00Z&quot;);
+    // Older lot: 10 BONK for $100 ($10 each). Newer lot: 10 BONK for $300 ($30 each).
+    // The newer lot is listed first in the input.
+    const r = readLedger({
+      wallets,
+      opening: [
+        { ...opening(MAIN, BONK, &quot;10&quot;, &quot;300&quot;), acquiredAt: newer },
+        { ...opening(MAIN, BONK, &quot;10&quot;, &quot;100&quot;), acquiredAt: older },
+      ],
+      events: [swap(MAIN, &quot;2026-04-01T10:00:00Z&quot;, leg(BONK, &quot;4&quot;, &quot;120&quot;), leg(USDC, &quot;120&quot;, &quot;120&quot;))],
+    });
+
+    const sale = r.disposals.find((d) =&gt; d.mint === BONK);
+    // Sold 4 from the older lot at $10 each: cost $40, not the newer lot&#39;s $120.
+    expect(sale?.costUsd.toString()).toBe(&quot;40&quot;);
+    expect(sale?.gainUsd?.toString()).toBe(&quot;80&quot;);
+    expect(sale?.slices).toHaveLength(1);
+    expect(sale?.slices[0]?.acquiredAt).toBe(older);
+    expect(sale?.slices[0]?.qty.toString()).toBe(&quot;4&quot;);
+
+    // The older lot keeps 6 at $60; the newer lot is untouched at 10 for $300.
+    const left = r.lotsLeft.filter((l) =&gt; l.mint === BONK);
+    expect(left).toHaveLength(2);
+    const leftOlder = left.find((l) =&gt; l.acquiredAt === older);
+    const leftNewer = left.find((l) =&gt; l.acquiredAt === newer);
+    expect(leftOlder?.qty.toString()).toBe(&quot;6&quot;);
+    expect(leftOlder?.costUsd?.toString()).toBe(&quot;60&quot;);
+    expect(leftNewer?.qty.toString()).toBe(&quot;10&quot;);
+    expect(leftNewer?.costUsd?.toString()).toBe(&quot;300&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 189</strong> · src/ledger.ts:178 · StringLiteral</p>
+<pre>id: `opening:${i}`,</pre>
+<p>Mutation: <code>``</code></p>
+<p>Test: <code>test/opening-lots.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -176,5 +176,5 @@
+   opening.forEach((l, i) =&gt; {
+     book.add({
+-      id: `opening:${i}`,
++      id: ``,
+       mint: l.mint,
+       symbol: l.symbol,</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import { BONK, leg, MAIN, opening, swap, USDC } from &quot;./build&quot;;
+
+describe(&quot;opening lots keep distinct ids&quot;, () =&gt; {
+  it(&quot;gives each opening lot its own id and lets a sale draw on both&quot;, () =&gt; {
+    // Two opening lots of BONK: 10 for $10, then 5 for $20 (acquired later).
+    const lots = [
+      { ...opening(MAIN, BONK, &quot;10&quot;, &quot;10&quot;), acquiredAt: 1 },
+      { ...opening(MAIN, BONK, &quot;5&quot;, &quot;20&quot;), acquiredAt: 2 },
+    ];
+    // Sell 12 BONK: FIFO takes all 10 of the first lot and 2 of the second.
+    const r = readLedger({
+      wallets: [{ address: MAIN, label: &quot;Main&quot;, proof: &quot;signed&quot; }],
+      events: [swap(MAIN, &quot;2026-03-01T10:00:00Z&quot;, leg(BONK, &quot;12&quot;, &quot;120&quot;), leg(USDC, &quot;120&quot;, &quot;120&quot;))],
+      opening: lots,
+    });
+
+    const sale = r.disposals.find((d) =&gt; d.mint === BONK);
+    expect(sale?.slices.map((s) =&gt; s.lotId)).toEqual([&quot;opening:0&quot;, &quot;opening:1&quot;]);
+    expect(sale?.slices.map((s) =&gt; s.qty.toString())).toEqual([&quot;10&quot;, &quot;2&quot;]);
+    // Cost: 10 from the first lot, plus 2 of 5 units at $20 from the second, so $18.
+    expect(sale?.costUsd.toString()).toBe(&quot;18&quot;);
+
+    // The second lot keeps its own id with the 3 units left at $12.
+    const left = r.lotsLeft.filter((l) =&gt; l.mint === BONK);
+    expect(left.map((l) =&gt; l.id)).toEqual([&quot;opening:1&quot;]);
+    expect(left[0]?.qty.toString()).toBe(&quot;3&quot;);
+    expect(left[0]?.costUsd?.toString()).toBe(&quot;12&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 190</strong> · src/ledger.ts:185 · StringLiteral</p>
+<pre>origin: &quot;opening&quot;,</pre>
+<p>Mutation: <code>&quot;&quot;</code></p>
+<p>Test: <code>test/opening-lot.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -183,5 +183,5 @@
+       acquiredAt: l.acquiredAt,
+       wallet: l.wallet,
+-      origin: &quot;opening&quot;,
++      origin: &quot;&quot;,
+       eventId: null,
+     });</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import { BONK, MAIN, opening, t, USDC } from &quot;./build&quot;;
+
+describe(&quot;opening balance lots&quot;, () =&gt; {
+  it(&quot;records a full opening lot with origin &#39;opening&#39; and id opening:0&quot;, () =&gt; {
+    const r = readLedger({
+      wallets: [{ address: MAIN, label: &quot;Main&quot;, proof: &quot;signed&quot; }],
+      events: [],
+      opening: [opening(MAIN, USDC, &quot;100&quot;, &quot;100&quot;)],
+    });
+    expect(r.lotsLeft).toHaveLength(1);
+    const lot = r.lotsLeft[0];
+    expect(lot?.id).toBe(&quot;opening:0&quot;);
+    expect(lot?.origin).toBe(&quot;opening&quot;);
+    expect(lot?.mint).toBe(USDC);
+    expect(lot?.symbol).toBe(&quot;USDC&quot;);
+    expect(lot?.qty.toString()).toBe(&quot;100&quot;);
+    expect(lot?.costUsd?.toString()).toBe(&quot;100&quot;);
+    expect(lot?.acquiredAt).toBe(t(&quot;2025-06-01T00:00:00Z&quot;));
+    expect(lot?.wallet).toBe(MAIN);
+    expect(lot?.eventId).toBeNull();
+  });
+
+  it(&quot;gives the opening lot origin &#39;opening&#39; when a sale draws on it&quot;, () =&gt; {
+    const r = readLedger({
+      wallets: [{ address: MAIN, label: &quot;Main&quot;, proof: &quot;signed&quot; }],
+      events: [],
+      opening: [opening(MAIN, BONK, &quot;10&quot;, &quot;50&quot;)],
+    });
+    expect(r.lotsLeft[0]?.origin).toBe(&quot;opening&quot;);
+    expect(r.lotsLeft[0]?.id).toBe(&quot;opening:0&quot;);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 191</strong> · src/ledger.ts:190 · MethodExpression</p>
+<pre>const events = input.events.filter((e) =&gt; group.has(e.wallet)).sort(byTimeThenId);</pre>
+<p>Mutation: <code>input.events.filter(e =&gt; group.has(e.wallet))</code></p>
+<p>Test: <code>test/ledger-order.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/src/ledger.ts
++++ b/src/ledger.ts
+@@ -188,5 +188,5 @@
+   });
+ 
+-  const events = input.events.filter((e) =&gt; group.has(e.wallet)).sort(byTimeThenId);
++  const events = input.events.filter(e =&gt; group.has(e.wallet));
+   const moveTransfers: TransferEvent[] = [];
+ </pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { readLedger } from &quot;../src/ledger&quot;;
+import type { ChainEvent } from &quot;../src/types&quot;;
+import { BONK, leg, MAIN, STRANGER, swap, t, USDC } from &quot;./build&quot;;
+
+const signed = [{ address: MAIN, label: &quot;Main&quot;, proof: &quot;signed&quot; as const }];
+
+// Two buys of 10 BONK ($10 and $30), a sale of 10 for $50, then 5 sent out for nothing.
+const buyOld = swap(MAIN, &quot;2026-01-10T00:00:00Z&quot;, leg(USDC, &quot;10&quot;, &quot;10&quot;), leg(BONK, &quot;10&quot;, &quot;10&quot;));
+const buyNew = swap(MAIN, &quot;2026-03-10T00:00:00Z&quot;, leg(USDC, &quot;30&quot;, &quot;30&quot;), leg(BONK, &quot;10&quot;, &quot;30&quot;));
+const sale = swap(MAIN, &quot;2026-04-10T00:00:00Z&quot;, leg(BONK, &quot;10&quot;, &quot;50&quot;), leg(USDC, &quot;50&quot;, &quot;50&quot;));
+const sendOut: ChainEvent = {
+  kind: &quot;transfer&quot;,
+  id: &quot;out-1:out&quot;,
+  sig: &quot;out-1&quot;,
+  wallet: MAIN,
+  time: t(&quot;2026-05-01T00:00:00Z&quot;),
+  direction: &quot;out&quot;,
+  counterparty: STRANGER,
+  leg: leg(BONK, &quot;5&quot;, &quot;0&quot;),
+};
+
+const sortedEvents: ChainEvent[] = [buyOld, buyNew, sale, sendOut];
+const shuffledEvents: ChainEvent[] = [sale, sendOut, buyNew, buyOld];
+
+describe(&quot;event order does not change FIFO&quot;, () =&gt; {
+  it(&quot;takes the oldest lot first when events are listed out of time order&quot;, () =&gt; {
+    const r = readLedger({ wallets: signed, events: shuffledEvents });
+    const disposal = r.disposals.find((d) =&gt; d.mint === BONK);
+    expect(disposal?.costUsd.toString()).toBe(&quot;10&quot;);
+    expect(disposal?.costStatus).toBe(&quot;known&quot;);
+    expect(disposal?.gainUsd?.toString()).toBe(&quot;40&quot;);
+    expect(disposal?.slices.map((s) =&gt; s.acquiredAt)).toEqual([t(&quot;2026-01-10T00:00:00Z&quot;)]);
+
+    const outflow = r.outflows.find((o) =&gt; o.mint === BONK);
+    expect(outflow?.slices.map((s) =&gt; s.costUsd?.toString())).toEqual([&quot;15&quot;]);
+    expect(outflow?.slices.map((s) =&gt; s.acquiredAt)).toEqual([t(&quot;2026-03-10T00:00:00Z&quot;)]);
+
+    const left = r.lotsLeft.find((l) =&gt; l.mint === BONK);
+    expect(left?.qty.toString()).toBe(&quot;5&quot;);
+    expect(left?.costUsd?.toString()).toBe(&quot;15&quot;);
+  });
+
+  it(&quot;reports the same disposals, outflows and lots left as the same events in sorted order&quot;, () =&gt; {
+    const shuffled = readLedger({ wallets: signed, events: shuffledEvents });
+    const sorted = readLedger({ wallets: signed, events: sortedEvents });
+    expect(JSON.stringify(shuffled.disposals)).toBe(JSON.stringify(sorted.disposals));
+    expect(JSON.stringify(shuffled.outflows)).toBe(JSON.stringify(sorted.outflows));
+    expect(JSON.stringify(shuffled.lotsLeft)).toBe(JSON.stringify(sorted.lotsLeft));
+  });
+});
+
+describe(&quot;equal timestamps fall back to the event id&quot;, () =&gt; {
+  const at = &quot;2026-02-01T00:00:00Z&quot;;
+
+  it(&quot;orders a buy and a sale at the same second by id, so the buy comes first&quot;, () =&gt; {
+    // Same second; &quot;a-buy&quot; sorts before &quot;b-sell&quot;, so the buy is applied first even though
+    // the sale is listed first.
+    const buy = { ...swap(MAIN, at, leg(USDC, &quot;10&quot;, &quot;10&quot;), leg(BONK, &quot;10&quot;, &quot;10&quot;)), id: &quot;a-buy&quot;, sig: &quot;a-buy&quot; };
+    const sell = { ...swap(MAIN, at, leg(BONK, &quot;10&quot;, &quot;25&quot;), leg(USDC, &quot;25&quot;, &quot;25&quot;)), id: &quot;b-sell&quot;, sig: &quot;b-sell&quot; };
+    const r = readLedger({ wallets: signed, events: [sell, buy] });
+    const disposal = r.disposals.find((d) =&gt; d.eventId === &quot;b-sell&quot;);
+    expect(disposal?.costStatus).toBe(&quot;known&quot;);
+    expect(disposal?.costUsd.toString()).toBe(&quot;10&quot;);
+    expect(disposal?.gainUsd?.toString()).toBe(&quot;15&quot;);
+  });
+
+  it(&quot;applies the sale first when its id sorts before the buy at the same second&quot;, () =&gt; {
+    // Reversed ids: &quot;a-sell&quot; &lt; &quot;b-buy&quot;, so the sale comes first and finds no lot.
+    const buy = { ...swap(MAIN, at, leg(USDC, &quot;10&quot;, &quot;10&quot;), leg(BONK, &quot;10&quot;, &quot;10&quot;)), id: &quot;b-buy&quot;, sig: &quot;b-buy&quot; };
+    const sell = { ...swap(MAIN, at, leg(BONK, &quot;10&quot;, &quot;25&quot;), leg(USDC, &quot;25&quot;, &quot;25&quot;)), id: &quot;a-sell&quot;, sig: &quot;a-sell&quot; };
+    const r = readLedger({ wallets: signed, events: [buy, sell] });
+    const disposal = r.disposals.find((d) =&gt; d.eventId === &quot;a-sell&quot;);
+    expect(disposal?.costStatus).toBe(&quot;unknown&quot;);
+    expect(disposal?.unknownQty.toString()).toBe(&quot;10&quot;);
+  });
+});
+</pre></details></article></div>
+<h2>At large (3)</h2><div class="cards"><article class="card atlarge"><span class="stamp">At large</span>
+<p><strong>Mutant 164</strong> · src/ledger.ts:148 · StringLiteral</p>
+<pre>wallets: [{ address, label: address, proof: &quot;signed&quot; }],</pre>
+<p>Mutation: <code>&quot;&quot;</code></p>
+<p>The test writer created 0 new files.</p></article>
+<article class="card atlarge"><span class="stamp">At large</span>
+<p><strong>Mutant 165</strong> · src/ledger.ts:150 · MethodExpression</p>
+<pre>opening: opening.filter((l) =&gt; l.wallet === address),</pre>
+<p>Mutation: <code>opening</code></p>
+<p>The test writer created 0 new files.</p></article>
+<article class="card atlarge"><span class="stamp">At large</span>
+<p><strong>Mutant 167</strong> · src/ledger.ts:150 · ConditionalExpression</p>
+<pre>opening: opening.filter((l) =&gt; l.wallet === address),</pre>
+<p>Mutation: <code>true</code></p>
+<p>The test writer created 0 new files.</p></article></div>
+<h2>Harmless (4)</h2><div class="cards"><article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 136</strong> · src/fx.ts:84 · OptionalChaining</p>
+<pre>const get = (type: string) =&gt; parts.find((p) =&gt; p.type === type)?.value ?? &quot;&quot;;</pre>
+<p>Mutation: <code>parts.find(p =&gt; p.type === type).value</code></p>
+<p>The `?.` only matters when `parts.find` returns undefined, i.e. when no part has the requested type. `get` is only called with &quot;year&quot;, &quot;month&quot; and &quot;day&quot;, and the `Intl.DateTimeFormat` options (en-CA, numeric year, 2-digit month and day) always produce all three part types for any valid timeZone. An invalid timeZone throws in the constructor before `find` runs. So the removed optional chain can never be reached, and the mutant behaves identically.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 176</strong> · src/ledger.ts:169 · ArrayDeclaration</p>
+<pre>moves: [],</pre>
+<p>Mutation: <code>[&quot;Stryker was here&quot;]</code></p>
+<p>`reading.moves` is unconditionally overwritten by `reading.moves = pairMoves(moveTransfers)` before `readLedger` returns, so the initial `[]` literal is never observable. The only way the mutated value could matter is if `applySwap` or another step read `reading.moves` during the loop, and nothing in the shown code does that. The mutant is therefore equivalent.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 177</strong> · src/ledger.ts:170 · ArrayDeclaration</p>
+<pre>lotsLeft: [],</pre>
+<p>Mutation: <code>[&quot;Stryker was here&quot;]</code></p>
+<p>The mutated line is the initial value of `reading.lotsLeft`, but `readLedger` unconditionally reassigns it (`reading.lotsLeft = book.remaining()`) before returning, and nothing reads `reading` in between. No code path can observe the initial array, so the change cannot alter any output.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 181</strong> · src/ledger.ts:173 · ArrayDeclaration</p>
+<pre>const opening = (input.opening ?? [])</pre>
+<p>Mutation: <code>[&quot;Stryker was here&quot;]</code></p>
+<p>The mutant only changes the fallback when input.opening is null or undefined. The fallback string has no wallet property, so l.wallet is undefined and group.has(undefined) is false, assuming provenWallets never returns undefined. The filter then drops it, and the sort and forEach do nothing, so no observable behaviour changes.</p></article></div>
+<details><summary><h2>Skipped (2)</h2></summary><div class="cards"><article class="card skipped"><span class="stamp">Skipped</span>
+<p><strong>Mutant 58</strong> · src/fx.ts:37 · EqualityOperator</p>
+<pre>if (row.date &lt;= date &amp;&amp; (!found || row.date &gt; found.date)) found = row;</pre>
+<p>Mutation: <code>row.date &gt;= found.date</code></p>
+<p>The mutant only changes behaviour when two rows share the same date, where the original keeps the first row and the mutant keeps the last. Published CBN rate tables have one rate per business day, so this input shouldn&#39;t occur, and the tie-break is unspecified. A test pinning it would protect an arbitrary choice rather than a real requirement.</p></article>
+<article class="card skipped"><span class="stamp">Skipped</span>
+<p><strong>Mutant 105</strong> · src/fx.ts:55 · EqualityOperator</p>
+<pre>rows.sort((a, b) =&gt; (a.date &lt; b.date ? -1 : 1));</pre>
+<p>Mutation: <code>a.date &lt;= b.date</code></p>
+<p>The mutant only changes the relative order of rows with identical dates. The original comparator is already inconsistent on ties (it returns 1 for both orderings), so the tie order is undefined rather than a contract. Duplicate dates in a rate table are presumably invalid input, and a test would only pin unspecified behaviour.</p></article></div></details>
+<footer>core</footer>
+</main>
+</body>
+</html>

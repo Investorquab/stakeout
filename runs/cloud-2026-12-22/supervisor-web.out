@@ -1,0 +1,11 @@
+2026-12-22T00:22:31Z mutator running npx stryker run
+[33m00:22:33 (1905) WARN ProjectReader[39m Glob pattern "!lib/**/*.test.ts" did not exclude any files.
+[32m00:22:33 (1905) INFO ProjectReader[39m Found 21 of 70 file(s) to be mutated.
+[32m00:22:33 (1905) INFO Instrumenter[39m Instrumented 21 source file(s) with 1928 mutant(s)
+[32m00:22:33 (1905) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m00:22:34 (1905) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:22:43 (1905) INFO DryRunExecutor[39m Initial test run succeeded. Ran 77 tests in 8 seconds (net 3497.085430000001 ms, overhead 5422.914569999999 ms).
+[33m00:22:43 (1905) WARN MutantTestPlanner[39m Detected 824 static mutants (43% of total) that are estimated to take 94% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)

@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll Call · night plug-live-2026-12-22</title>
+<style>
+:root{--ink:#111;--red:#D7263D;--green:#1A7F4B}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Inter Tight","Archivo",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0;font-size:2rem;text-transform:uppercase;letter-spacing:.04em}
+h2{margin:40px 0 12px;border-bottom:3px solid var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+summary h2{display:inline-block;cursor:pointer}
+pre{overflow-x:auto;border:1px solid var(--ink);padding:8px;margin:8px 0}
+.score{font-size:clamp(2.4rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 0}
+.facts{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:2px solid var(--ink);padding:14px;min-width:0;overflow-wrap:anywhere}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px double currentColor;padding:2px 10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.caught .stamp{color:var(--green)}
+.atlarge .stamp{color:var(--red)}
+.strip{display:flex;overflow-x:auto;list-style:none;margin:0;padding:8px 0}
+.strip li{flex:1 0 150px;border-top:4px solid var(--ink);padding:8px 12px 0 0;font-variant-numeric:tabular-nums;font-size:.85rem}
+.strip li.gap{border-top:4px dashed var(--ink);text-align:center;font-weight:700}
+time{display:block}
+footer{margin-top:40px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Roll Call · night plug-live-2026-12-22</h1>
+<p>Tests were kept for mutants in both cart.js and stock.js, and none remain uncaught.<br>The process crashed during the night, so this report may be incomplete.<br><small>written by the crew's model</small></p>
+<p class="score">54.9% → 100%</p>
+<p class="facts">Projected: 28 killed + 23 kept of 51 mutants.<br>
+Cost $0.2152 · crashes 1 · resumes 1</p>
+<h2>The night</h2>
+<ol class="strip"><li><time>2026-12-22 14:47:39Z</time>started</li><li class="gap"><time>crashed, last seen 2026-12-22 14:48:37Z</time>picked up at mutant 5<time>2026-12-22 14:48:48Z</time></li><li><time>2026-12-22 14:58:15Z</time>finished</li></ol>
+<h2>Caught (23)</h2><div class="cards"><article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 3</strong> · src/cart.js:9 · ArithmeticOperator</p>
+<pre>sum += item.price * item.qty;</pre>
+<p>Mutation: <code>item.price / item.qty</code></p>
+<p>Test: <code>test/subtotal-quantity.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -7,5 +7,5 @@
+   let sum = 0;
+   for (const item of items) {
+-    sum += item.price * item.qty;
++    sum += item.price / item.qty;
+   }
+   return sum;</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { subtotal } from &quot;../src/cart.js&quot;;
+
+describe(&quot;subtotal quantities&quot;, () =&gt; {
+  it(&quot;multiplies price by qty for a single item with qty &gt; 1&quot;, () =&gt; {
+    expect(subtotal([{ sku: &quot;x&quot;, price: 5, qty: 3 }])).toBe(15);
+  });
+
+  it(&quot;sums price * qty across items with differing prices and quantities&quot;, () =&gt; {
+    const cart = [
+      { sku: &quot;a&quot;, price: 5, qty: 3 },
+      { sku: &quot;b&quot;, price: 120, qty: 3 },
+      { sku: &quot;c&quot;, price: 250, qty: 2 },
+    ];
+    expect(subtotal(cart)).toBe(15 + 360 + 500);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 1</strong> · src/cart.js:8 · BlockStatement</p>
+<pre>for (const item of items) {</pre>
+<p>Mutation: <code>{}</code></p>
+<p>Test: <code>test/subtotal-loop.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -6,7 +6,5 @@
+ export function subtotal(items) {
+   let sum = 0;
+-  for (const item of items) {
+-    sum += item.price * item.qty;
+-  }
++  for (const item of items) {}
+   return sum;
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { subtotal } from &quot;../src/cart.js&quot;;
+
+describe(&quot;subtotal loop body&quot;, () =&gt; {
+  it(&quot;sums price times qty across every item&quot;, () =&gt; {
+    expect(
+      subtotal([
+        { price: 2, qty: 3 },
+        { price: 5, qty: 1 },
+      ]),
+    ).toBe(11);
+  });
+
+  it(&quot;gives a nonzero value for a non-empty cart&quot;, () =&gt; {
+    expect(subtotal([{ price: 120, qty: 3 }])).not.toBe(0);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 5</strong> · src/cart.js:15 · ConditionalExpression</p>
+<pre>if (total &lt; FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>true</code></p>
+<p>Test: <code>test/cart-shipping-boundary.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -13,5 +13,5 @@
+ 
+ export function shipping(total) {
+-  if (total &lt; FREE_SHIPPING_FROM) {
++  if (true) {
+     return SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import {
+  FREE_SHIPPING_FROM,
+  SHIPPING_FEE,
+  shipping,
+} from &quot;../src/cart.js&quot;;
+
+describe(&quot;shipping threshold&quot;, () =&gt; {
+  it(&quot;charges SHIPPING_FEE just below FREE_SHIPPING_FROM&quot;, () =&gt; {
+    expect(shipping(FREE_SHIPPING_FROM - 1)).toBe(SHIPPING_FEE);
+  });
+
+  it(&quot;is free exactly at FREE_SHIPPING_FROM&quot;, () =&gt; {
+    expect(shipping(FREE_SHIPPING_FROM)).toBe(0);
+  });
+
+  it(&quot;is free well above FREE_SHIPPING_FROM&quot;, () =&gt; {
+    expect(shipping(FREE_SHIPPING_FROM + 1000)).toBe(0);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 7</strong> · src/cart.js:15 · EqualityOperator</p>
+<pre>if (total &lt; FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>total &lt;= FREE_SHIPPING_FROM</code></p>
+<p>Test: <code>test/shipping-boundary.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -13,5 +13,5 @@
+ 
+ export function shipping(total) {
+-  if (total &lt; FREE_SHIPPING_FROM) {
++  if (total &lt;= FREE_SHIPPING_FROM) {
+     return SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, shipping } from &quot;../src/cart.js&quot;;
+
+describe(&quot;shipping threshold boundary&quot;, () =&gt; {
+  it(&quot;grants free shipping exactly at the threshold (inclusive)&quot;, () =&gt; {
+    expect(shipping(FREE_SHIPPING_FROM)).toBe(0);
+  });
+
+  it(&quot;still charges the fee one cent below the threshold&quot;, () =&gt; {
+    expect(shipping(FREE_SHIPPING_FROM - 1)).toBe(SHIPPING_FEE);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 18</strong> · src/cart.js:25 · ConditionalExpression</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/cart-freeship.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (false) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, applyDiscount } from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP discount&quot;, () =&gt; {
+  it(&quot;removes the shipping fee at or above the threshold&quot;, () =&gt; {
+    expect(applyDiscount(6000, &quot;FREESHIP&quot;)).toBe(6000 - SHIPPING_FEE);
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - SHIPPING_FEE,
+    );
+  });
+
+  it(&quot;leaves the total unchanged below the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM - 1, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - 1,
+    );
+  });
+
+  it(&quot;leaves the total unchanged for a different code&quot;, () =&gt; {
+    expect(applyDiscount(6000, &quot;NOPE&quot;)).toBe(6000);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 19</strong> · src/cart.js:25 · LogicalOperator</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>code === &quot;FREESHIP&quot; || total &gt;= FREE_SHIPPING_FROM</code></p>
+<p>Test: <code>test/freeshipping.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (code === &quot;FREESHIP&quot; || total &gt;= FREE_SHIPPING_FROM) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import {
+  FREE_SHIPPING_FROM,
+  SHIPPING_FEE,
+  applyDiscount,
+} from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP discount&quot;, () =&gt; {
+  it(&quot;takes the shipping fee off when the total reaches the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - SHIPPING_FEE,
+    );
+  });
+
+  it(&quot;leaves the total unchanged just below the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM - 1, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - 1,
+    );
+  });
+
+  it(&quot;leaves the total unchanged for an unknown code at the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;NOTACODE&quot;)).toBe(
+      FREE_SHIPPING_FROM,
+    );
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 20</strong> · src/cart.js:25 · ConditionalExpression</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>true</code></p>
+<p>Test: <code>test/cart-freeship-code.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (true &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, applyDiscount } from &quot;../src/cart.js&quot;;
+
+describe(&quot;applyDiscount free shipping code&quot;, () =&gt; {
+  it(&quot;does not waive shipping for other codes at the free-shipping threshold&quot;, () =&gt; {
+    const total = FREE_SHIPPING_FROM;
+    expect(applyDiscount(total, &quot;OTHER&quot;)).toBe(total);
+    expect(applyDiscount(total, &quot;&quot;)).toBe(total);
+    expect(applyDiscount(total, undefined)).toBe(total);
+  });
+
+  it(&quot;waives shipping for FREESHIP at the same threshold total&quot;, () =&gt; {
+    const total = FREE_SHIPPING_FROM;
+    expect(applyDiscount(total, &quot;FREESHIP&quot;)).toBe(total - SHIPPING_FEE);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 21</strong> · src/cart.js:25 · EqualityOperator</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>code !== &quot;FREESHIP&quot;</code></p>
+<p>Test: <code>test/cart-freeship.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (code !== &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { applyDiscount, FREE_SHIPPING_FROM, SHIPPING_FEE } from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP discount&quot;, () =&gt; {
+  it(&quot;leaves the total unchanged for unknown codes at or above the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;BOGUS&quot;)).toBe(FREE_SHIPPING_FROM);
+    expect(applyDiscount(FREE_SHIPPING_FROM + 1000, &quot;BOGUS&quot;)).toBe(FREE_SHIPPING_FROM + 1000);
+    expect(applyDiscount(FREE_SHIPPING_FROM + 1000, undefined)).toBe(FREE_SHIPPING_FROM + 1000);
+  });
+
+  it(&quot;takes the shipping fee off FREESHIP at or above the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;FREESHIP&quot;)).toBe(FREE_SHIPPING_FROM - SHIPPING_FEE);
+    expect(applyDiscount(6000, &quot;FREESHIP&quot;)).toBe(6000 - SHIPPING_FEE);
+  });
+
+  it(&quot;leaves the total unchanged for FREESHIP below the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM - 1, &quot;FREESHIP&quot;)).toBe(FREE_SHIPPING_FROM - 1);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 22</strong> · src/cart.js:25 · StringLiteral</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>&quot;&quot;</code></p>
+<p>Test: <code>test/freeship.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (code === &quot;&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { applyDiscount, FREE_SHIPPING_FROM, SHIPPING_FEE } from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP discount&quot;, () =&gt; {
+  it(&quot;removes the shipping fee at and above the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - SHIPPING_FEE,
+    );
+    expect(applyDiscount(9000, &quot;FREESHIP&quot;)).toBe(9000 - SHIPPING_FEE);
+  });
+
+  it(&quot;leaves the total unchanged below the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM - 1, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - 1,
+    );
+  });
+
+  it(&quot;does not apply the FREESHIP fee waiver to an empty code&quot;, () =&gt; {
+    expect(applyDiscount(9000, &quot;&quot;)).toBe(9000);
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;&quot;)).toBe(FREE_SHIPPING_FROM);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 23</strong> · src/cart.js:25 · ConditionalExpression</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>true</code></p>
+<p>Test: <code>test/freeship-boundary.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (code === &quot;FREESHIP&quot; &amp;&amp; true) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, applyDiscount } from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP discount boundary&quot;, () =&gt; {
+  it(&quot;leaves the total unchanged just below FREE_SHIPPING_FROM&quot;, () =&gt; {
+    const total = FREE_SHIPPING_FROM - 1;
+    expect(applyDiscount(total, &quot;FREESHIP&quot;)).toBe(total);
+  });
+
+  it(&quot;removes the shipping fee at exactly FREE_SHIPPING_FROM&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;FREESHIP&quot;)).toBe(
+      FREE_SHIPPING_FROM - SHIPPING_FEE,
+    );
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 25</strong> · src/cart.js:25 · EqualityOperator</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>total &lt; FREE_SHIPPING_FROM</code></p>
+<p>Test: <code>test/freeship-boundary.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (code === &quot;FREESHIP&quot; &amp;&amp; total &lt; FREE_SHIPPING_FROM) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import {
+  applyDiscount,
+  FREE_SHIPPING_FROM,
+  SHIPPING_FEE,
+} from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP boundary&quot;, () =&gt; {
+  it(&quot;leaves the total unchanged just below FREE_SHIPPING_FROM&quot;, () =&gt; {
+    const total = FREE_SHIPPING_FROM - 1;
+    expect(applyDiscount(total, &quot;FREESHIP&quot;)).toBe(total);
+  });
+
+  it(&quot;removes the shipping fee exactly at FREE_SHIPPING_FROM&quot;, () =&gt; {
+    const total = FREE_SHIPPING_FROM;
+    expect(applyDiscount(total, &quot;FREESHIP&quot;)).toBe(total - SHIPPING_FEE);
+  });
+
+  it(&quot;removes the shipping fee above FREE_SHIPPING_FROM&quot;, () =&gt; {
+    const total = FREE_SHIPPING_FROM + 1000;
+    expect(applyDiscount(total, &quot;FREESHIP&quot;)).toBe(total - SHIPPING_FEE);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 24</strong> · src/cart.js:25 · EqualityOperator</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>total &gt; FREE_SHIPPING_FROM</code></p>
+<p>Test: <code>test/cart-freeship-threshold.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,5 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
++  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt; FREE_SHIPPING_FROM) {
+     return total - SHIPPING_FEE;
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { FREE_SHIPPING_FROM, SHIPPING_FEE, applyDiscount } from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP threshold&quot;, () =&gt; {
+  it(&quot;applies the discount at exactly the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM, &quot;FREESHIP&quot;)).toBe(FREE_SHIPPING_FROM - SHIPPING_FEE);
+  });
+
+  it(&quot;leaves the total unchanged just below the threshold&quot;, () =&gt; {
+    expect(applyDiscount(FREE_SHIPPING_FROM - 1, &quot;FREESHIP&quot;)).toBe(FREE_SHIPPING_FROM - 1);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 26</strong> · src/cart.js:25 · BlockStatement</p>
+<pre>if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {</pre>
+<p>Mutation: <code>{}</code></p>
+<p>Test: <code>test/freeship.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -23,7 +23,5 @@
+     return Math.round(total * 0.9);
+   }
+-  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
+-    return total - SHIPPING_FEE;
+-  }
++  if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {}
+   return total;
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { applyDiscount } from &quot;../src/cart.js&quot;;
+
+// SHIPPING_FEE = 500, FREE_SHIPPING_FROM = 5000 (see src/cart.js).
+
+describe(&quot;FREESHIP discount&quot;, () =&gt; {
+  it(&quot;subtracts the shipping fee at the free-shipping threshold&quot;, () =&gt; {
+    expect(applyDiscount(5000, &quot;FREESHIP&quot;)).toBe(4500);
+  });
+
+  it(&quot;subtracts the shipping fee above the threshold&quot;, () =&gt; {
+    expect(applyDiscount(6000, &quot;FREESHIP&quot;)).toBe(5500);
+  });
+
+  it(&quot;leaves a total below the threshold unchanged&quot;, () =&gt; {
+    expect(applyDiscount(4999, &quot;FREESHIP&quot;)).toBe(4999);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 27</strong> · src/cart.js:26 · ArithmeticOperator</p>
+<pre>return total - SHIPPING_FEE;</pre>
+<p>Mutation: <code>total + SHIPPING_FEE</code></p>
+<p>Test: <code>test/cart-freeship.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -24,5 +24,5 @@
+   }
+   if (code === &quot;FREESHIP&quot; &amp;&amp; total &gt;= FREE_SHIPPING_FROM) {
+-    return total - SHIPPING_FEE;
++    return total + SHIPPING_FEE;
+   }
+   return total;</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { applyDiscount } from &quot;../src/cart.js&quot;;
+
+describe(&quot;FREESHIP discount&quot;, () =&gt; {
+  it(&quot;subtracts the shipping fee at the free-shipping threshold&quot;, () =&gt; {
+    // threshold is 5000, shipping fee is 500
+    expect(applyDiscount(5000, &quot;FREESHIP&quot;)).toBe(4500);
+  });
+
+  it(&quot;subtracts the shipping fee above the threshold&quot;, () =&gt; {
+    expect(applyDiscount(7000, &quot;FREESHIP&quot;)).toBe(6500);
+  });
+
+  it(&quot;returns a total just below the threshold unchanged&quot;, () =&gt; {
+    expect(applyDiscount(4999, &quot;FREESHIP&quot;)).toBe(4999);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 29</strong> · src/cart.js:33 · ArithmeticOperator</p>
+<pre>return applyDiscount(sum + shipping(sum), code);</pre>
+<p>Mutation: <code>sum - shipping(sum)</code></p>
+<p>Test: <code>test/cart-total.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/cart.js
++++ b/src/cart.js
+@@ -31,4 +31,4 @@
+ export function total(items, code) {
+   const sum = subtotal(items);
+-  return applyDiscount(sum + shipping(sum), code);
++  return applyDiscount(sum - shipping(sum), code);
+ }</pre><pre>import { describe, expect, it } from &#39;vitest&#39;;
+import { SHIPPING_FEE, shipping, subtotal, total } from &#39;../src/cart.js&#39;;
+
+// subtotal 860 is below FREE_SHIPPING_FROM (5000), so shipping is SHIPPING_FEE.
+const belowThreshold = [
+  { sku: &#39;apple&#39;, price: 120, qty: 3 },
+  { sku: &#39;pear&#39;, price: 250, qty: 2 },
+];
+
+// subtotal 5000 is at FREE_SHIPPING_FROM, so shipping is 0.
+const freeShipping = [{ sku: &#39;desk&#39;, price: 2500, qty: 2 }];
+
+describe(&#39;cart total&#39;, () =&gt; {
+  it(&#39;adds the exact shipping fee below the free-shipping threshold&#39;, () =&gt; {
+    const sum = subtotal(belowThreshold);
+    expect(sum).toBe(860);
+    expect(shipping(sum)).toBe(SHIPPING_FEE);
+    expect(total(belowThreshold, undefined)).toBe(sum + SHIPPING_FEE);
+    expect(total(belowThreshold, undefined)).toBe(1360);
+  });
+
+  it(&#39;applies a discount code on top of subtotal plus shipping&#39;, () =&gt; {
+    expect(total(belowThreshold, &#39;SAVE10&#39;)).toBe(Math.round(1360 * 0.9));
+    expect(total(belowThreshold, &#39;SAVE10&#39;)).toBe(1224);
+  });
+
+  it(&#39;charges no shipping at the free-shipping threshold&#39;, () =&gt; {
+    const sum = subtotal(freeShipping);
+    expect(sum).toBe(5000);
+    expect(shipping(sum)).toBe(0);
+    expect(total(freeShipping, undefined)).toBe(5000);
+  });
+
+  it(&#39;applies FREESHIP discount at the free-shipping threshold&#39;, () =&gt; {
+    expect(total(freeShipping, &#39;FREESHIP&#39;)).toBe(5000 - SHIPPING_FEE);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 31</strong> · src/stock.js:5 · BlockStatement</p>
+<pre>for (const item of items) {</pre>
+<p>Mutation: <code>{}</code></p>
+<p>Test: <code>test/canfulfil-shortfall.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -3,10 +3,5 @@
+ 
+ export function canFulfil(stock, items) {
+-  for (const item of items) {
+-    const onHand = stock[item.sku] ?? 0;
+-    if (onHand &lt; item.qty) {
+-      return false;
+-    }
+-  }
++  for (const item of items) {}
+   return true;
+ }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { canFulfil } from &quot;../src/stock.js&quot;;
+
+describe(&quot;canFulfil shortfall&quot;, () =&gt; {
+  it(&quot;returns false when stock on hand is below the requested qty&quot;, () =&gt; {
+    const stock = { A: 1 };
+    expect(canFulfil(stock, [{ sku: &quot;A&quot;, qty: 2 }])).toBe(false);
+  });
+
+  it(&quot;returns false when a SKU is missing from stock and qty &gt; 0&quot;, () =&gt; {
+    const stock = { A: 5 };
+    expect(canFulfil(stock, [{ sku: &quot;B&quot;, qty: 1 }])).toBe(false);
+  });
+
+  it(&quot;returns false if any one item in the order is short&quot;, () =&gt; {
+    const stock = { A: 5, B: 0 };
+    expect(
+      canFulfil(stock, [
+        { sku: &quot;A&quot;, qty: 1 },
+        { sku: &quot;B&quot;, qty: 1 },
+      ]),
+    ).toBe(false);
+  });
+
+  it(&quot;returns true when stock exactly covers the requested qty&quot;, () =&gt; {
+    const stock = { A: 2 };
+    expect(canFulfil(stock, [{ sku: &quot;A&quot;, qty: 2 }])).toBe(true);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 34</strong> · src/stock.js:7 · ConditionalExpression</p>
+<pre>if (onHand &lt; item.qty) {</pre>
+<p>Mutation: <code>false</code></p>
+<p>Test: <code>test/stock-shortfall.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -5,5 +5,5 @@
+   for (const item of items) {
+     const onHand = stock[item.sku] ?? 0;
+-    if (onHand &lt; item.qty) {
++    if (false) {
+       return false;
+     }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { canFulfil } from &quot;../src/stock.js&quot;;
+
+describe(&quot;canFulfil shortfall&quot;, () =&gt; {
+  it(&quot;returns false when stock on hand is lower than the requested qty&quot;, () =&gt; {
+    expect(canFulfil({ A: 1 }, [{ sku: &quot;A&quot;, qty: 2 }])).toBe(false);
+  });
+
+  it(&quot;returns false when an unknown sku is requested&quot;, () =&gt; {
+    expect(canFulfil({ A: 1 }, [{ sku: &quot;B&quot;, qty: 1 }])).toBe(false);
+  });
+
+  it(&quot;returns false when one item is short even though the others are covered&quot;, () =&gt; {
+    const stock = { A: 5, B: 1 };
+    const items = [
+      { sku: &quot;A&quot;, qty: 1 },
+      { sku: &quot;B&quot;, qty: 3 },
+      { sku: &quot;A&quot;, qty: 1 },
+    ];
+    expect(canFulfil(stock, items)).toBe(false);
+  });
+
+  it(&quot;returns true when every item is covered&quot;, () =&gt; {
+    const stock = { A: 5, B: 3 };
+    const items = [
+      { sku: &quot;A&quot;, qty: 2 },
+      { sku: &quot;B&quot;, qty: 3 },
+    ];
+    expect(canFulfil(stock, items)).toBe(true);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 35</strong> · src/stock.js:7 · EqualityOperator</p>
+<pre>if (onHand &lt; item.qty) {</pre>
+<p>Mutation: <code>onHand &lt;= item.qty</code></p>
+<p>Test: <code>test/stock-boundary.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -5,5 +5,5 @@
+   for (const item of items) {
+     const onHand = stock[item.sku] ?? 0;
+-    if (onHand &lt; item.qty) {
++    if (onHand &lt;= item.qty) {
+       return false;
+     }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { canFulfil } from &quot;../src/stock.js&quot;;
+
+describe(&quot;canFulfil boundary&quot;, () =&gt; {
+  it(&quot;fulfils an order whose qty exactly equals stock on hand&quot;, () =&gt; {
+    expect(canFulfil({ A: 2 }, [{ sku: &quot;A&quot;, qty: 2 }])).toBe(true);
+  });
+
+  it(&quot;rejects an order one above stock on hand&quot;, () =&gt; {
+    expect(canFulfil({ A: 2 }, [{ sku: &quot;A&quot;, qty: 3 }])).toBe(false);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 38</strong> · src/stock.js:8 · BooleanLiteral</p>
+<pre>return false;</pre>
+<p>Mutation: <code>true</code></p>
+<p>Test: <code>test/stock-shortfall.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -6,5 +6,5 @@
+     const onHand = stock[item.sku] ?? 0;
+     if (onHand &lt; item.qty) {
+-      return false;
++      return true;
+     }
+   }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { canFulfil } from &quot;../src/stock.js&quot;;
+
+describe(&quot;canFulfil shortfalls&quot;, () =&gt; {
+  it(&quot;returns false when one item&#39;s qty exceeds stock on hand&quot;, () =&gt; {
+    const stock = { apple: 5, pear: 1 };
+    expect(
+      canFulfil(stock, [
+        { sku: &quot;apple&quot;, qty: 2 },
+        { sku: &quot;pear&quot;, qty: 3 },
+      ]),
+    ).toBe(false);
+  });
+
+  it(&quot;returns false when the sku is missing from stock&quot;, () =&gt; {
+    expect(canFulfil({ apple: 5 }, [{ sku: &quot;kiwi&quot;, qty: 1 }])).toBe(false);
+  });
+
+  it(&quot;returns true when every item is fully stocked&quot;, () =&gt; {
+    const stock = { apple: 5, pear: 1 };
+    expect(
+      canFulfil(stock, [
+        { sku: &quot;apple&quot;, qty: 5 },
+        { sku: &quot;pear&quot;, qty: 1 },
+      ]),
+    ).toBe(true);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 37</strong> · src/stock.js:7 · BlockStatement</p>
+<pre>if (onHand &lt; item.qty) {</pre>
+<p>Mutation: <code>{}</code></p>
+<p>Test: <code>test/stock-fulfil.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -5,7 +5,5 @@
+   for (const item of items) {
+     const onHand = stock[item.sku] ?? 0;
+-    if (onHand &lt; item.qty) {
+-      return false;
+-    }
++    if (onHand &lt; item.qty) {}
+   }
+   return true;</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { canFulfil } from &quot;../src/stock.js&quot;;
+
+describe(&quot;canFulfil shortfalls&quot;, () =&gt; {
+  it(&quot;returns false when on-hand stock is lower than the requested qty&quot;, () =&gt; {
+    expect(canFulfil({ A: 1 }, [{ sku: &quot;A&quot;, qty: 2 }])).toBe(false);
+  });
+
+  it(&quot;returns false when one item in a multi-item order is short&quot;, () =&gt; {
+    expect(
+      canFulfil({ A: 5, B: 1 }, [
+        { sku: &quot;A&quot;, qty: 2 },
+        { sku: &quot;B&quot;, qty: 3 },
+      ]),
+    ).toBe(false);
+  });
+
+  it(&quot;returns false when a missing SKU (treated as 0) is requested&quot;, () =&gt; {
+    expect(canFulfil({ A: 5 }, [{ sku: &quot;Z&quot;, qty: 1 }])).toBe(false);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 46</strong> · src/stock.js:18 · EqualityOperator</p>
+<pre>if (onHand &lt; item.qty) {</pre>
+<p>Mutation: <code>onHand &lt;= item.qty</code></p>
+<p>Test: <code>test/reserve-exact.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -16,5 +16,5 @@
+   for (const item of items) {
+     const onHand = next[item.sku] ?? 0;
+-    if (onHand &lt; item.qty) {
++    if (onHand &lt;= item.qty) {
+       throw new Error(`not enough stock for ${item.sku}: have ${onHand}, need ${item.qty}`);
+     }</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { reserve } from &quot;../src/stock.js&quot;;
+
+describe(&quot;reserve at exact on-hand quantity&quot;, () =&gt; {
+  it(&quot;allows reserving exactly the on-hand quantity and leaves zero&quot;, () =&gt; {
+    expect(() =&gt; reserve({ A: 3 }, [{ sku: &quot;A&quot;, qty: 3 }])).not.toThrow();
+    expect(reserve({ A: 3 }, [{ sku: &quot;A&quot;, qty: 3 }])).toEqual({ A: 0 });
+  });
+
+  it(&quot;still throws when asking one above the on-hand quantity&quot;, () =&gt; {
+    expect(() =&gt; reserve({ A: 3 }, [{ sku: &quot;A&quot;, qty: 4 }])).toThrow(
+      &quot;not enough stock for A: have 3, need 4&quot;,
+    );
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 49</strong> · src/stock.js:19 · StringLiteral</p>
+<pre>throw new Error(`not enough stock for ${item.sku}: have ${onHand}, need ${item.qty}`);</pre>
+<p>Mutation: <code>``</code></p>
+<p>Test: <code>test/stock-shortfall-message.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -17,5 +17,5 @@
+     const onHand = next[item.sku] ?? 0;
+     if (onHand &lt; item.qty) {
+-      throw new Error(`not enough stock for ${item.sku}: have ${onHand}, need ${item.qty}`);
++      throw new Error(``);
+     }
+     next[item.sku] = onHand - item.qty;</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { reserve } from &quot;../src/stock.js&quot;;
+
+describe(&quot;stock shortfall message&quot;, () =&gt; {
+  it(&quot;names the sku and both quantities when stock is short&quot;, () =&gt; {
+    expect(() =&gt; reserve({ A: 1 }, [{ sku: &quot;A&quot;, qty: 3 }])).toThrow(
+      &quot;not enough stock for A: have 1, need 3&quot;,
+    );
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 50</strong> · src/stock.js:21 · ArithmeticOperator</p>
+<pre>next[item.sku] = onHand - item.qty;</pre>
+<p>Mutation: <code>onHand + item.qty</code></p>
+<p>Test: <code>test/stock-reserve.test.js</code></p><details><summary>Diff and test</summary><pre>--- a/src/stock.js
++++ b/src/stock.js
+@@ -19,5 +19,5 @@
+       throw new Error(`not enough stock for ${item.sku}: have ${onHand}, need ${item.qty}`);
+     }
+-    next[item.sku] = onHand - item.qty;
++    next[item.sku] = onHand + item.qty;
+   }
+   return next;</pre><pre>import { describe, expect, it } from &quot;vitest&quot;;
+import { reserve } from &quot;../src/stock.js&quot;;
+
+describe(&quot;reserve remaining counts&quot;, () =&gt; {
+  it(&quot;subtracts the reserved quantity from the on-hand count&quot;, () =&gt; {
+    const result = reserve({ A: 10 }, [{ sku: &quot;A&quot;, qty: 3 }]);
+    expect(result).toEqual({ A: 7 });
+    expect(result.A).toBe(7);
+  });
+
+  it(&quot;subtracts each line when the same sku appears several times&quot;, () =&gt; {
+    const result = reserve({ A: 10, B: 4 }, [
+      { sku: &quot;A&quot;, qty: 3 },
+      { sku: &quot;B&quot;, qty: 1 },
+      { sku: &quot;A&quot;, qty: 2 },
+    ]);
+    expect(result).toEqual({ A: 5, B: 3 });
+  });
+
+  it(&quot;leaves the input stock object unmutated&quot;, () =&gt; {
+    const stock = { A: 10, B: 4 };
+    const result = reserve(stock, [{ sku: &quot;A&quot;, qty: 3 }]);
+    expect(result).not.toBe(stock);
+    expect(stock).toEqual({ A: 10, B: 4 });
+  });
+
+  it(&quot;still throws when a shortfall occurs on a repeated sku&quot;, () =&gt; {
+    expect(() =&gt;
+      reserve({ A: 4 }, [
+        { sku: &quot;A&quot;, qty: 3 },
+        { sku: &quot;A&quot;, qty: 2 },
+      ]),
+    ).toThrow(/not enough stock for A/);
+  });
+});
+</pre></details></article></div>
+<h2>At large (0)</h2><p>None.</p>
+<h2>Harmless (0)</h2><p>None.</p>
+<details><summary><h2>Skipped (0)</h2></summary><p>None.</p></details>
+<footer>sample</footer>
+</main>
+</body>
+</html>

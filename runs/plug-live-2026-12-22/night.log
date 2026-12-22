@@ -1,0 +1,122 @@
+2026-12-22T14:47:32Z mutator running npx stryker run
+2026-12-22T14:47:39Z night plug-live-2026-12-22 started: 23 survivors
+2026-12-22T14:47:43Z mutant 3 cart.js:9 ArithmeticOperator  triage=write
+2026-12-22T14:47:43Z mutant 3 cart.js:9 ArithmeticOperator  writer attempt 1 started
+2026-12-22T14:48:04Z mutant 3 cart.js:9 ArithmeticOperator  writer attempt 1 wrote test/subtotal-quantity.test.js (21.3s)
+2026-12-22T14:48:09Z mutant 3 cart.js:9 ArithmeticOperator  referee=kept (4.6s)
+2026-12-22T14:48:09Z mutant 3 judged: kept
+2026-12-22T14:48:11Z mutant 1 cart.js:8 BlockStatement  triage=write
+2026-12-22T14:48:11Z mutant 1 cart.js:8 BlockStatement  writer attempt 1 started
+2026-12-22T14:48:32Z mutant 1 cart.js:8 BlockStatement  writer attempt 1 wrote test/subtotal-loop.test.js (20.5s)
+2026-12-22T14:48:37Z mutant 1 cart.js:8 BlockStatement  referee=kept (4.8s)
+2026-12-22T14:48:37Z mutant 1 judged: kept
+2026-12-22T14:48:39Z mutant 5 cart.js:15 ConditionalExpression  triage=write
+2026-12-22T14:48:39Z mutant 5 cart.js:15 ConditionalExpression  writer attempt 1 started
+2026-12-22T14:48:48Z resumed: 2 of 23 done, mutant 5 was in flight
+2026-12-22T14:48:48Z mutant 5 cart.js:15 ConditionalExpression  writer attempt 1 started
+2026-12-22T14:48:57Z mutant 5 cart.js:15 ConditionalExpression  writer attempt 1 wrote test/cart-shipping-boundary.test.js (9.3s)
+2026-12-22T14:49:02Z mutant 5 cart.js:15 ConditionalExpression  referee=kept (4.6s)
+2026-12-22T14:49:02Z mutant 5 cart.js:15 ConditionalExpression  resumed from its checkpoint
+2026-12-22T14:49:02Z mutant 5 judged: kept
+2026-12-22T14:49:04Z mutant 7 cart.js:15 EqualityOperator  triage=write
+2026-12-22T14:49:04Z mutant 7 cart.js:15 EqualityOperator  writer attempt 1 started
+2026-12-22T14:49:14Z mutant 7 cart.js:15 EqualityOperator  writer attempt 1 wrote test/shipping-boundary.test.js (9.6s)
+2026-12-22T14:49:19Z mutant 7 cart.js:15 EqualityOperator  referee=kept (4.9s)
+2026-12-22T14:49:19Z mutant 7 judged: kept
+2026-12-22T14:49:21Z mutant 18 cart.js:25 ConditionalExpression  triage=write
+2026-12-22T14:49:21Z mutant 18 cart.js:25 ConditionalExpression  writer attempt 1 started
+2026-12-22T14:49:36Z mutant 18 cart.js:25 ConditionalExpression  writer attempt 1 wrote test/cart-freeship.test.js (14.7s)
+2026-12-22T14:49:41Z mutant 18 cart.js:25 ConditionalExpression  referee=kept (5.0s)
+2026-12-22T14:49:41Z mutant 18 judged: kept
+2026-12-22T14:49:45Z mutant 19 cart.js:25 LogicalOperator  triage=write
+2026-12-22T14:49:45Z mutant 19 cart.js:25 LogicalOperator  writer attempt 1 started
+2026-12-22T14:50:15Z mutant 19 cart.js:25 LogicalOperator  writer attempt 1 wrote test/freeshipping.test.js (29.5s)
+2026-12-22T14:50:19Z mutant 19 cart.js:25 LogicalOperator  referee=kept (4.6s)
+2026-12-22T14:50:19Z mutant 19 judged: kept
+2026-12-22T14:50:24Z mutant 20 cart.js:25 ConditionalExpression  triage=write
+2026-12-22T14:50:24Z mutant 20 cart.js:25 ConditionalExpression  writer attempt 1 started
+2026-12-22T14:50:45Z mutant 20 cart.js:25 ConditionalExpression  writer attempt 1 wrote test/cart-freeship-code.test.js (20.9s)
+2026-12-22T14:50:50Z mutant 20 cart.js:25 ConditionalExpression  referee=kept (5.2s)
+2026-12-22T14:50:50Z mutant 20 judged: kept
+2026-12-22T14:50:53Z mutant 21 cart.js:25 EqualityOperator  triage=write
+2026-12-22T14:50:53Z mutant 21 cart.js:25 EqualityOperator  writer attempt 1 started
+2026-12-22T14:51:09Z mutant 21 cart.js:25 EqualityOperator  writer attempt 1 wrote test/cart-freeship.test.js (16.2s)
+2026-12-22T14:51:14Z mutant 21 cart.js:25 EqualityOperator  referee=kept (5.3s)
+2026-12-22T14:51:14Z mutant 21 judged: kept
+2026-12-22T14:51:17Z mutant 22 cart.js:25 StringLiteral  triage=write
+2026-12-22T14:51:17Z mutant 22 cart.js:25 StringLiteral  writer attempt 1 started
+2026-12-22T14:51:35Z mutant 22 cart.js:25 StringLiteral  writer attempt 1 wrote test/freeship.test.js (17.6s)
+2026-12-22T14:51:40Z mutant 22 cart.js:25 StringLiteral  referee=kept (5.0s)
+2026-12-22T14:51:40Z mutant 22 judged: kept
+2026-12-22T14:51:42Z mutant 23 cart.js:25 ConditionalExpression  triage=write
+2026-12-22T14:51:42Z mutant 23 cart.js:25 ConditionalExpression  writer attempt 1 started
+2026-12-22T14:51:56Z mutant 23 cart.js:25 ConditionalExpression  writer attempt 1 wrote test/freeship-boundary.test.js (14.1s)
+2026-12-22T14:52:01Z mutant 23 cart.js:25 ConditionalExpression  referee=kept (5.1s)
+2026-12-22T14:52:01Z mutant 23 judged: kept
+2026-12-22T14:52:04Z mutant 25 cart.js:25 EqualityOperator  triage=write
+2026-12-22T14:52:04Z mutant 25 cart.js:25 EqualityOperator  writer attempt 1 started
+2026-12-22T14:52:32Z mutant 25 cart.js:25 EqualityOperator  writer attempt 1 wrote test/freeship-boundary.test.js (28.0s)
+2026-12-22T14:52:37Z mutant 25 cart.js:25 EqualityOperator  referee=kept (4.9s)
+2026-12-22T14:52:37Z mutant 25 judged: kept
+2026-12-22T14:52:39Z mutant 24 cart.js:25 EqualityOperator  triage=write
+2026-12-22T14:52:39Z mutant 24 cart.js:25 EqualityOperator  writer attempt 1 started
+2026-12-22T14:52:54Z mutant 24 cart.js:25 EqualityOperator  writer attempt 1 wrote test/cart-freeship-threshold.test.js (14.8s)
+2026-12-22T14:52:59Z mutant 24 cart.js:25 EqualityOperator  referee=kept (5.1s)
+2026-12-22T14:52:59Z mutant 24 judged: kept
+2026-12-22T14:53:02Z mutant 26 cart.js:25 BlockStatement  triage=write
+2026-12-22T14:53:02Z mutant 26 cart.js:25 BlockStatement  writer attempt 1 started
+2026-12-22T14:53:28Z mutant 26 cart.js:25 BlockStatement  writer attempt 1 wrote test/freeship.test.js (25.9s)
+2026-12-22T14:53:32Z mutant 26 cart.js:25 BlockStatement  referee=kept (4.7s)
+2026-12-22T14:53:32Z mutant 26 judged: kept
+2026-12-22T14:53:36Z mutant 27 cart.js:26 ArithmeticOperator  triage=write
+2026-12-22T14:53:36Z mutant 27 cart.js:26 ArithmeticOperator  writer attempt 1 started
+2026-12-22T14:53:49Z mutant 27 cart.js:26 ArithmeticOperator  writer attempt 1 wrote test/cart-freeship.test.js (12.0s)
+2026-12-22T14:53:53Z mutant 27 cart.js:26 ArithmeticOperator  referee=kept (4.7s)
+2026-12-22T14:53:53Z mutant 27 judged: kept
+2026-12-22T14:53:56Z mutant 29 cart.js:33 ArithmeticOperator  triage=write
+2026-12-22T14:53:56Z mutant 29 cart.js:33 ArithmeticOperator  writer attempt 1 started
+2026-12-22T14:54:27Z mutant 29 cart.js:33 ArithmeticOperator  writer attempt 1 wrote test/cart-total.test.js (30.7s)
+2026-12-22T14:54:33Z mutant 29 cart.js:33 ArithmeticOperator  referee=kept (5.7s)
+2026-12-22T14:54:33Z mutant 29 judged: kept
+2026-12-22T14:54:37Z mutant 31 stock.js:5 BlockStatement  triage=write
+2026-12-22T14:54:37Z mutant 31 stock.js:5 BlockStatement  writer attempt 1 started
+2026-12-22T14:55:02Z mutant 31 stock.js:5 BlockStatement  writer attempt 1 wrote test/canfulfil-shortfall.test.js (25.3s)
+2026-12-22T14:55:08Z mutant 31 stock.js:5 BlockStatement  referee=kept (5.6s)
+2026-12-22T14:55:08Z mutant 31 judged: kept
+2026-12-22T14:55:10Z mutant 34 stock.js:7 ConditionalExpression  triage=write
+2026-12-22T14:55:10Z mutant 34 stock.js:7 ConditionalExpression  writer attempt 1 started
+2026-12-22T14:55:26Z mutant 34 stock.js:7 ConditionalExpression  writer attempt 1 wrote test/stock-shortfall.test.js (16.2s)
+2026-12-22T14:55:32Z mutant 34 stock.js:7 ConditionalExpression  referee=kept (5.3s)
+2026-12-22T14:55:32Z mutant 34 judged: kept
+2026-12-22T14:55:35Z mutant 35 stock.js:7 EqualityOperator  triage=write
+2026-12-22T14:55:35Z mutant 35 stock.js:7 EqualityOperator  writer attempt 1 started
+2026-12-22T14:55:54Z mutant 35 stock.js:7 EqualityOperator  writer attempt 1 wrote test/stock-boundary.test.js (19.1s)
+2026-12-22T14:56:00Z mutant 35 stock.js:7 EqualityOperator  referee=kept (6.1s)
+2026-12-22T14:56:00Z mutant 35 judged: kept
+2026-12-22T14:56:06Z mutant 38 stock.js:8 BooleanLiteral  triage=write
+2026-12-22T14:56:06Z mutant 38 stock.js:8 BooleanLiteral  writer attempt 1 started
+2026-12-22T14:56:20Z mutant 38 stock.js:8 BooleanLiteral  writer attempt 1 wrote test/stock-shortfall.test.js (14.5s)
+2026-12-22T14:56:26Z mutant 38 stock.js:8 BooleanLiteral  referee=kept (5.9s)
+2026-12-22T14:56:26Z mutant 38 judged: kept
+2026-12-22T14:56:28Z mutant 37 stock.js:7 BlockStatement  triage=write
+2026-12-22T14:56:28Z mutant 37 stock.js:7 BlockStatement  writer attempt 1 started
+2026-12-22T14:56:51Z mutant 37 stock.js:7 BlockStatement  writer attempt 1 wrote test/stock-fulfil.test.js (22.7s)
+2026-12-22T14:56:56Z mutant 37 stock.js:7 BlockStatement  referee=kept (5.4s)
+2026-12-22T14:56:56Z mutant 37 judged: kept
+2026-12-22T14:56:59Z mutant 46 stock.js:18 EqualityOperator  triage=write
+2026-12-22T14:56:59Z mutant 46 stock.js:18 EqualityOperator  writer attempt 1 started
+2026-12-22T14:57:11Z mutant 46 stock.js:18 EqualityOperator  writer attempt 1 wrote test/reserve-exact.test.js (11.4s)
+2026-12-22T14:57:16Z mutant 46 stock.js:18 EqualityOperator  referee=kept (5.6s)
+2026-12-22T14:57:16Z mutant 46 judged: kept
+2026-12-22T14:57:18Z mutant 49 stock.js:19 StringLiteral  triage=write
+2026-12-22T14:57:18Z mutant 49 stock.js:19 StringLiteral  writer attempt 1 started
+2026-12-22T14:57:38Z mutant 49 stock.js:19 StringLiteral  writer attempt 1 wrote test/stock-shortfall-message.test.js (20.1s)
+2026-12-22T14:57:44Z mutant 49 stock.js:19 StringLiteral  referee=kept (5.5s)
+2026-12-22T14:57:44Z mutant 49 judged: kept
+2026-12-22T14:57:48Z mutant 50 stock.js:21 ArithmeticOperator  triage=write
+2026-12-22T14:57:48Z mutant 50 stock.js:21 ArithmeticOperator  writer attempt 1 started
+2026-12-22T14:58:10Z mutant 50 stock.js:21 ArithmeticOperator  writer attempt 1 wrote test/stock-reserve.test.js (21.8s)
+2026-12-22T14:58:15Z mutant 50 stock.js:21 ArithmeticOperator  referee=kept (5.3s)
+2026-12-22T14:58:15Z mutant 50 judged: kept
+2026-12-22T14:58:15Z night finished
+2026-12-22T14:58:17Z report written to /home/user/mutant-night/runs/plug-live-2026-12-22/report.html

@@ -1,0 +1,80 @@
+Continue the deduplication you started on this branch (packages/core/test/helpers/uk-2026.ts already exists and 3 files use it). Same rules as before, repeated here:
+- Only touch test files this branch added (`git diff --name-only main -- packages/core/test`) and helper files in packages/core/test/helpers/. Never edit src/, tests that were on main, configs or package.json.
+- Keep every it() name, every input and every expect exactly as they are. Don't delete, merge, skip or weaken tests.
+- Move repeated setup (groups/wallets, rate tables, legs, builders, repeated arrange blocks) into helpers. A helper may take parameters, so files whose group or rates differ can still share it: pass the differing values.
+Do NOT stop to ask. Work through ALL of these files, biggest first, in batches of about 8; after each batch run `cd packages/core && pnpm exec vitest run` (must stay 642 tests, all passing) and fix anything you broke before moving on. Finish with `pnpm exec biome check --write packages/core/test` limited to the files you touched, the final test count, and the number of files changed.
+Files (duplicated lines, path):
+35	packages/core/test/uk-2026-rules.stakeout-796.test.ts
+33	packages/core/test/uk-2026-unpriced.stakeout-848.test.ts
+33	packages/core/test/uk-2026-rules.test.ts
+30	packages/core/test/uk-outflow-rules.stakeout-815.test.ts
+30	packages/core/test/uk-2026-rules.stakeout-807.test.ts
+29	packages/core/test/uk-2026-outflow.test.ts
+29	packages/core/test/ng-2026-counts.stakeout-618.test.ts
+28	packages/core/test/uk-match-pool-order.test.ts
+28	packages/core/test/ng-2026-partial-cost.stakeout-616.test.ts
+27	packages/core/test/uk-match-dust.test.ts
+27	packages/core/test/uk-2026-counts.stakeout-842.test.ts
+26	packages/core/test/uk-match-sell-order.test.ts
+26	packages/core/test/uk-match-reverse-order.test.ts
+26	packages/core/test/uk-2026-unpriced.stakeout-850.test.ts
+26	packages/core/test/uk-2026-totals.stakeout-830.test.ts
+26	packages/core/test/ledger-order.test.ts
+25	packages/core/test/uk-outflow-rules.test.ts
+25	packages/core/test/uk-match-zero-part.test.ts
+24	packages/core/test/uk-2026-rules.stakeout-808.test.ts
+24	packages/core/test/uk-2026-rules.stakeout-806.test.ts
+24	packages/core/test/uk-2026-outflow-rules.stakeout-814.test.ts
+24	packages/core/test/uk-2026-outflow-rules.stakeout-813.test.ts
+24	packages/core/test/uk-2026-outflow-rules.stakeout-812.test.ts
+24	packages/core/test/uk-2026-outflow-rules.stakeout-810.test.ts
+23	packages/core/test/uk-2026-outflow.stakeout-775.test.ts
+23	packages/core/test/ng-2026-cost-status.stakeout-613.test.ts
+23	packages/core/test/ng-2026-cost-counts.stakeout-617.test.ts
+22	packages/core/test/ng-2026-cost-status.test.ts
+22	packages/core/test/ng-2026-airdrop-rules.stakeout-585.test.ts
+21	packages/core/test/uk-match-unknown-proceeds.test.ts
+21	packages/core/test/uk-2026-year-end.test.ts
+21	packages/core/test/uk-2026-year-end.stakeout-702.test.ts
+21	packages/core/test/ng-2026-airdrop-rules.test.ts
+20	packages/core/test/za-2027-rules.stakeout-1081.test.ts
+20	packages/core/test/za-2027-pack.test.ts
+20	packages/core/test/ng-2026-unpriced-airdrop.stakeout-600.test.ts
+20	packages/core/test/ng-2026-gain-usd.stakeout-630.test.ts
+19	packages/core/test/za-2027-rules.stakeout-1083.test.ts
+19	packages/core/test/za-2027-row-status.test.ts
+19	packages/core/test/uk-match-order.stakeout-890.test.ts
+19	packages/core/test/uk-match-order.stakeout-886.test.ts
+19	packages/core/test/ng-2026-partial-cost.test.ts
+19	packages/core/test/ng-2026-gain-usd.test.ts
+18	packages/core/test/uk-2026-unpriced.stakeout-851.test.ts
+18	packages/core/test/uk-2026-incoming.test.ts
+18	packages/core/test/uk-2026-inbound-transfer.test.ts
+18	packages/core/test/ng-2026-unpriced-airdrop.test.ts
+18	packages/core/test/ng-2026-unknown-cost.test.ts
+18	packages/core/test/ng-2026-counts.stakeout-619.test.ts
+17	packages/core/test/uk-info-mapping.test.ts
+17	packages/core/test/uk-2026-unpriced.stakeout-853.test.ts
+17	packages/core/test/ng-2026-unpriced-count.stakeout-622.test.ts
+17	packages/core/test/ng-2026-cost-counts.test.ts
+16	packages/core/test/uk-match-window.stakeout-953.test.ts
+16	packages/core/test/ng-2026-status.test.ts
+16	packages/core/test/ng-2026-status.stakeout-567.test.ts
+16	packages/core/test/ng-2026-counts.test.ts
+15	packages/core/test/uk-disposal-rules.test.ts
+15	packages/core/test/uk-2026-sell-side.test.ts
+15	packages/core/test/ng-2026-unpriced-count.test.ts
+15	packages/core/test/ng-2026-unpriced-airdrop.stakeout-598.test.ts
+15	packages/core/test/ng-2026-nil-rules.test.ts
+15	packages/core/test/ng-2026-nil-rule.test.ts
+14	packages/core/test/swap-origin.test.ts
+14	packages/core/test/ng-2026-year-edges.test.ts
+14	packages/core/test/ng-2026-rules.stakeout-497.test.ts
+14	packages/core/test/ng-2026-rules.stakeout-485.test.ts
+13	packages/core/test/za-2027-year-start.test.ts
+13	packages/core/test/uk-2026-cost-status.test.ts
+13	packages/core/test/ng-2026-year-end.test.ts
+13	packages/core/test/ng-2026-partial-cost.stakeout-615.test.ts
+12	packages/core/test/uk-2026-status.test.ts
+11	packages/core/test/ng-2026-rules.stakeout-513.test.ts
+Do not commit.

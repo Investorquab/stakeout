@@ -37,6 +37,8 @@ flowchart LR
 
 Every step is recorded in an append-only, fsync'd ledger (`runs/<night>/ledger.jsonl`), and each mutant's Omega workflow saves a checkpoint after every step. Kill the process at any point (`kill -9`, a reboot, a lost machine) and run the same command again: finished mutants are skipped entirely (no model call, no writer, no referee), and the one in flight resumes from its checkpoint. The log says so: `resumed: 15 of 391 done, mutant 101 was in flight`. A test in the suite does exactly this on every run (`apps/crew/test/stop.test.ts`).
 
+**With live models:** [`runs/plug-live-2026-12-22/`](runs/plug-live-2026-12-22/) is a real run of [`scripts/plug-test.sh`](scripts/plug-test.sh). It waits until Tirion is writing the third test, then runs `kill -9` on the whole process group (crew, Omega and Tirion), and runs the same command again. Its `terminal.log` shows `resumed: 2 of 23 done, mutant 5 was in flight`, then all 23 survivors done, none twice.
+
 ### What it will not do
 
 - It writes **tests only**. It never edits your source code.
@@ -76,9 +78,9 @@ On [Owo-ledger](https://github.com/Investorquab/Owo-legder), a real TypeScript m
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `packages/core` | 391 | 369, then stopped at its $10 limit | **335** | 4 | 16 (and 14 skipped) | $10.00 | 61.4% → **96.3% measured** (91.8% projected) |
 | `packages/sources` | 213 | all 213 | **207** | 0 | 6 | $5.66 | 62.6% → **96.7% measured** (89.6% projected) |
-| `apps/web` | 749 | still running at the time of writing | | | | | 43.8% before |
+| `apps/web` | 749 | 12, then the server was retired (about 11:44 UTC) | 3 | 1 | 8 | $0.07 | 43.8% before; no PR |
 
-- **Time:** core ran 01:16 → 07:14 UTC, sources 07:14 → 10:59, web from 10:59 on. Over ten hours with nobody touching it.
+- **Time:** core ran 01:16 → 07:14 UTC, sources 07:14 → 10:59, web 10:59 → about 11:44. Nobody touched it for **9 h 43 min**: the supervisor log shows the start at 01:16:41 and the end of sources at 10:59:44 ([`runs/supervisor.log`](runs/supervisor.log); how to read it in [`runs/README.md`](runs/README.md)).
 - **Cost:** under $16 of model spend for 542 proven tests, about 3 cents each.
 - **Kept on the first try:** 537 of 542. The Referee's refusals were tests that did not catch their mutant (3) or a writer that broke the rules (1).
 - **Checked again by hand:** 8 kept tests picked at random were re-judged on a clean checkout; all 8 were kept again.
@@ -89,13 +91,14 @@ On [Owo-ledger](https://github.com/Investorquab/Owo-legder), a real TypeScript m
 
 **What went wrong, honestly:**
 - The first start on the VPS failed three times with `tsx: not found` (a bug in `deploy/night.sh`, now fixed); the unit was fixed and restarted at 01:16:41 before the night began.
-- Before the VPS, a night started in a cloud container. The container was replaced twice in its first half hour. Each time the crew resumed from its ledger without repeating a finished mutant (`resumed: 15 of 391 done, mutant 101 was in flight`), but a person had to restart it, so it does not count as unattended and is not in `runs/`.
+- Before the VPS, a night started in a cloud container. The container was replaced twice in its first half hour. Each time the crew resumed from its ledger without repeating a finished mutant (`resumed: 15 of 391 done, mutant 101 was in flight`), but a person had to restart it, so it does not count as unattended. It is kept in [`runs/cloud-2026-12-22/`](runs/cloud-2026-12-22/), with every intervention in its `operator-notes.md`.
+- The web night was cut off when the VPS was retired at about 11:44 UTC, after 12 of its 749 survivors. Its ledger has no end line; its report was written afterwards from the ledger as it stood.
 - Core hit its spending limit with 22 survivors left; the report lists them as still at large.
 
 ## How it was built
 
-- **Tirion** wrote the product code, through prompts kept in the repo history: every feature, fix and SonarQube finding went to Tirion headless (`tirion --prompt`), on models served through an OpenAI-compatible API. The prompts are short and specific; the cost of each run was tracked.
-- **Claude Code** planned the work, wrote the prompts for Tirion, reviewed every change, ran `pnpm check` before every commit, and made the commits. It did not write product features.
+- **Tirion** wrote the product code. Every feature, fix and SonarQube finding went to Tirion headless (`tirion --prompt`), on models served through an OpenAI-compatible API (Nous Research). All 23 prompts are in [`docs/tirion-prompts/`](docs/tirion-prompts/), in order, with what each run cost. At night, Tirion is also the crew's Test Writer.
+- **AI tools used besides Tirion:** **Claude Code** planned the work, wrote the prompts for Tirion, reviewed every change, ran `pnpm check` before every commit, made the commits, and wrote the docs and the ops scripts (`scripts/plug-test.sh`). It did not write product features. The crew's own models (Omega's triage agent and the report's opening) are Claude models served through Nous Research.
 - **Omega** runs the crew: one workflow per mutant (triage agent → writer subagent → referee tool), with checkpoints and resume.
 - **SonarQube Cloud** checks every push to `main` (Automatic Analysis, quality gate "Sonar way", not weakened). Every finding so far was fixed in the code, never suppressed: two slow regular expressions, a path traversal in the test fake writer, a `PATH` lookup, and an `npx` call that could download packages.
 
@@ -106,7 +109,9 @@ packages/core   Stryker report reader, mutant applier, Referee, ledger
 apps/crew       the crew on Omega, CLI, report, Gatekeeper
 fixtures/sample a small project with weak tests, for tests and the demo
 deploy/         server setup and the systemd unit
-runs/           real nights: logs, ledgers, reports
+runs/           real nights: logs, ledgers, reports (start with runs/README.md)
+scripts/        the pull-the-plug test with live models
+docs/           the Tirion prompts that built it
 ```
 
 `pnpm check` runs lint, typecheck, all tests and the build.

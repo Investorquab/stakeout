@@ -1,0 +1,365 @@
+14:47:30	$ date -u; stakeout night --target fixtures/sample --night plug-live-2026-12-22 --budget 1
+14:47:30	Tue Dec 22 14:47:30 UTC 2026
+14:47:32	2026-12-22T14:47:32Z mutator running npx stryker run
+14:47:34	14:47:34 (1566) INFO ProjectReader Found 2 of 8 file(s) to be mutated.
+14:47:34	14:47:34 (1566) INFO Instrumenter Instrumented 2 source file(s) with 51 mutant(s)
+14:47:34	14:47:34 (1566) INFO ConcurrencyTokenProvider Creating 4 test runner process(es).
+14:47:35	14:47:35 (1566) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:47:36	14:47:36 (1566) INFO DryRunExecutor Initial test run succeeded. Ran 7 tests in 0 seconds (net 4.805557000000249 ms, overhead 599.1944429999998 ms).
+14:47:39	
+14:47:39	All tests
+14:47:39	  cart.test.js
+14:47:39	    ✓ cart computes a subtotal (killed 1)
+14:47:39	    ✓ cart charges shipping (killed 4)
+14:47:39	    ✓ cart applies discount codes (killed 8)
+14:47:39	    ✓ cart computes a total (killed 2)
+14:47:39	  stock.test.js
+14:47:39	    ✓ stock checks whether an order can be fulfilled (killed 5)
+14:47:39	    ✓ stock reserves stock (killed 5)
+14:47:39	    ✓ stock throws on a shortfall (killed 3)
+14:47:39	
+14:47:39	[Survived] ArithmeticOperator
+14:47:39	src/cart.js:9:12
+14:47:39	-       sum += item.price * item.qty;
+14:47:39	+       sum += item.price / item.qty;
+14:47:39	Tests ran:
+14:47:39	    cart computes a subtotal
+14:47:39	    cart computes a total
+14:47:39	
+14:47:39	
+14:47:39	[Survived] BlockStatement
+14:47:39	src/cart.js:8:29
+14:47:39	-     for (const item of items) {
+14:47:39	-       sum += item.price * item.qty;
+14:47:39	-     }
+14:47:39	+     for (const item of items) {}
+14:47:39	Tests ran:
+14:47:39	    cart computes a subtotal
+14:47:39	    cart computes a total
+14:47:39	
+14:47:39	
+14:47:39	[Survived] ConditionalExpression
+14:47:39	src/cart.js:15:7
+14:47:39	-     if (total < FREE_SHIPPING_FROM) {
+14:47:39	+     if (true) {
+14:47:39	Tests ran:
+14:47:39	    cart charges shipping
+14:47:39	    cart computes a total
+14:47:39	
+14:47:39	
+14:47:39	[Survived] EqualityOperator
+14:47:39	src/cart.js:15:7
+14:47:39	-     if (total < FREE_SHIPPING_FROM) {
+14:47:39	+     if (total <= FREE_SHIPPING_FROM) {
+14:47:39	Tests ran:
+14:47:39	    cart charges shipping
+14:47:39	    cart computes a total
+14:47:39	
+14:47:39	
+14:47:39	[Survived] ConditionalExpression
+14:47:39	src/cart.js:25:7
+14:47:39	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:39	+     if (false) {
+14:47:39	Tests ran:
+14:47:39	    cart applies discount codes
+14:47:39	
+14:47:39	
+14:47:39	[Survived] LogicalOperator
+14:47:39	src/cart.js:25:7
+14:47:39	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:39	+     if (code === "FREESHIP" || total >= FREE_SHIPPING_FROM) {
+14:47:39	Tests ran:
+14:47:39	    cart applies discount codes
+14:47:39	
+14:47:39	
+14:47:39	[Survived] ConditionalExpression
+14:47:39	src/cart.js:25:7
+14:47:39	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:39	+     if (true && total >= FREE_SHIPPING_FROM) {
+14:47:39	Tests ran:
+14:47:39	    cart applies discount codes
+14:47:39	
+14:47:39	
+14:47:39	[Survived] EqualityOperator
+14:47:39	src/cart.js:25:7
+14:47:39	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:39	+     if (code !== "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:39	Tests ran:
+14:47:39	    cart applies discount codes
+14:47:39	
+14:47:39	
+14:47:39	[Survived] StringLiteral
+14:47:39	src/cart.js:25:16
+14:47:39	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:39	+     if (code === "" && total >= FREE_SHIPPING_FROM) {
+14:47:39	Tests ran:
+14:47:39	    cart applies discount codes
+14:47:39	
+14:47:39	
+14:47:40	[Survived] ConditionalExpression
+14:47:40	src/cart.js:25:30
+14:47:40	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:40	+     if (code === "FREESHIP" && true) {
+14:47:40	Tests ran:
+14:47:40	    cart applies discount codes
+14:47:40	
+14:47:40	
+14:47:40	[Survived] EqualityOperator
+14:47:40	src/cart.js:25:30
+14:47:40	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:40	+     if (code === "FREESHIP" && total < FREE_SHIPPING_FROM) {
+14:47:40	Tests ran:
+14:47:40	    cart applies discount codes
+14:47:40	
+14:47:40	
+14:47:40	[Survived] EqualityOperator
+14:47:40	src/cart.js:25:30
+14:47:40	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:40	+     if (code === "FREESHIP" && total > FREE_SHIPPING_FROM) {
+14:47:40	Tests ran:
+14:47:40	    cart applies discount codes
+14:47:40	
+14:47:40	
+14:47:40	[Survived] BlockStatement
+14:47:40	src/cart.js:25:59
+14:47:40	-     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {
+14:47:40	-       return total - SHIPPING_FEE;
+14:47:40	-     }
+14:47:40	+     if (code === "FREESHIP" && total >= FREE_SHIPPING_FROM) {}
+14:47:40	Tests ran:
+14:47:40	    cart applies discount codes
+14:47:40	
+14:47:40	
+14:47:40	[Survived] ArithmeticOperator
+14:47:40	src/cart.js:26:12
+14:47:40	-       return total - SHIPPING_FEE;
+14:47:40	+       return total + SHIPPING_FEE;
+14:47:40	Tests ran:
+14:47:40	    cart applies discount codes
+14:47:40	
+14:47:40	
+14:47:40	[Survived] ArithmeticOperator
+14:47:40	src/cart.js:33:24
+14:47:40	-     return applyDiscount(sum + shipping(sum), code);
+14:47:40	+     return applyDiscount(sum - shipping(sum), code);
+14:47:40	Tests ran:
+14:47:40	    cart computes a total
+14:47:40	
+14:47:40	
+14:47:40	[Survived] BlockStatement
+14:47:40	src/stock.js:5:29
+14:47:40	-     for (const item of items) {
+14:47:40	-       const onHand = stock[item.sku] ?? 0;
+14:47:40	-       if (onHand < item.qty) {
+14:47:40	-         return false;
+14:47:40	-       }
+14:47:40	-     }
+14:47:40	+     for (const item of items) {}
+14:47:40	Tests ran:
+14:47:40	    stock checks whether an order can be fulfilled
+14:47:40	
+14:47:40	
+14:47:40	[Survived] ConditionalExpression
+14:47:40	src/stock.js:7:9
+14:47:40	-       if (onHand < item.qty) {
+14:47:40	+       if (false) {
+14:47:40	Tests ran:
+14:47:40	    stock checks whether an order can be fulfilled
+14:47:40	
+14:47:40	
+14:47:40	[Survived] EqualityOperator
+14:47:40	src/stock.js:7:9
+14:47:40	-       if (onHand < item.qty) {
+14:47:40	+       if (onHand <= item.qty) {
+14:47:40	Tests ran:
+14:47:40	    stock checks whether an order can be fulfilled
+14:47:40	
+14:47:40	
+14:47:40	[Survived] BooleanLiteral
+14:47:40	src/stock.js:8:14
+14:47:40	-         return false;
+14:47:40	+         return true;
+14:47:40	Tests ran:
+14:47:40	    stock checks whether an order can be fulfilled
+14:47:40	
+14:47:40	
+14:47:40	[Survived] BlockStatement
+14:47:40	src/stock.js:7:28
+14:47:40	-       if (onHand < item.qty) {
+14:47:40	-         return false;
+14:47:40	-       }
+14:47:40	+       if (onHand < item.qty) {}
+14:47:40	Tests ran:
+14:47:40	    stock checks whether an order can be fulfilled
+14:47:40	
+14:47:40	
+14:47:40	[Survived] EqualityOperator
+14:47:40	src/stock.js:18:9
+14:47:40	-       if (onHand < item.qty) {
+14:47:40	+       if (onHand <= item.qty) {
+14:47:40	Tests ran:
+14:47:40	    stock reserves stock
+14:47:40	    stock throws on a shortfall
+14:47:40	
+14:47:40	
+14:47:40	[Survived] StringLiteral
+14:47:40	src/stock.js:19:23
+14:47:40	-         throw new Error(`not enough stock for ${item.sku}: have ${onHand}, need ${item.qty}`);
+14:47:40	+         throw new Error(``);
+14:47:40	Tests ran:
+14:47:40	    stock throws on a shortfall
+14:47:40	
+14:47:40	
+14:47:40	[Survived] ArithmeticOperator
+14:47:40	src/stock.js:21:22
+14:47:40	-       next[item.sku] = onHand - item.qty;
+14:47:40	+       next[item.sku] = onHand + item.qty;
+14:47:40	Tests ran:
+14:47:40	    stock reserves stock
+14:47:40	
+14:47:40	
+14:47:40	Ran 1.16 tests per mutant on average.
+14:47:40	----------|------------------|----------|-----------|------------|----------|----------|
+14:47:40	          | % Mutation score |          |           |            |          |          |
+14:47:40	File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+14:47:40	----------|--------|---------|----------|-----------|------------|----------|----------|
+14:47:40	All files |  54.90 |   54.90 |       28 |         0 |         23 |        0 |        0 |
+14:47:40	 cart.js  |  50.00 |   50.00 |       15 |         0 |         15 |        0 |        0 |
+14:47:40	 stock.js |  61.90 |   61.90 |       13 |         0 |          8 |        0 |        0 |
+14:47:40	----------|--------|---------|----------|-----------|------------|----------|----------|
+14:47:40	14:47:39 (1566) INFO JsonReporter Your report can be found at: file:///home/user/mutant-night/fixtures/sample/reports/mutation/mutation.json
+14:47:40	14:47:39 (1566) INFO MutationTestExecutor Done in 5 seconds.
+14:47:40	2026-12-22T14:47:39Z night plug-live-2026-12-22 started: 23 survivors
+14:47:43	2026-12-22T14:47:43Z mutant 3 cart.js:9 ArithmeticOperator  triage=write
+14:47:43	2026-12-22T14:47:43Z mutant 3 cart.js:9 ArithmeticOperator  writer attempt 1 started
+14:48:04	2026-12-22T14:48:04Z mutant 3 cart.js:9 ArithmeticOperator  writer attempt 1 wrote test/subtotal-quantity.test.js (21.3s)
+14:48:09	2026-12-22T14:48:09Z mutant 3 cart.js:9 ArithmeticOperator  referee=kept (4.6s)
+14:48:09	2026-12-22T14:48:09Z mutant 3 judged: kept
+14:48:11	2026-12-22T14:48:11Z mutant 1 cart.js:8 BlockStatement  triage=write
+14:48:11	2026-12-22T14:48:11Z mutant 1 cart.js:8 BlockStatement  writer attempt 1 started
+14:48:32	2026-12-22T14:48:32Z mutant 1 cart.js:8 BlockStatement  writer attempt 1 wrote test/subtotal-loop.test.js (20.5s)
+14:48:37	2026-12-22T14:48:37Z mutant 1 cart.js:8 BlockStatement  referee=kept (4.8s)
+14:48:37	2026-12-22T14:48:37Z mutant 1 judged: kept
+14:48:39	2026-12-22T14:48:39Z mutant 5 cart.js:15 ConditionalExpression  triage=write
+14:48:39	2026-12-22T14:48:39Z mutant 5 cart.js:15 ConditionalExpression  writer attempt 1 started
+14:48:44	
+14:48:44	######## 14:48:44Z PULLING THE PLUG: kill -9 on the whole process group (crew, Omega, Tirion). No warning, no cleanup. ########
+14:48:46	/tmp/claude-0/s/253661491944/scratchpad/plug.sh: line 16:  1514 Killed                  setsid bash -c "exec $CMD" 2>> /tmp/claude-0/s/253661491944/scratchpad/plug.err
+14:48:46	$ tail -3 runs/plug-live-2026-12-22/ledger.jsonl
+14:48:46	{"type":"mutant_started","mutantId":"1","at":"2026-12-22T14:48:09.370Z"}
+14:48:46	{"type":"mutant_judged","mutantId":"1","verdict":"kept","testFile":"test/subtotal-loop.test.js","attempts":1,"costUsd":0.0118455,"durationMs":27858,"at":"2026-1
+14:48:46	{"type":"mutant_started","mutantId":"5","at":"2026-12-22T14:48:37.230Z"}
+14:48:46	
+14:48:46	$ date -u; stakeout night --target fixtures/sample --night plug-live-2026-12-22 --budget 1   # the same command again
+14:48:46	Tue Dec 22 14:48:46 UTC 2026
+14:48:48	2026-12-22T14:48:48Z resumed: 2 of 23 done, mutant 5 was in flight
+14:48:48	2026-12-22T14:48:48Z mutant 5 cart.js:15 ConditionalExpression  writer attempt 1 started
+14:48:57	2026-12-22T14:48:57Z mutant 5 cart.js:15 ConditionalExpression  writer attempt 1 wrote test/cart-shipping-boundary.test.js (9.3s)
+14:49:02	2026-12-22T14:49:02Z mutant 5 cart.js:15 ConditionalExpression  referee=kept (4.6s)
+14:49:02	2026-12-22T14:49:02Z mutant 5 cart.js:15 ConditionalExpression  resumed from its checkpoint
+14:49:02	2026-12-22T14:49:02Z mutant 5 judged: kept
+14:49:04	2026-12-22T14:49:04Z mutant 7 cart.js:15 EqualityOperator  triage=write
+14:49:04	2026-12-22T14:49:04Z mutant 7 cart.js:15 EqualityOperator  writer attempt 1 started
+14:49:14	2026-12-22T14:49:14Z mutant 7 cart.js:15 EqualityOperator  writer attempt 1 wrote test/shipping-boundary.test.js (9.6s)
+14:49:19	2026-12-22T14:49:19Z mutant 7 cart.js:15 EqualityOperator  referee=kept (4.9s)
+14:49:19	2026-12-22T14:49:19Z mutant 7 judged: kept
+14:49:21	2026-12-22T14:49:21Z mutant 18 cart.js:25 ConditionalExpression  triage=write
+14:49:21	2026-12-22T14:49:21Z mutant 18 cart.js:25 ConditionalExpression  writer attempt 1 started
+14:49:36	2026-12-22T14:49:36Z mutant 18 cart.js:25 ConditionalExpression  writer attempt 1 wrote test/cart-freeship.test.js (14.7s)
+14:49:41	2026-12-22T14:49:41Z mutant 18 cart.js:25 ConditionalExpression  referee=kept (5.0s)
+14:49:41	2026-12-22T14:49:41Z mutant 18 judged: kept
+14:49:45	2026-12-22T14:49:45Z mutant 19 cart.js:25 LogicalOperator  triage=write
+14:49:45	2026-12-22T14:49:45Z mutant 19 cart.js:25 LogicalOperator  writer attempt 1 started
+14:50:15	2026-12-22T14:50:15Z mutant 19 cart.js:25 LogicalOperator  writer attempt 1 wrote test/freeshipping.test.js (29.5s)
+14:50:19	2026-12-22T14:50:19Z mutant 19 cart.js:25 LogicalOperator  referee=kept (4.6s)
+14:50:19	2026-12-22T14:50:19Z mutant 19 judged: kept
+14:50:24	2026-12-22T14:50:24Z mutant 20 cart.js:25 ConditionalExpression  triage=write
+14:50:24	2026-12-22T14:50:24Z mutant 20 cart.js:25 ConditionalExpression  writer attempt 1 started
+14:50:45	2026-12-22T14:50:45Z mutant 20 cart.js:25 ConditionalExpression  writer attempt 1 wrote test/cart-freeship-code.test.js (20.9s)
+14:50:50	2026-12-22T14:50:50Z mutant 20 cart.js:25 ConditionalExpression  referee=kept (5.2s)
+14:50:50	2026-12-22T14:50:50Z mutant 20 judged: kept
+14:50:53	2026-12-22T14:50:53Z mutant 21 cart.js:25 EqualityOperator  triage=write
+14:50:53	2026-12-22T14:50:53Z mutant 21 cart.js:25 EqualityOperator  writer attempt 1 started
+14:51:09	2026-12-22T14:51:09Z mutant 21 cart.js:25 EqualityOperator  writer attempt 1 wrote test/cart-freeship.test.js (16.2s)
+14:51:14	2026-12-22T14:51:14Z mutant 21 cart.js:25 EqualityOperator  referee=kept (5.3s)
+14:51:14	2026-12-22T14:51:14Z mutant 21 judged: kept
+14:51:17	2026-12-22T14:51:17Z mutant 22 cart.js:25 StringLiteral  triage=write
+14:51:17	2026-12-22T14:51:17Z mutant 22 cart.js:25 StringLiteral  writer attempt 1 started
+14:51:35	2026-12-22T14:51:35Z mutant 22 cart.js:25 StringLiteral  writer attempt 1 wrote test/freeship.test.js (17.6s)
+14:51:40	2026-12-22T14:51:40Z mutant 22 cart.js:25 StringLiteral  referee=kept (5.0s)
+14:51:40	2026-12-22T14:51:40Z mutant 22 judged: kept
+14:51:42	2026-12-22T14:51:42Z mutant 23 cart.js:25 ConditionalExpression  triage=write
+14:51:42	2026-12-22T14:51:42Z mutant 23 cart.js:25 ConditionalExpression  writer attempt 1 started
+14:51:56	2026-12-22T14:51:56Z mutant 23 cart.js:25 ConditionalExpression  writer attempt 1 wrote test/freeship-boundary.test.js (14.1s)
+14:52:01	2026-12-22T14:52:01Z mutant 23 cart.js:25 ConditionalExpression  referee=kept (5.1s)
+14:52:01	2026-12-22T14:52:01Z mutant 23 judged: kept
+14:52:04	2026-12-22T14:52:04Z mutant 25 cart.js:25 EqualityOperator  triage=write
+14:52:04	2026-12-22T14:52:04Z mutant 25 cart.js:25 EqualityOperator  writer attempt 1 started
+14:52:32	2026-12-22T14:52:32Z mutant 25 cart.js:25 EqualityOperator  writer attempt 1 wrote test/freeship-boundary.test.js (28.0s)
+14:52:37	2026-12-22T14:52:37Z mutant 25 cart.js:25 EqualityOperator  referee=kept (4.9s)
+14:52:37	2026-12-22T14:52:37Z mutant 25 judged: kept
+14:52:39	2026-12-22T14:52:39Z mutant 24 cart.js:25 EqualityOperator  triage=write
+14:52:39	2026-12-22T14:52:39Z mutant 24 cart.js:25 EqualityOperator  writer attempt 1 started
+14:52:54	2026-12-22T14:52:54Z mutant 24 cart.js:25 EqualityOperator  writer attempt 1 wrote test/cart-freeship-threshold.test.js (14.8s)
+14:52:59	2026-12-22T14:52:59Z mutant 24 cart.js:25 EqualityOperator  referee=kept (5.1s)
+14:52:59	2026-12-22T14:52:59Z mutant 24 judged: kept
+14:53:02	2026-12-22T14:53:02Z mutant 26 cart.js:25 BlockStatement  triage=write
+14:53:02	2026-12-22T14:53:02Z mutant 26 cart.js:25 BlockStatement  writer attempt 1 started
+14:53:28	2026-12-22T14:53:28Z mutant 26 cart.js:25 BlockStatement  writer attempt 1 wrote test/freeship.test.js (25.9s)
+14:53:32	2026-12-22T14:53:32Z mutant 26 cart.js:25 BlockStatement  referee=kept (4.7s)
+14:53:32	2026-12-22T14:53:32Z mutant 26 judged: kept
+14:53:36	2026-12-22T14:53:36Z mutant 27 cart.js:26 ArithmeticOperator  triage=write
+14:53:36	2026-12-22T14:53:36Z mutant 27 cart.js:26 ArithmeticOperator  writer attempt 1 started
+14:53:49	2026-12-22T14:53:49Z mutant 27 cart.js:26 ArithmeticOperator  writer attempt 1 wrote test/cart-freeship.test.js (12.0s)
+14:53:53	2026-12-22T14:53:53Z mutant 27 cart.js:26 ArithmeticOperator  referee=kept (4.7s)
+14:53:53	2026-12-22T14:53:53Z mutant 27 judged: kept
+14:53:56	2026-12-22T14:53:56Z mutant 29 cart.js:33 ArithmeticOperator  triage=write
+14:53:56	2026-12-22T14:53:56Z mutant 29 cart.js:33 ArithmeticOperator  writer attempt 1 started
+14:54:27	2026-12-22T14:54:27Z mutant 29 cart.js:33 ArithmeticOperator  writer attempt 1 wrote test/cart-total.test.js (30.7s)
+14:54:33	2026-12-22T14:54:33Z mutant 29 cart.js:33 ArithmeticOperator  referee=kept (5.7s)
+14:54:33	2026-12-22T14:54:33Z mutant 29 judged: kept
+14:54:37	2026-12-22T14:54:37Z mutant 31 stock.js:5 BlockStatement  triage=write
+14:54:37	2026-12-22T14:54:37Z mutant 31 stock.js:5 BlockStatement  writer attempt 1 started
+14:55:02	2026-12-22T14:55:02Z mutant 31 stock.js:5 BlockStatement  writer attempt 1 wrote test/canfulfil-shortfall.test.js (25.3s)
+14:55:08	2026-12-22T14:55:08Z mutant 31 stock.js:5 BlockStatement  referee=kept (5.6s)
+14:55:08	2026-12-22T14:55:08Z mutant 31 judged: kept
+14:55:10	2026-12-22T14:55:10Z mutant 34 stock.js:7 ConditionalExpression  triage=write
+14:55:10	2026-12-22T14:55:10Z mutant 34 stock.js:7 ConditionalExpression  writer attempt 1 started
+14:55:26	2026-12-22T14:55:26Z mutant 34 stock.js:7 ConditionalExpression  writer attempt 1 wrote test/stock-shortfall.test.js (16.2s)
+14:55:32	2026-12-22T14:55:32Z mutant 34 stock.js:7 ConditionalExpression  referee=kept (5.3s)
+14:55:32	2026-12-22T14:55:32Z mutant 34 judged: kept
+14:55:35	2026-12-22T14:55:35Z mutant 35 stock.js:7 EqualityOperator  triage=write
+14:55:35	2026-12-22T14:55:35Z mutant 35 stock.js:7 EqualityOperator  writer attempt 1 started
+14:55:54	2026-12-22T14:55:54Z mutant 35 stock.js:7 EqualityOperator  writer attempt 1 wrote test/stock-boundary.test.js (19.1s)
+14:56:00	2026-12-22T14:56:00Z mutant 35 stock.js:7 EqualityOperator  referee=kept (6.1s)
+14:56:00	2026-12-22T14:56:00Z mutant 35 judged: kept
+14:56:06	2026-12-22T14:56:06Z mutant 38 stock.js:8 BooleanLiteral  triage=write
+14:56:06	2026-12-22T14:56:06Z mutant 38 stock.js:8 BooleanLiteral  writer attempt 1 started
+14:56:20	2026-12-22T14:56:20Z mutant 38 stock.js:8 BooleanLiteral  writer attempt 1 wrote test/stock-shortfall.test.js (14.5s)
+14:56:26	2026-12-22T14:56:26Z mutant 38 stock.js:8 BooleanLiteral  referee=kept (5.9s)
+14:56:26	2026-12-22T14:56:26Z mutant 38 judged: kept
+14:56:28	2026-12-22T14:56:28Z mutant 37 stock.js:7 BlockStatement  triage=write
+14:56:28	2026-12-22T14:56:28Z mutant 37 stock.js:7 BlockStatement  writer attempt 1 started
+14:56:51	2026-12-22T14:56:51Z mutant 37 stock.js:7 BlockStatement  writer attempt 1 wrote test/stock-fulfil.test.js (22.7s)
+14:56:56	2026-12-22T14:56:56Z mutant 37 stock.js:7 BlockStatement  referee=kept (5.4s)
+14:56:56	2026-12-22T14:56:56Z mutant 37 judged: kept
+14:56:59	2026-12-22T14:56:59Z mutant 46 stock.js:18 EqualityOperator  triage=write
+14:56:59	2026-12-22T14:56:59Z mutant 46 stock.js:18 EqualityOperator  writer attempt 1 started
+14:57:11	2026-12-22T14:57:11Z mutant 46 stock.js:18 EqualityOperator  writer attempt 1 wrote test/reserve-exact.test.js (11.4s)
+14:57:16	2026-12-22T14:57:16Z mutant 46 stock.js:18 EqualityOperator  referee=kept (5.6s)
+14:57:16	2026-12-22T14:57:16Z mutant 46 judged: kept
+14:57:18	2026-12-22T14:57:18Z mutant 49 stock.js:19 StringLiteral  triage=write
+14:57:18	2026-12-22T14:57:18Z mutant 49 stock.js:19 StringLiteral  writer attempt 1 started
+14:57:38	2026-12-22T14:57:38Z mutant 49 stock.js:19 StringLiteral  writer attempt 1 wrote test/stock-shortfall-message.test.js (20.1s)
+14:57:44	2026-12-22T14:57:44Z mutant 49 stock.js:19 StringLiteral  referee=kept (5.5s)
+14:57:44	2026-12-22T14:57:44Z mutant 49 judged: kept
+14:57:48	2026-12-22T14:57:48Z mutant 50 stock.js:21 ArithmeticOperator  triage=write
+14:57:48	2026-12-22T14:57:48Z mutant 50 stock.js:21 ArithmeticOperator  writer attempt 1 started
+14:58:10	2026-12-22T14:58:10Z mutant 50 stock.js:21 ArithmeticOperator  writer attempt 1 wrote test/stock-reserve.test.js (21.8s)
+14:58:15	2026-12-22T14:58:15Z mutant 50 stock.js:21 ArithmeticOperator  referee=kept (5.3s)
+14:58:15	2026-12-22T14:58:15Z mutant 50 judged: kept
+14:58:15	2026-12-22T14:58:15Z night finished
+14:58:17	2026-12-22T14:58:17Z report written to /home/user/mutant-night/runs/plug-live-2026-12-22/report.html
+14:58:17	23 of 23 survivors done: 23 kept, 0 refused, 0 skipped, $0.2152. See /home/user/mutant-night/runs/plug-live-2026-12-22
+14:58:17	$ grep -c writer_invoked-or-started per mutant (no finished mutant ran twice):
+14:58:17	mutants finished: 23 | finished more than once: none | started twice (the one in flight at the kill): []

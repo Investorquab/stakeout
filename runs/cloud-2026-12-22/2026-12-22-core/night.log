@@ -1,0 +1,164 @@
+2026-12-22T00:07:25Z mutator running npx stryker run
+2026-12-22T00:11:29Z night 2026-12-22-core started: 391 survivors
+2026-12-22T00:11:34Z mutant 54 fx.ts:37 ConditionalExpression  triage=write
+2026-12-22T00:11:34Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:12:00Z mutant 54 fx.ts:37 ConditionalExpression  writer attempt 1 wrote test/rate-order.test.ts (25.6s)
+2026-12-22T00:12:07Z mutant 54 fx.ts:37 ConditionalExpression  referee=kept (7.6s)
+2026-12-22T00:12:07Z mutant 54 judged: kept
+2026-12-22T00:12:11Z mutant 58 fx.ts:37 EqualityOperator  triage=skip
+2026-12-22T00:12:11Z mutant 58 skipped: triage: The mutant only changes behaviour when two rows share the same date, where the original keeps the first row and the mutant keeps the last. Published CBN rate tables have one rate per business day, so this input shouldn't occur, and the tie-break is unspecified. A test pinning it would protect an arbitrary choice rather than a real requirement.
+2026-12-22T00:12:16Z mutant 62 fx.ts:39 ConditionalExpression  triage=write
+2026-12-22T00:12:16Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:12:47Z mutant 62 fx.ts:39 ConditionalExpression  writer attempt 1 wrote test/fx-no-rate.test.ts (31.5s)
+2026-12-22T00:12:56Z mutant 62 fx.ts:39 ConditionalExpression  referee=kept (8.6s)
+2026-12-22T00:12:56Z mutant 62 judged: kept
+2026-12-22T00:13:01Z mutant 69 fx.ts:41 EqualityOperator  triage=write
+2026-12-22T00:13:01Z mutant 69 fx.ts:41 EqualityOperator  writer attempt 1 started
+2026-12-22T00:13:27Z mutant 69 fx.ts:41 EqualityOperator  writer attempt 1 wrote test/rates-gap.test.ts (26.1s)
+2026-12-22T00:13:34Z mutant 69 fx.ts:41 EqualityOperator  referee=kept (7.3s)
+2026-12-22T00:13:34Z mutant 69 judged: kept
+2026-12-22T00:13:38Z mutant 73 fx.ts:42 StringLiteral  triage=write
+2026-12-22T00:13:38Z mutant 73 fx.ts:42 StringLiteral  writer attempt 1 started
+2026-12-22T00:14:04Z mutant 73 fx.ts:42 StringLiteral  writer attempt 1 wrote test/fx-stale-message.test.ts (26.1s)
+2026-12-22T00:14:10Z mutant 73 fx.ts:42 StringLiteral  referee=kept (6.5s)
+2026-12-22T00:14:10Z mutant 73 judged: kept
+2026-12-22T00:14:14Z mutant 123 fx.ts:72 ConditionalExpression  triage=write
+2026-12-22T00:14:14Z mutant 123 fx.ts:72 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:14:39Z mutant 123 fx.ts:72 ConditionalExpression  writer attempt 1 wrote test/fx-monthly-gap.test.ts (24.9s)
+2026-12-22T00:14:46Z mutant 123 fx.ts:72 ConditionalExpression  referee=kept (6.4s)
+2026-12-22T00:14:46Z mutant 123 judged: kept
+2026-12-22T00:14:48Z mutant 125 fx.ts:72 StringLiteral  triage=write
+2026-12-22T00:14:48Z mutant 125 fx.ts:72 StringLiteral  writer attempt 1 started
+2026-12-22T00:15:06Z mutant 125 fx.ts:72 StringLiteral  writer attempt 1 wrote test/fx-monthly-gap.test.ts (17.4s)
+2026-12-22T00:15:12Z mutant 125 fx.ts:72 StringLiteral  referee=kept (6.7s)
+2026-12-22T00:15:12Z mutant 125 judged: kept
+2026-12-22T00:15:16Z mutant 136 fx.ts:84 OptionalChaining  triage=harmless
+2026-12-22T00:15:16Z mutant 136 skipped: triage: harmless: The `?.` only matters when `parts.find` returns undefined, i.e. when no part has the requested type. `get` is only called with "year", "month" and "day", and the `Intl.DateTimeFormat` options (en-CA, numeric year, 2-digit month and day) always produce all three part types for any valid timeZone. An invalid timeZone throws in the constructor before `find` runs. So the removed optional chain can never be reached, and the mutant behaves identically.
+2026-12-22T00:15:21Z mutant 146 fx.ts:89 BlockStatement  triage=write
+2026-12-22T00:15:21Z mutant 146 fx.ts:89 BlockStatement  writer attempt 1 started
+2026-12-22T00:15:42Z mutant 146 fx.ts:89 BlockStatement  writer attempt 1 wrote test/fx-add-days.test.ts (20.8s)
+2026-12-22T00:15:48Z mutant 146 fx.ts:89 BlockStatement  referee=kept (6.7s)
+2026-12-22T00:15:48Z mutant 146 judged: kept
+2026-12-22T00:15:53Z mutant 147 fx.ts:90 MethodExpression  triage=write
+2026-12-22T00:15:53Z mutant 147 fx.ts:90 MethodExpression  writer attempt 1 started
+2026-12-22T00:16:21Z mutant 147 fx.ts:90 MethodExpression  writer attempt 1 wrote test/fx-add-days.test.ts (28.3s)
+2026-12-22T00:16:28Z mutant 147 fx.ts:90 MethodExpression  referee=kept (6.5s)
+2026-12-22T00:16:28Z mutant 147 judged: kept
+2026-12-22T00:16:33Z mutant 81 fx.ts:51 MethodExpression  triage=write
+2026-12-22T00:16:33Z mutant 81 fx.ts:51 MethodExpression  writer attempt 1 started
+2026-12-22T00:17:01Z mutant 81 fx.ts:51 MethodExpression  writer attempt 1 wrote test/parse-rate-csv-trim.test.ts (28.7s)
+2026-12-22T00:17:08Z mutant 81 fx.ts:51 MethodExpression  referee=kept (6.1s)
+2026-12-22T00:17:08Z mutant 81 judged: kept
+2026-12-22T00:17:12Z mutant 85 fx.ts:52 ConditionalExpression  triage=write
+2026-12-22T00:17:12Z mutant 85 fx.ts:52 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:17:27Z mutant 85 fx.ts:52 ConditionalExpression  writer attempt 1 wrote test/parse-rate-csv-malformed.test.ts (14.6s)
+2026-12-22T00:17:34Z mutant 85 fx.ts:52 ConditionalExpression  referee=kept (6.7s)
+2026-12-22T00:17:34Z mutant 85 judged: kept
+2026-12-22T00:17:38Z mutant 86 fx.ts:52 LogicalOperator  triage=write
+2026-12-22T00:17:38Z mutant 86 fx.ts:52 LogicalOperator  writer attempt 1 started
+2026-12-22T00:18:13Z mutant 86 fx.ts:52 LogicalOperator  writer attempt 1 wrote test/parse-rate-csv-incomplete-lines.test.ts (34.9s)
+2026-12-22T00:18:19Z mutant 86 fx.ts:52 LogicalOperator  referee=kept (6.3s)
+2026-12-22T00:18:19Z mutant 86 judged: kept
+2026-12-22T00:18:23Z mutant 90 fx.ts:52 Regex  triage=write
+2026-12-22T00:18:23Z mutant 90 fx.ts:52 Regex  writer attempt 1 started
+2026-12-22T00:18:59Z mutant 90 fx.ts:52 Regex  writer attempt 1 wrote test/fx-date-prefix.test.ts (35.4s)
+2026-12-22T00:19:05Z mutant 90 fx.ts:52 Regex  referee=kept (6.0s)
+2026-12-22T00:19:05Z mutant 90 judged: kept
+2026-12-22T00:19:07Z mutant 91 fx.ts:52 Regex  triage=write
+2026-12-22T00:19:07Z mutant 91 fx.ts:52 Regex  writer attempt 1 started
+2026-12-22T00:19:38Z mutant 91 fx.ts:52 Regex  writer attempt 1 wrote test/fx-date-format.test.ts (31.0s)
+2026-12-22T00:19:45Z mutant 91 fx.ts:52 Regex  referee=kept (6.6s)
+2026-12-22T00:19:45Z mutant 91 judged: kept
+2026-12-22T00:19:49Z mutant 101 fx.ts:55 MethodExpression  triage=write
+2026-12-22T00:19:49Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 started
+2026-12-22T00:24:03Z resumed: 15 of 391 done, mutant 101 was in flight
+2026-12-22T00:24:03Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 started
+2026-12-22T00:24:32Z mutant 101 fx.ts:55 MethodExpression  writer attempt 1 wrote test/fx-row-order.test.ts (28.9s)
+2026-12-22T00:24:39Z mutant 101 fx.ts:55 MethodExpression  referee=kept (6.6s)
+2026-12-22T00:24:39Z mutant 101 fx.ts:55 MethodExpression  resumed from its checkpoint
+2026-12-22T00:24:39Z mutant 101 judged: kept
+2026-12-22T00:24:44Z mutant 102 fx.ts:55 ArrowFunction  triage=write
+2026-12-22T00:24:44Z mutant 102 fx.ts:55 ArrowFunction  writer attempt 1 started
+2026-12-22T00:25:09Z mutant 102 fx.ts:55 ArrowFunction  writer attempt 1 wrote test/parse-rate-csv.test.ts (25.4s)
+2026-12-22T00:25:15Z mutant 102 fx.ts:55 ArrowFunction  referee=kept (6.2s)
+2026-12-22T00:25:15Z mutant 102 judged: kept
+2026-12-22T00:25:21Z mutant 104 fx.ts:55 ConditionalExpression  triage=write
+2026-12-22T00:25:21Z mutant 104 fx.ts:55 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:25:59Z mutant 104 fx.ts:55 ConditionalExpression  writer attempt 1 wrote test/fx-sort.test.ts (38.6s)
+2026-12-22T00:26:06Z mutant 104 fx.ts:55 ConditionalExpression  referee=kept (6.2s)
+2026-12-22T00:26:06Z mutant 104 judged: kept
+2026-12-22T00:26:12Z mutant 105 fx.ts:55 EqualityOperator  triage=skip
+2026-12-22T00:26:12Z mutant 105 skipped: triage: The mutant only changes the relative order of rows with identical dates. The original comparator is already inconsistent on ties (it returns 1 for both orderings), so the tie order is undefined rather than a contract. Duplicate dates in a rate table are presumably invalid input, and a test would only pin unspecified behaviour.
+2026-12-22T00:26:19Z mutant 164 ledger.ts:148 StringLiteral  triage=write
+2026-12-22T00:26:19Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 1 started
+2026-12-22T00:26:29Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 1 The test writer created 0 new files. (9.8s)
+2026-12-22T00:26:29Z mutant 164 ledger.ts:148 StringLiteral  referee=refused writer_broke_rules
+2026-12-22T00:26:29Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 2 started
+2026-12-22T00:26:46Z mutant 164 ledger.ts:148 StringLiteral  writer attempt 2 The test writer created 0 new files. (16.8s)
+2026-12-22T00:26:46Z mutant 164 ledger.ts:148 StringLiteral  referee=refused writer_broke_rules
+2026-12-22T00:26:46Z mutant 164 judged: refused
+2026-12-22T00:26:52Z mutant 165 ledger.ts:150 MethodExpression  triage=write
+2026-12-22T00:26:52Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 1 started
+2026-12-22T00:27:02Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 1 The test writer created 0 new files. (10.3s)
+2026-12-22T00:27:02Z mutant 165 ledger.ts:150 MethodExpression  referee=refused writer_broke_rules
+2026-12-22T00:27:02Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 2 started
+2026-12-22T00:27:12Z mutant 165 ledger.ts:150 MethodExpression  writer attempt 2 The test writer created 0 new files. (10.2s)
+2026-12-22T00:27:12Z mutant 165 ledger.ts:150 MethodExpression  referee=refused writer_broke_rules
+2026-12-22T00:27:12Z mutant 165 judged: refused
+2026-12-22T00:27:17Z mutant 167 ledger.ts:150 ConditionalExpression  triage=write
+2026-12-22T00:27:17Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 1 started
+2026-12-22T00:27:53Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 1 wrote test/read-single.test.ts (36.1s)
+2026-12-22T00:27:58Z mutant 167 ledger.ts:150 ConditionalExpression  referee=refused does_not_catch_mutant (5.1s)
+2026-12-22T00:27:58Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 2 started
+2026-12-22T00:28:11Z mutant 167 ledger.ts:150 ConditionalExpression  writer attempt 2 The test writer created 0 new files. (12.7s)
+2026-12-22T00:28:11Z mutant 167 ledger.ts:150 ConditionalExpression  referee=refused writer_broke_rules
+2026-12-22T00:28:11Z mutant 167 judged: refused
+2026-12-22T00:28:13Z mutant 176 ledger.ts:169 ArrayDeclaration  triage=harmless
+2026-12-22T00:28:13Z mutant 176 skipped: triage: harmless: `reading.moves` is unconditionally overwritten by `reading.moves = pairMoves(moveTransfers)` before `readLedger` returns, so the initial `[]` literal is never observable. The only way the mutated value could matter is if `applySwap` or another step read `reading.moves` during the loop, and nothing in the shown code does that. The mutant is therefore equivalent.
+2026-12-22T00:28:17Z mutant 177 ledger.ts:170 ArrayDeclaration  triage=harmless
+2026-12-22T00:28:17Z mutant 177 skipped: triage: harmless: The mutated line is the initial value of `reading.lotsLeft`, but `readLedger` unconditionally reassigns it (`reading.lotsLeft = book.remaining()`) before returning, and nothing reads `reading` in between. No code path can observe the initial array, so the change cannot alter any output.
+2026-12-22T00:28:23Z mutant 178 ledger.ts:173 MethodExpression  triage=write
+2026-12-22T00:28:23Z mutant 178 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T00:29:14Z mutant 178 ledger.ts:173 MethodExpression  writer attempt 1 wrote test/opening-order.test.ts (50.7s)
+2026-12-22T00:29:21Z mutant 178 ledger.ts:173 MethodExpression  referee=kept (6.8s)
+2026-12-22T00:29:21Z mutant 178 judged: kept
+2026-12-22T00:29:25Z mutant 179 ledger.ts:173 MethodExpression  triage=write
+2026-12-22T00:29:25Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T00:38:14Z resumed: 25 of 391 done, mutant 179 was in flight
+2026-12-22T00:38:14Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 started
+2026-12-22T00:38:44Z mutant 179 ledger.ts:173 MethodExpression  writer attempt 1 wrote test/opening-scope.test.ts (30.2s)
+2026-12-22T00:38:50Z mutant 179 ledger.ts:173 MethodExpression  referee=kept (6.4s)
+2026-12-22T00:38:50Z mutant 179 ledger.ts:173 MethodExpression  resumed from its checkpoint
+2026-12-22T00:38:50Z mutant 179 judged: kept
+2026-12-22T00:38:55Z mutant 181 ledger.ts:173 ArrayDeclaration  triage=harmless
+2026-12-22T00:38:55Z mutant 181 skipped: triage: harmless: The mutant only changes the fallback when input.opening is null or undefined. The fallback string has no wallet property, so l.wallet is undefined and group.has(undefined) is false, assuming provenWallets never returns undefined. The filter then drops it, and the sort and forEach do nothing, so no observable behaviour changes.
+2026-12-22T00:38:59Z mutant 184 ledger.ts:175 ArithmeticOperator  triage=write
+2026-12-22T00:38:59Z mutant 184 ledger.ts:175 ArithmeticOperator  writer attempt 1 started
+2026-12-22T00:39:38Z mutant 184 ledger.ts:175 ArithmeticOperator  writer attempt 1 wrote test/opening-order.test.ts (39.4s)
+2026-12-22T00:39:45Z mutant 184 ledger.ts:175 ArithmeticOperator  referee=kept (6.7s)
+2026-12-22T00:39:45Z mutant 184 judged: kept
+2026-12-22T00:39:49Z mutant 183 ledger.ts:175 ArrowFunction  triage=write
+2026-12-22T00:39:49Z mutant 183 ledger.ts:175 ArrowFunction  writer attempt 1 started
+2026-12-22T00:40:32Z mutant 183 ledger.ts:175 ArrowFunction  writer attempt 1 wrote test/fifo-opening-order.test.ts (42.9s)
+2026-12-22T00:40:40Z mutant 183 ledger.ts:175 ArrowFunction  referee=kept (7.2s)
+2026-12-22T00:40:40Z mutant 183 judged: kept
+2026-12-22T00:40:45Z mutant 189 ledger.ts:178 StringLiteral  triage=write
+2026-12-22T00:40:45Z mutant 189 ledger.ts:178 StringLiteral  writer attempt 1 started
+2026-12-22T00:41:33Z mutant 189 ledger.ts:178 StringLiteral  writer attempt 1 wrote test/opening-lots.test.ts (48.6s)
+2026-12-22T00:41:40Z mutant 189 ledger.ts:178 StringLiteral  referee=kept (6.3s)
+2026-12-22T00:41:40Z mutant 189 judged: kept
+2026-12-22T00:41:44Z mutant 190 ledger.ts:185 StringLiteral  triage=write
+2026-12-22T00:41:44Z mutant 190 ledger.ts:185 StringLiteral  writer attempt 1 started
+2026-12-22T00:42:14Z mutant 190 ledger.ts:185 StringLiteral  writer attempt 1 wrote test/opening-lot.test.ts (29.8s)
+2026-12-22T00:42:21Z mutant 190 ledger.ts:185 StringLiteral  referee=kept (6.3s)
+2026-12-22T00:42:21Z mutant 190 judged: kept
+2026-12-22T00:42:25Z mutant 191 ledger.ts:190 MethodExpression  triage=write
+2026-12-22T00:42:25Z mutant 191 ledger.ts:190 MethodExpression  writer attempt 1 started
+2026-12-22T00:43:20Z mutant 191 ledger.ts:190 MethodExpression  writer attempt 1 wrote test/ledger-order.test.ts (55.4s)
+2026-12-22T00:43:26Z mutant 191 ledger.ts:190 MethodExpression  referee=kept (5.8s)
+2026-12-22T00:43:26Z mutant 191 judged: kept
+2026-12-22T00:43:34Z mutant 194 ledger.ts:191 ArrayDeclaration  triage=write
+2026-12-22T00:43:34Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 1 started
+2026-12-22T00:44:19Z mutant 194 ledger.ts:191 ArrayDeclaration  writer attempt 1 wrote test/moves.test.ts (44.8s)
+2026-12-22T00:44:19Z stopped: signal, rerun the same command to carry on
+2026-12-22T00:44:19Z report written to /home/user/mutant-night/runs/2026-12-22-core/report.html

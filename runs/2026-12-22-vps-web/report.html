@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll Call · night 2026-12-22-vps-web</title>
+<style>
+:root{--ink:#111;--red:#D7263D;--green:#1A7F4B}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Inter Tight","Archivo",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
+h1{margin:0;font-size:2rem;text-transform:uppercase;letter-spacing:.04em}
+h2{margin:40px 0 12px;border-bottom:3px solid var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:1.1rem}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.85rem;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+summary h2{display:inline-block;cursor:pointer}
+pre{overflow-x:auto;border:1px solid var(--ink);padding:8px;margin:8px 0}
+.score{font-size:clamp(2.4rem,11vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 0}
+.facts{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:2px solid var(--ink);padding:14px;min-width:0;overflow-wrap:anywhere}
+.stamp{display:inline-block;transform:rotate(-6deg);border:3px double currentColor;padding:2px 10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.caught .stamp{color:var(--green)}
+.atlarge .stamp{color:var(--red)}
+.strip{display:flex;overflow-x:auto;list-style:none;margin:0;padding:8px 0}
+.strip li{flex:1 0 150px;border-top:4px solid var(--ink);padding:8px 12px 0 0;font-variant-numeric:tabular-nums;font-size:.85rem}
+.strip li.gap{border-top:4px dashed var(--ink);text-align:center;font-weight:700}
+time{display:block}
+footer{margin-top:40px;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Roll Call · night 2026-12-22-vps-web</h1>
+<p>The crew went through the roll while you slept.<br>See who was caught and who is still at large.<br><small>scripted opening (no model)</small></p>
+<p class="score">43.8% → 44%</p>
+<p class="facts">Projected: 845 killed + 3 kept of 1928 mutants.<br>
+Cost $0.0663 · crashes 0 · resumes 0</p>
+<h2>The night</h2>
+<ol class="strip"><li><time>2026-12-22 11:38:44Z</time>started</li></ol>
+<h2>Caught (3)</h2><div class="cards"><article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 23</strong> · lib/budget.ts:14 · EqualityOperator</p>
+<pre>const fresh = (list: number[], now: number) =&gt; list.filter((t) =&gt; now - t &lt; opts.windowMs);</pre>
+<p>Mutation: <code>now - t &lt;= opts.windowMs</code></p>
+<p>Test: <code>test/budget-window-edge.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/lib/budget.ts
++++ b/lib/budget.ts
+@@ -12,5 +12,5 @@
+   const used = new Map&lt;string, number[]&gt;();
+   let all: number[] = [];
+-  const fresh = (list: number[], now: number) =&gt; list.filter((t) =&gt; now - t &lt; opts.windowMs);
++  const fresh = (list: number[], now: number) =&gt; list.filter((t) =&gt; now - t &lt;= opts.windowMs);
+   return {
+     take(key, n, now = Date.now()) {</pre><pre>// The budget&#39;s window is exclusive at its end: a unit taken at t=0 is free again at t=windowMs.
+import { describe, expect, it } from &quot;vitest&quot;;
+import { budget } from &quot;../lib/budget&quot;;
+
+describe(&quot;wallet budget window edge&quot;, () =&gt; {
+  it(&quot;frees a unit exactly when the window has passed, and not one millisecond earlier&quot;, () =&gt; {
+    const W = 1000;
+    const b = budget({ perKey: 1, total: 1, windowMs: W });
+    expect(b.take(&quot;a&quot;, 1, 0)).toBe(true);
+    expect(b.take(&quot;a&quot;, 1, W - 1)).toBe(false);
+    expect(b.take(&quot;a&quot;, 1, W)).toBe(true);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 25</strong> · lib/budget.ts:14 · ArithmeticOperator</p>
+<pre>const fresh = (list: number[], now: number) =&gt; list.filter((t) =&gt; now - t &lt; opts.windowMs);</pre>
+<p>Mutation: <code>now + t</code></p>
+<p>Test: <code>test/budget-window.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/lib/budget.ts
++++ b/lib/budget.ts
+@@ -12,5 +12,5 @@
+   const used = new Map&lt;string, number[]&gt;();
+   let all: number[] = [];
+-  const fresh = (list: number[], now: number) =&gt; list.filter((t) =&gt; now - t &lt; opts.windowMs);
++  const fresh = (list: number[], now: number) =&gt; list.filter((t) =&gt; now + t &lt; opts.windowMs);
+   return {
+     take(key, n, now = Date.now()) {</pre><pre>// F-2: the window must count elapsed time (now - t), so an old take still counts until it ages out.
+import { describe, expect, it } from &quot;vitest&quot;;
+import { budget } from &quot;../lib/budget&quot;;
+
+describe(&quot;wallet budget window&quot;, () =&gt; {
+  it(&quot;still counts a unit taken 50s ago against perKey within a 60s window&quot;, () =&gt; {
+    const b = budget({ perKey: 1, total: 100, windowMs: 60000 });
+    expect(b.take(&quot;a&quot;, 1, 50000)).toBe(true);
+    expect(b.take(&quot;a&quot;, 1, 100000)).toBe(false);
+  });
+  it(&quot;frees a unit taken at t=0 once the window has passed at now=100000&quot;, () =&gt; {
+    const b = budget({ perKey: 1, total: 1, windowMs: 60000 });
+    expect(b.take(&quot;a&quot;, 1, 0)).toBe(true);
+    expect(b.take(&quot;a&quot;, 1, 100000)).toBe(true);
+  });
+  it(&quot;counts a unit taken 50s ago against the total within a 60s window&quot;, () =&gt; {
+    const b = budget({ perKey: 10, total: 1, windowMs: 60000 });
+    expect(b.take(&quot;a&quot;, 1, 50000)).toBe(true);
+    expect(b.take(&quot;b&quot;, 1, 100000)).toBe(false);
+  });
+});
+</pre></details></article>
+<article class="card caught"><span class="stamp">Caught</span>
+<p><strong>Mutant 67</strong> · lib/budget.ts:37 · BlockStatement</p>
+<pre>const num = (v: string | undefined, d: number) =&gt; {</pre>
+<p>Mutation: <code>{}</code></p>
+<p>Test: <code>test/budget-config.test.ts</code></p><details><summary>Diff and test</summary><pre>--- a/lib/budget.ts
++++ b/lib/budget.ts
+@@ -35,8 +35,5 @@
+ }
+ 
+-const num = (v: string | undefined, d: number) =&gt; {
+-  const n = Number(v);
+-  return Number.isInteger(n) &amp;&amp; n &gt; 0 ? n : d;
+-};
++const num = (v: string | undefined, d: number) =&gt; {};
+ 
+ /** The app&#39;s budget: by default 16 new wallets per visitor and 300 in total per hour. */</pre><pre>// F-2: the wallet budget&#39;s limits come from env vars, with safe defaults when they are unset or invalid.
+import { afterEach, beforeEach, describe, expect, it, vi } from &quot;vitest&quot;;
+
+const KEYS = [&quot;OWO_WALLETS_PER_VISITOR&quot;, &quot;OWO_WALLETS_PER_HOUR&quot;] as const;
+const saved: Record&lt;string, string | undefined&gt; = {};
+
+// lib/budget.ts reads env at import time, so each case loads a fresh copy of the module.
+async function loadWalletBudget(env: Partial&lt;Record&lt;(typeof KEYS)[number], string&gt;&gt;) {
+  for (const k of KEYS) {
+    if (env[k] === undefined) delete process.env[k];
+    else process.env[k] = env[k];
+  }
+  vi.resetModules();
+  const mod = await import(&quot;../lib/budget&quot;);
+  return mod.walletBudget;
+}
+
+beforeEach(() =&gt; {
+  for (const k of KEYS) saved[k] = process.env[k];
+});
+
+afterEach(() =&gt; {
+  for (const k of KEYS) {
+    if (saved[k] === undefined) delete process.env[k];
+    else process.env[k] = saved[k];
+  }
+  vi.resetModules();
+});
+
+describe(&quot;wallet budget configuration&quot;, () =&gt; {
+  it(&quot;defaults to 16 new wallets per visitor and 300 in total per hour when unset&quot;, async () =&gt; {
+    const b = await loadWalletBudget({});
+    expect(b.take(&quot;visitor&quot;, 16, 0)).toBe(true);
+    expect(b.take(&quot;visitor&quot;, 1, 0)).toBe(false);
+
+    // 18 visitors at 16 = 288, then 12 more fills the total of 300.
+    const other = await loadWalletBudget({});
+    for (let i = 0; i &lt; 18; i++) expect(other.take(`v${i}`, 16, 0)).toBe(true);
+    expect(other.take(&quot;last&quot;, 12, 0)).toBe(true);
+    expect(other.take(&quot;extra&quot;, 1, 0)).toBe(false);
+  });
+
+  it(&quot;uses a valid positive integer override from the env&quot;, async () =&gt; {
+    const b = await loadWalletBudget({ OWO_WALLETS_PER_VISITOR: &quot;5&quot;, OWO_WALLETS_PER_HOUR: &quot;7&quot; });
+    expect(b.take(&quot;visitor&quot;, 5, 0)).toBe(true);
+    expect(b.take(&quot;visitor&quot;, 1, 0)).toBe(false);
+
+    expect(b.take(&quot;a&quot;, 2, 0)).toBe(true);
+    expect(b.take(&quot;b&quot;, 1, 0)).toBe(false);
+  });
+
+  it.each([&quot;abc&quot;, &quot;0&quot;, &quot;-1&quot;, &quot;1.5&quot;])(&quot;falls back to the default when the env value is %s&quot;, async (bad) =&gt; {
+    const b = await loadWalletBudget({ OWO_WALLETS_PER_VISITOR: bad, OWO_WALLETS_PER_HOUR: bad });
+    expect(b.take(&quot;visitor&quot;, 16, 0)).toBe(true);
+    expect(b.take(&quot;visitor&quot;, 1, 0)).toBe(false);
+
+    const fresh = await loadWalletBudget({ OWO_WALLETS_PER_VISITOR: bad, OWO_WALLETS_PER_HOUR: bad });
+    for (let i = 0; i &lt; 18; i++) expect(fresh.take(`v${i}`, 16, 0)).toBe(true);
+    expect(fresh.take(&quot;last&quot;, 12, 0)).toBe(true);
+    expect(fresh.take(&quot;extra&quot;, 1, 0)).toBe(false);
+  });
+});
+</pre></details></article></div>
+<h2>At large (1)</h2><div class="cards"><article class="card atlarge"><span class="stamp">At large</span>
+<p><strong>Mutant 34</strong> · lib/budget.ts:18 · ArrayDeclaration</p>
+<pre>const mine = fresh(used.get(key) ?? [], now);</pre>
+<p>Mutation: <code>[&quot;Stryker was here&quot;]</code></p>
+<p>The test writer created 0 new files.</p></article></div>
+<h2>Harmless (8)</h2><div class="cards"><article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 29</strong> · lib/budget.ts:17 · ConditionalExpression</p>
+<pre>if (n &lt;= 0) return true;</pre>
+<p>Mutation: <code>false</code></p>
+<p>For valid inputs (numeric n, non-negative limits) the mutant is unobservable. Both counters only grow through checked pushes, so mine.length &lt;= perKey and all.length &lt;= total always hold. For n &lt;= 0 the mutant&#39;s guard (mine.length + n &gt; perKey, or all.length + n &gt; total) is therefore false, and the loop does nothing, so it returns true just as the original does. The only extra effects are a used.set and a possible prune, which only drop keys whose windows are already empty, so take() returns the same results. The mutant diverges only for negative limits or non-numeric n, which are misconfigurations.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 30</strong> · lib/budget.ts:17 · EqualityOperator</p>
+<pre>if (n &lt;= 0) return true;</pre>
+<p>Mutation: <code>n &lt; 0</code></p>
+<p>For n == 0, the original returns true before touching state. The mutant falls through, but with n = 0 the budget check cannot fail: mine.length and all.length never exceed their limits because pushes only happen within budget, so the guard is false and the loop pushes nothing. The only side effect is used.set(key, []) (plus pruning). A missing key and an empty array both read as [] via `used.get(key) ?? []`, so every later decision is identical. The return value and all observable budget behaviour are unchanged.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 47</strong> · lib/budget.ts:21 · CallExpression</p>
+<pre>used.set(key, mine);</pre>
+<p>Mutation: <code>;</code></p>
+<p>Removing used.set(key, mine) on the rejection path only changes whether the pruned array is written back to the map. Every read goes through fresh(), which filters out expired timestamps, so the result of take() is the same either way. The only difference is that expired timestamps stay in the map until the next successful take or the size-based cleanup, and that is not observable through take()&#39;s return value. This assumes fresh() is pure and does not mutate its input.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 57</strong> · lib/budget.ts:29 · ConditionalExpression</p>
+<pre>if (used.size &gt; 5000) {</pre>
+<p>Mutation: <code>true</code></p>
+<p>The pruning loop only deletes map entries whose timestamps are all expired. `fresh([], now)` and `fresh(expiredList, now)` both yield an empty array, and `take` reads a missing key as `used.get(key) ?? []`, so a deleted key behaves identically to a present key with no fresh timestamps. The current key always has a non-empty `mine` at that point, so it is never deleted. `all` is unaffected. Running the prune on every call only changes `used.size` and the amount of memory held, and nothing in the shown code exposes either. The one residual risk is a size or introspection accessor elsewhere in the module that the shown code does not reveal.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 58</strong> · lib/budget.ts:29 · ConditionalExpression</p>
+<pre>if (used.size &gt; 5000) {</pre>
+<p>Mutation: <code>false</code></p>
+<p>The pruning loop only deletes map entries whose timestamps are all expired. A missing key and an expired key both yield an empty list via `fresh(used.get(key) ?? [], now)`, so every `take` result is identical with or without the pruning. The mutant changes only memory retention of stale keys, which the public behaviour cannot reveal.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 60</strong> · lib/budget.ts:29 · EqualityOperator</p>
+<pre>if (used.size &gt; 5000) {</pre>
+<p>Mutation: <code>used.size &lt;= 5000</code></p>
+<p>Eviction only deletes keys whose timestamp lists are all expired. A missing key and an all-expired key both yield fresh(...) = [] in take(), so every return value is identical either way. The mutant only changes internal map size and when eviction runs (it stops bounding memory above 5000 keys and runs a scan on small maps). That is not observable through take() and no public test can detect it.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 59</strong> · lib/budget.ts:29 · EqualityOperator</p>
+<pre>if (used.size &gt; 5000) {</pre>
+<p>Mutation: <code>used.size &gt;= 5000</code></p>
+<p>The prune only deletes map entries whose timestamps are all expired. Such an entry behaves exactly like a missing key, since `fresh(used.get(key) ?? [], now)` yields `[]` either way. The current key always has fresh timestamps (n &gt; 0 was just pushed), so it is never deleted. Changing `&gt;` to `&gt;=` only shifts when the prune runs, at size 5000 instead of 5001. Return values of `take` are identical, and nothing visible to callers depends on the map&#39;s size.</p></article>
+<article class="card harmless"><span class="stamp">Harmless</span>
+<p><strong>Mutant 17</strong> · lib/budget.ts:13 · ArrayDeclaration</p>
+<pre>let all: number[] = [];</pre>
+<p>Mutation: <code>[&quot;Stryker was here&quot;]</code></p>
+<p>The sentinel string is filtered out before it can affect anything. Every take call with n &gt; 0 runs `all = fresh(all, now)` before reading `all.length`, and `now - &quot;Stryker was here&quot;` is NaN, so `NaN &lt; windowMs` is false for any windowMs. The sentinel is therefore removed on the first real take, before the total check. Calls with n &lt;= 0 return early without reading `all`. Observable behaviour is identical for all inputs.</p></article></div>
+<details><summary><h2>Skipped (0)</h2></summary><p>None.</p></details>
+<footer>web</footer>
+</main>
+</body>
+</html>
