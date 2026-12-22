@@ -55,17 +55,17 @@ JSON
 {
   "workspaceRoot": "$root",
   "tests": {
-    "fileCommand": "npx vitest run {file}",
-    "suiteCommand": "npx vitest run",
+    "fileCommand": "pnpm exec vitest run {file}",
+    "suiteCommand": "pnpm exec vitest run",
     "globs": ["test/**/*.test.ts"]
   },
-  "stryker": { "command": "npx stryker run", "report": "reports/mutation/mutation.json" },
+  "stryker": { "command": "pnpm exec stryker run", "report": "reports/mutation/mutation.json" },
   "referee": { "runs": 3, "timeoutMs": 60000 }
 }
 JSON
   fi
 
   # A night on a failing suite is wasted: set -e stops here.
-  (cd "$dir" && npx vitest run)
+  pnpm --dir "$dir" exec vitest run
 done
 echo "target ready"
