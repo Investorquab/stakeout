@@ -74,7 +74,7 @@ On [Owo-ledger](https://github.com/Investorquab/Owo-legder), a real TypeScript m
 
 | Package | Survivors | Worked through | Tests kept | Refused | Harmless (with a reason) | Cost | Mutation score |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `packages/core` | 391 | 369, then stopped at its $10 limit | **335** | 4 | 16 (and 14 skipped) | $10.00 | 61.4% → **96.1% measured** (91.8% projected) |
+| `packages/core` | 391 | 369, then stopped at its $10 limit | **335** | 4 | 16 (and 14 skipped) | $10.00 | 61.4% → **96.3% measured** (91.8% projected) |
 | `packages/sources` | 213 | all 213 | **207** | 0 | 6 | $5.66 | 62.6% → **89.6%** projected |
 | `apps/web` | 749 | still running at the time of writing | | | | | 43.8% before |
 
@@ -82,9 +82,9 @@ On [Owo-ledger](https://github.com/Investorquab/Owo-legder), a real TypeScript m
 - **Cost:** under $16 of model spend for 542 proven tests, about 3 cents each.
 - **Kept on the first try:** 537 of 542. The Referee's refusals were tests that did not catch their mutant (3) or a writer that broke the rules (1).
 - **Checked again by hand:** 8 kept tests picked at random were re-judged on a clean checkout; all 8 were kept again.
-- **Measured on core:** Stryker was run again on the pull request's branch with all 335 tests in place: **1055 of 1098 mutants killed, 96.08%** (from 675 of 1100, 61.36%), with the same config and mutants. Higher than projected because one test often catches several mutants. The report is in `runs/2026-12-22-vps-core/after/`.
+- **Measured on core:** Stryker was run again on the pull request's branch with all 335 tests in place: **1057 of 1098 mutants killed, 96.27%** (from 675 of 1100, 61.36%), with the same config and mutants. Higher than projected because one test often catches several mutants. The report is in `runs/2026-12-22-vps-core/after/`.
 - **"Projected"** means: if every kept test is merged. The Gatekeeper runs them all together before opening the pull request and drops any that break the suite (none were dropped for core).
-- **The pull request:** [Investorquab/Owo-legder#1](https://github.com/Investorquab/Owo-legder/pull/1). SonarQube's gate on it **failed** on duplicated lines in the new tests (12.4%, limit 3%): 335 files repeating the same setup. The gate was not weakened; the duplication goes back to Tirion to move into shared helpers, then every test is checked again.
+- **The pull request:** [Investorquab/Owo-legder#1](https://github.com/Investorquab/Owo-legder/pull/1). SonarQube's gate on it **failed** at first, on duplicated lines in the new tests (12.4%, limit 3%: 335 files repeating the same setup), and the repo's own `tsc` and `biome` found 13 type errors and 71 lint errors that the Referee, which only runs tests, had not looked for. The gate was not weakened: Tirion moved the setup into shared helpers and fixed the errors without changing any assertion (642 tests before and after). The gate now **passes** (2.0% duplication). The Gatekeeper has since learned to run the target's own checks (`checkCommands`) before it opens a pull request.
 
 **What went wrong, honestly:**
 - The first start on the VPS failed three times with `tsx: not found` (a bug in `deploy/night.sh`, now fixed); the unit was fixed and restarted at 01:16:41 before the night began.
