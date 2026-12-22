@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { chatCompletionsModel, type ModelProvider } from "@future-agi/omega-core";
 import { VERSION } from "@stakeout/core";
 import { budgetFromEnv, modelSettings } from "./config.js";
+import { runGate } from "./gate.js";
 import { type NightOptions, runNight } from "./night.js";
 import { writeReport } from "./report.js";
 import { scriptedOpening } from "./scripted.js";
@@ -12,6 +13,7 @@ import { scriptedOpening } from "./scripted.js";
 export const USAGE = [
   "usage: stakeout night --target <dir> [--night <id>] [--max-mutants N] [--budget <usd>] [--scripted]",
   "       stakeout report --night <id> [--scripted]",
+  "       stakeout gate --night <id> --target <package dir> [--dry-run]",
 ].join("\n");
 
 export function banner(): string {
@@ -19,7 +21,9 @@ export function banner(): string {
 }
 
 export type Command =
-  { command: "night"; options: NightOptions } | { command: "report"; night: string; scripted: boolean };
+  | { command: "night"; options: NightOptions }
+  | { command: "report"; night: string; scripted: boolean }
+  | { command: "gate"; night: string; target: string; dryRun: boolean };
 
 /** The command and its options; throws with the usage lines on anything else. */
 export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): Command {
@@ -32,8 +36,17 @@ export function parseCli(argv: string[], env: NodeJS.ProcessEnv = process.env): 
       "max-mutants": { type: "string" },
       scripted: { type: "boolean" },
       budget: { type: "string" },
+      "dry-run": { type: "boolean" },
     },
   });
+  if (positionals.length === 1 && positionals[0] === "gate" && values.night && values.target) {
+    const { night, target } = values;
+    return { command: "gate", night, target, dryRun: values["dry-run"] ?? false };
+  }
+  // Only the gate has a dry run: a night or report must not take it for one.
+  if (values["dry-run"]) {
+    throw new Error(USAGE);
+  }
   if (positionals.length === 1 && positionals[0] === "report" && values.night) {
     return { command: "report", night: values.night, scripted: values.scripted ?? false };
   }
@@ -93,6 +106,16 @@ async function main(argv: string[]): Promise<void> {
     // The same folder a night of that id uses.
     const nightDir = path.resolve("runs", cli.night);
     await writeReport(nightDir, { model: openingModel(cli.scripted), log: onLog });
+    return;
+  }
+  if (cli.command === "gate") {
+    const record = await runGate({ night: cli.night, target: cli.target, dryRun: cli.dryRun, log: onLog });
+    if (record?.stopped !== undefined && record.dropped.length > 0) {
+      process.exitCode = 1;
+    }
+    if (record !== undefined) {
+      console.log(`to show this in the report: stakeout report --night ${cli.night}`);
+    }
     return;
   }
   const stopping = new AbortController();
