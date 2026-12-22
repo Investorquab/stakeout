@@ -1,0 +1,2300 @@
+{
+  "night": "2026-12-22-vps-sources",
+  "branch": "stakeout/2026-12-22-vps-sources",
+  "added": [
+    {
+      "path": "test/coingecko-windows.test.ts",
+      "mutants": [
+        {
+          "id": "3",
+          "file": "src/coingecko.ts",
+          "line": 109,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-key.test.ts",
+      "mutants": [
+        {
+          "id": "20",
+          "file": "src/coingecko.ts",
+          "line": 132,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-concurrency.test.ts",
+      "mutants": [
+        {
+          "id": "39",
+          "file": "src/coingecko.ts",
+          "line": 142,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-retry.test.ts",
+      "mutants": [
+        {
+          "id": "36",
+          "file": "src/coingecko.ts",
+          "line": 139,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-optional-params.test.ts",
+      "mutants": [
+        {
+          "id": "42",
+          "file": "src/coingecko.ts",
+          "line": 147,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/security/history-limit-message.test.ts",
+      "mutants": [
+        {
+          "id": "59",
+          "file": "src/coingecko.ts",
+          "line": 161,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/wallet-transfers.test.ts",
+      "mutants": [
+        {
+          "id": "69",
+          "file": "src/coingecko.ts",
+          "line": 185,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-transfers.test.ts",
+      "mutants": [
+        {
+          "id": "70",
+          "file": "src/coingecko.ts",
+          "line": 187,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-concurrency.stakeout-83.test.ts",
+      "mutants": [
+        {
+          "id": "83",
+          "file": "src/coingecko.ts",
+          "line": 220,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pool-candles-limit.test.ts",
+      "mutants": [
+        {
+          "id": "89",
+          "file": "src/coingecko.ts",
+          "line": 234,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-ohlcv.test.ts",
+      "mutants": [
+        {
+          "id": "90",
+          "file": "src/coingecko.ts",
+          "line": 235,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-ohlcv.stakeout-93.test.ts",
+      "mutants": [
+        {
+          "id": "93",
+          "file": "src/coingecko.ts",
+          "line": 237,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-empty-intervals.test.ts",
+      "mutants": [
+        {
+          "id": "94",
+          "file": "src/coingecko.ts",
+          "line": 237,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/tokens-batch.test.ts",
+      "mutants": [
+        {
+          "id": "98",
+          "file": "src/coingecko.ts",
+          "line": 244,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/coingecko-token-batches.test.ts",
+      "mutants": [
+        {
+          "id": "102",
+          "file": "src/coingecko.ts",
+          "line": 245,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/tokens-batch.stakeout-105.test.ts",
+      "mutants": [
+        {
+          "id": "105",
+          "file": "src/coingecko.ts",
+          "line": 247,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/group-network.test.ts",
+      "mutants": [
+        {
+          "id": "111",
+          "file": "src/group.ts",
+          "line": 40,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/fetch-network.test.ts",
+      "mutants": [
+        {
+          "id": "110",
+          "file": "src/group.ts",
+          "line": 40,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-moves.test.ts",
+      "mutants": [
+        {
+          "id": "118",
+          "file": "src/group.ts",
+          "line": 45,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-complete.test.ts",
+      "mutants": [
+        {
+          "id": "119",
+          "file": "src/group.ts",
+          "line": 46,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/security/sol-gating.test.ts",
+      "mutants": [
+        {
+          "id": "120",
+          "file": "src/group.ts",
+          "line": 47,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/security/sol-gate.test.ts",
+      "mutants": [
+        {
+          "id": "122",
+          "file": "src/group.ts",
+          "line": 47,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/group-readsol.test.ts",
+      "mutants": [
+        {
+          "id": "123",
+          "file": "src/group.ts",
+          "line": 47,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-reads.test.ts",
+      "mutants": [
+        {
+          "id": "125",
+          "file": "src/group.ts",
+          "line": 47,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-trades.test.ts",
+      "mutants": [
+        {
+          "id": "131",
+          "file": "src/group.ts",
+          "line": 50,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-window.test.ts",
+      "mutants": [
+        {
+          "id": "132",
+          "file": "src/group.ts",
+          "line": 53,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-window.stakeout-133.test.ts",
+      "mutants": [
+        {
+          "id": "133",
+          "file": "src/group.ts",
+          "line": 54,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-limit.test.ts",
+      "mutants": [
+        {
+          "id": "134",
+          "file": "src/group.ts",
+          "line": 55,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/security/trade-sig-exclusion.test.ts",
+      "mutants": [
+        {
+          "id": "135",
+          "file": "src/group.ts",
+          "line": 57,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-filter.test.ts",
+      "mutants": [
+        {
+          "id": "137",
+          "file": "src/group.ts",
+          "line": 57,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-signatures.test.ts",
+      "mutants": [
+        {
+          "id": "136",
+          "file": "src/group.ts",
+          "line": 57,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-completeness.test.ts",
+      "mutants": [
+        {
+          "id": "139",
+          "file": "src/group.ts",
+          "line": 58,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol-limit.stakeout-144.test.ts",
+      "mutants": [
+        {
+          "id": "144",
+          "file": "src/group.ts",
+          "line": 59,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-moves-cap.test.ts",
+      "mutants": [
+        {
+          "id": "145",
+          "file": "src/group.ts",
+          "line": 59,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/group-sol.test.ts",
+      "mutants": [
+        {
+          "id": "147",
+          "file": "src/group.ts",
+          "line": 61,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-network.stakeout-150.test.ts",
+      "mutants": [
+        {
+          "id": "150",
+          "file": "src/group.ts",
+          "line": 74,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/group-learn-tokens.test.ts",
+      "mutants": [
+        {
+          "id": "152",
+          "file": "src/group.ts",
+          "line": 77,
+          "mutator": "CallExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-unknown-from-token.test.ts",
+      "mutants": [
+        {
+          "id": "155",
+          "file": "src/group.ts",
+          "line": 81,
+          "mutator": "CallExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-token-lookup.test.ts",
+      "mutants": [
+        {
+          "id": "156",
+          "file": "src/group.ts",
+          "line": 82,
+          "mutator": "CallExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-unknown-mints.test.ts",
+      "mutants": [
+        {
+          "id": "157",
+          "file": "src/group.ts",
+          "line": 85,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-known-mints.test.ts",
+      "mutants": [
+        {
+          "id": "161",
+          "file": "src/group.ts",
+          "line": 86,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-known-tokens.test.ts",
+      "mutants": [
+        {
+          "id": "163",
+          "file": "src/group.ts",
+          "line": 86,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/group-events.test.ts",
+      "mutants": [
+        {
+          "id": "171",
+          "file": "src/group.ts",
+          "line": 91,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/group-delivery.test.ts",
+      "mutants": [
+        {
+          "id": "172",
+          "file": "src/group.ts",
+          "line": 92,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/group-swap-sigs.test.ts",
+      "mutants": [
+        {
+          "id": "190",
+          "file": "src/group.ts",
+          "line": 113,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/group-swap-sigs.stakeout-192.test.ts",
+      "mutants": [
+        {
+          "id": "192",
+          "file": "src/group.ts",
+          "line": 113,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/group-swap-sigs.stakeout-194.test.ts",
+      "mutants": [
+        {
+          "id": "194",
+          "file": "src/group.ts",
+          "line": 113,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/group-swap-sigs.stakeout-195.test.ts",
+      "mutants": [
+        {
+          "id": "195",
+          "file": "src/group.ts",
+          "line": 113,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/group-suggest-kinds.test.ts",
+      "mutants": [
+        {
+          "id": "202",
+          "file": "src/group.ts",
+          "line": 116,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/suggest-direction.test.ts",
+      "mutants": [
+        {
+          "id": "207",
+          "file": "src/group.ts",
+          "line": 118,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/suggest-order.test.ts",
+      "mutants": [
+        {
+          "id": "214",
+          "file": "src/group.ts",
+          "line": 122,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/suggest-both-directions.test.ts",
+      "mutants": [
+        {
+          "id": "219",
+          "file": "src/group.ts",
+          "line": 123,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/suggest-threshold.test.ts",
+      "mutants": [
+        {
+          "id": "223",
+          "file": "src/group.ts",
+          "line": 124,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/suggest-order.stakeout-225.test.ts",
+      "mutants": [
+        {
+          "id": "225",
+          "file": "src/group.ts",
+          "line": 125,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/http-error.test.ts",
+      "mutants": [
+        {
+          "id": "227",
+          "file": "src/http.ts",
+          "line": 9,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.test.ts",
+      "mutants": [
+        {
+          "id": "237",
+          "file": "src/http.ts",
+          "line": 38,
+          "mutator": "UpdateOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-244.test.ts",
+      "mutants": [
+        {
+          "id": "244",
+          "file": "src/http.ts",
+          "line": 42,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http.test.ts",
+      "mutants": [
+        {
+          "id": "241",
+          "file": "src/http.ts",
+          "line": 39,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-249.test.ts",
+      "mutants": [
+        {
+          "id": "249",
+          "file": "src/http.ts",
+          "line": 42,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-250.test.ts",
+      "mutants": [
+        {
+          "id": "250",
+          "file": "src/http.ts",
+          "line": 42,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http.stakeout-251.test.ts",
+      "mutants": [
+        {
+          "id": "251",
+          "file": "src/http.ts",
+          "line": 42,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http.stakeout-254.test.ts",
+      "mutants": [
+        {
+          "id": "254",
+          "file": "src/http.ts",
+          "line": 43,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-256.test.ts",
+      "mutants": [
+        {
+          "id": "256",
+          "file": "src/http.ts",
+          "line": 43,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-257.test.ts",
+      "mutants": [
+        {
+          "id": "257",
+          "file": "src/http.ts",
+          "line": 43,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http-error-body.test.ts",
+      "mutants": [
+        {
+          "id": "260",
+          "file": "src/http.ts",
+          "line": 43,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-263.test.ts",
+      "mutants": [
+        {
+          "id": "263",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-262.test.ts",
+      "mutants": [
+        {
+          "id": "262",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/retry-backoff.test.ts",
+      "mutants": [
+        {
+          "id": "264",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-265.test.ts",
+      "mutants": [
+        {
+          "id": "265",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-266.test.ts",
+      "mutants": [
+        {
+          "id": "266",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/retry-after.test.ts",
+      "mutants": [
+        {
+          "id": "267",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http-backoff.test.ts",
+      "mutants": [
+        {
+          "id": "269",
+          "file": "src/http.ts",
+          "line": 45,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/http-post.test.ts",
+      "mutants": [
+        {
+          "id": "276",
+          "file": "src/http.ts",
+          "line": 59,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/http.stakeout-277.test.ts",
+      "mutants": [
+        {
+          "id": "277",
+          "file": "src/http.ts",
+          "line": 59,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/http.stakeout-278.test.ts",
+      "mutants": [
+        {
+          "id": "278",
+          "file": "src/http.ts",
+          "line": 59,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/http-post.stakeout-279.test.ts",
+      "mutants": [
+        {
+          "id": "279",
+          "file": "src/http.ts",
+          "line": 62,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/http-default-retry.test.ts",
+      "mutants": [
+        {
+          "id": "232",
+          "file": "src/http.ts",
+          "line": 25,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/http-retry.stakeout-233.test.ts",
+      "mutants": [
+        {
+          "id": "233",
+          "file": "src/http.ts",
+          "line": 28,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.test.ts",
+      "mutants": [
+        {
+          "id": "468",
+          "file": "src/pricing.ts",
+          "line": 6,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/candle-at.test.ts",
+      "mutants": [
+        {
+          "id": "469",
+          "file": "src/pricing.ts",
+          "line": 6,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-470.test.ts",
+      "mutants": [
+        {
+          "id": "470",
+          "file": "src/pricing.ts",
+          "line": 7,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-471.test.ts",
+      "mutants": [
+        {
+          "id": "471",
+          "file": "src/pricing.ts",
+          "line": 7,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/candle-at.stakeout-473.test.ts",
+      "mutants": [
+        {
+          "id": "473",
+          "file": "src/pricing.ts",
+          "line": 7,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-475.test.ts",
+      "mutants": [
+        {
+          "id": "475",
+          "file": "src/pricing.ts",
+          "line": 7,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/nil-pricing.test.ts",
+      "mutants": [
+        {
+          "id": "494",
+          "file": "src/pricing.ts",
+          "line": 35,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fill-swap-prices.test.ts",
+      "mutants": [
+        {
+          "id": "502",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-no-pool.test.ts",
+      "mutants": [
+        {
+          "id": "503",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fill-swap-prices.stakeout-505.test.ts",
+      "mutants": [
+        {
+          "id": "505",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-half-priced.test.ts",
+      "mutants": [
+        {
+          "id": "506",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-508.test.ts",
+      "mutants": [
+        {
+          "id": "508",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/fill-swap-sold.test.ts",
+      "mutants": [
+        {
+          "id": "507",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/fill-swap-prices.stakeout-509.test.ts",
+      "mutants": [
+        {
+          "id": "509",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-fill.test.ts",
+      "mutants": [
+        {
+          "id": "510",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-passthrough.test.ts",
+      "mutants": [
+        {
+          "id": "511",
+          "file": "src/pricing.ts",
+          "line": 50,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-513.test.ts",
+      "mutants": [
+        {
+          "id": "513",
+          "file": "src/pricing.ts",
+          "line": 54,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-bought-leg.test.ts",
+      "mutants": [
+        {
+          "id": "516",
+          "file": "src/pricing.ts",
+          "line": 56,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-524.test.ts",
+      "mutants": [
+        {
+          "id": "524",
+          "file": "src/pricing.ts",
+          "line": 80,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/no-market-evidence.test.ts",
+      "mutants": [
+        {
+          "id": "528",
+          "file": "src/pricing.ts",
+          "line": 85,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/no-market-evidence.stakeout-527.test.ts",
+      "mutants": [
+        {
+          "id": "527",
+          "file": "src/pricing.ts",
+          "line": 81,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing.stakeout-529.test.ts",
+      "mutants": [
+        {
+          "id": "529",
+          "file": "src/pricing.ts",
+          "line": 87,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/no-market-evidence.stakeout-530.test.ts",
+      "mutants": [
+        {
+          "id": "530",
+          "file": "src/pricing.ts",
+          "line": 87,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/no-market.test.ts",
+      "mutants": [
+        {
+          "id": "536",
+          "file": "src/pricing.ts",
+          "line": 88,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/no-market-evidence.stakeout-538.test.ts",
+      "mutants": [
+        {
+          "id": "538",
+          "file": "src/pricing.ts",
+          "line": 88,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/no-market-evidence.stakeout-540.test.ts",
+      "mutants": [
+        {
+          "id": "540",
+          "file": "src/pricing.ts",
+          "line": 88,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/check-trade-prices.test.ts",
+      "mutants": [
+        {
+          "id": "550",
+          "file": "src/pricing.ts",
+          "line": 108,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/check-trade-prices.stakeout-552.test.ts",
+      "mutants": [
+        {
+          "id": "552",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-check-candidates.test.ts",
+      "mutants": [
+        {
+          "id": "554",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/check-trade-candidates.test.ts",
+      "mutants": [
+        {
+          "id": "555",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-checks.test.ts",
+      "mutants": [
+        {
+          "id": "556",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-price-filter.test.ts",
+      "mutants": [
+        {
+          "id": "557",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/checkTradePrices.test.ts",
+      "mutants": [
+        {
+          "id": "558",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/check-trade-prices.stakeout-559.test.ts",
+      "mutants": [
+        {
+          "id": "559",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-check-selection.test.ts",
+      "mutants": [
+        {
+          "id": "560",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-price-candidates.test.ts",
+      "mutants": [
+        {
+          "id": "561",
+          "file": "src/pricing.ts",
+          "line": 110,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-price-check.test.ts",
+      "mutants": [
+        {
+          "id": "566",
+          "file": "src/pricing.ts",
+          "line": 112,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-price-checks.test.ts",
+      "mutants": [
+        {
+          "id": "569",
+          "file": "src/pricing.ts",
+          "line": 113,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-cap.test.ts",
+      "mutants": [
+        {
+          "id": "573",
+          "file": "src/pricing.ts",
+          "line": 117,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-sampling.test.ts",
+      "mutants": [
+        {
+          "id": "574",
+          "file": "src/pricing.ts",
+          "line": 117,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-price-sampling.test.ts",
+      "mutants": [
+        {
+          "id": "576",
+          "file": "src/pricing.ts",
+          "line": 117,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-check.test.ts",
+      "mutants": [
+        {
+          "id": "584",
+          "file": "src/pricing.ts",
+          "line": 122,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-check-options.test.ts",
+      "mutants": [
+        {
+          "id": "586",
+          "file": "src/pricing.ts",
+          "line": 126,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-price-check.stakeout-585.test.ts",
+      "mutants": [
+        {
+          "id": "585",
+          "file": "src/pricing.ts",
+          "line": 123,
+          "mutator": "ArithmeticOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-check.stakeout-588.test.ts",
+      "mutants": [
+        {
+          "id": "588",
+          "file": "src/pricing.ts",
+          "line": 128,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/pricing-checks.stakeout-600.test.ts",
+      "mutants": [
+        {
+          "id": "600",
+          "file": "src/pricing.ts",
+          "line": 145,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/price-check.test.ts",
+      "mutants": [
+        {
+          "id": "602",
+          "file": "src/pricing.ts",
+          "line": 145,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-retry.test.ts",
+      "mutants": [
+        {
+          "id": "610",
+          "file": "src/rpc.ts",
+          "line": 39,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-request-ids.test.ts",
+      "mutants": [
+        {
+          "id": "612",
+          "file": "src/rpc.ts",
+          "line": 43,
+          "mutator": "UpdateOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-envelope.test.ts",
+      "mutants": [
+        {
+          "id": "614",
+          "file": "src/rpc.ts",
+          "line": 47,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-error.test.ts",
+      "mutants": [
+        {
+          "id": "616",
+          "file": "src/rpc.ts",
+          "line": 50,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-signatures-limit.test.ts",
+      "mutants": [
+        {
+          "id": "626",
+          "file": "src/rpc.ts",
+          "line": 72,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-signatures-limit.stakeout-629.test.ts",
+      "mutants": [
+        {
+          "id": "629",
+          "file": "src/rpc.ts",
+          "line": 72,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-empty-page.test.ts",
+      "mutants": [
+        {
+          "id": "636",
+          "file": "src/rpc.ts",
+          "line": 77,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-null-blocktime.test.ts",
+      "mutants": [
+        {
+          "id": "642",
+          "file": "src/rpc.ts",
+          "line": 79,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-window-boundary.test.ts",
+      "mutants": [
+        {
+          "id": "648",
+          "file": "src/rpc.ts",
+          "line": 80,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-window.test.ts",
+      "mutants": [
+        {
+          "id": "650",
+          "file": "src/rpc.ts",
+          "line": 80,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-window.stakeout-651.test.ts",
+      "mutants": [
+        {
+          "id": "651",
+          "file": "src/rpc.ts",
+          "line": 80,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-paging.test.ts",
+      "mutants": [
+        {
+          "id": "654",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-window-stop.test.ts",
+      "mutants": [
+        {
+          "id": "655",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-paging.stakeout-656.test.ts",
+      "mutants": [
+        {
+          "id": "656",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-null-blocktime.stakeout-657.test.ts",
+      "mutants": [
+        {
+          "id": "657",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-paging.stakeout-658.test.ts",
+      "mutants": [
+        {
+          "id": "658",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-window-paging.test.ts",
+      "mutants": [
+        {
+          "id": "659",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-paging-boundary.test.ts",
+      "mutants": [
+        {
+          "id": "660",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-signatures-up-to.test.ts",
+      "mutants": [
+        {
+          "id": "662",
+          "file": "src/rpc.ts",
+          "line": 86,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-limit.test.ts",
+      "mutants": [
+        {
+          "id": "663",
+          "file": "src/rpc.ts",
+          "line": 86,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-paging.stakeout-661.test.ts",
+      "mutants": [
+        {
+          "id": "661",
+          "file": "src/rpc.ts",
+          "line": 83,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-limit.stakeout-664.test.ts",
+      "mutants": [
+        {
+          "id": "664",
+          "file": "src/rpc.ts",
+          "line": 86,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-window.stakeout-665.test.ts",
+      "mutants": [
+        {
+          "id": "665",
+          "file": "src/rpc.ts",
+          "line": 86,
+          "mutator": "EqualityOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-signatures-paging.test.ts",
+      "mutants": [
+        {
+          "id": "670",
+          "file": "src/rpc.ts",
+          "line": 87,
+          "mutator": "BooleanLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/security/rpc-transaction.test.ts",
+      "mutants": [
+        {
+          "id": "671",
+          "file": "src/rpc.ts",
+          "line": 90,
+          "mutator": "BlockStatement"
+        }
+      ]
+    },
+    {
+      "path": "test/security/rpc-transaction-method.test.ts",
+      "mutants": [
+        {
+          "id": "672",
+          "file": "src/rpc.ts",
+          "line": 91,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-transaction.test.ts",
+      "mutants": [
+        {
+          "id": "673",
+          "file": "src/rpc.ts",
+          "line": 91,
+          "mutator": "ArrayDeclaration"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-transaction-params.test.ts",
+      "mutants": [
+        {
+          "id": "674",
+          "file": "src/rpc.ts",
+          "line": 93,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/security/rpc-transaction-encoding.test.ts",
+      "mutants": [
+        {
+          "id": "675",
+          "file": "src/rpc.ts",
+          "line": 93,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-transaction.stakeout-676.test.ts",
+      "mutants": [
+        {
+          "id": "676",
+          "file": "src/rpc.ts",
+          "line": 93,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-failed-tx.test.ts",
+      "mutants": [
+        {
+          "id": "679",
+          "file": "src/rpc.ts",
+          "line": 103,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfers.test.ts",
+      "mutants": [
+        {
+          "id": "680",
+          "file": "src/rpc.ts",
+          "line": 103,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfers-meta.test.ts",
+      "mutants": [
+        {
+          "id": "682",
+          "file": "src/rpc.ts",
+          "line": 103,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-sol-transfers.test.ts",
+      "mutants": [
+        {
+          "id": "681",
+          "file": "src/rpc.ts",
+          "line": 103,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfer-null-blocktime.test.ts",
+      "mutants": [
+        {
+          "id": "684",
+          "file": "src/rpc.ts",
+          "line": 103,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-inner-sol.test.ts",
+      "mutants": [
+        {
+          "id": "688",
+          "file": "src/rpc.ts",
+          "line": 107,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-inner-instructions.test.ts",
+      "mutants": [
+        {
+          "id": "690",
+          "file": "src/rpc.ts",
+          "line": 107,
+          "mutator": "ArrowFunction"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfer-program.test.ts",
+      "mutants": [
+        {
+          "id": "706",
+          "file": "src/rpc.ts",
+          "line": 113,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfers-program.test.ts",
+      "mutants": [
+        {
+          "id": "707",
+          "file": "src/rpc.ts",
+          "line": 113,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-system-transfers.test.ts",
+      "mutants": [
+        {
+          "id": "710",
+          "file": "src/rpc.ts",
+          "line": 113,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-malformed-system.test.ts",
+      "mutants": [
+        {
+          "id": "712",
+          "file": "src/rpc.ts",
+          "line": 113,
+          "mutator": "OptionalChaining"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfers.stakeout-722.test.ts",
+      "mutants": [
+        {
+          "id": "722",
+          "file": "src/rpc.ts",
+          "line": 118,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfer-skips.test.ts",
+      "mutants": [
+        {
+          "id": "723",
+          "file": "src/rpc.ts",
+          "line": 118,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-self-transfer.test.ts",
+      "mutants": [
+        {
+          "id": "724",
+          "file": "src/rpc.ts",
+          "line": 118,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-sol-transfers-unrelated.test.ts",
+      "mutants": [
+        {
+          "id": "727",
+          "file": "src/rpc.ts",
+          "line": 119,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfer-kind.test.ts",
+      "mutants": [
+        {
+          "id": "740",
+          "file": "src/rpc.ts",
+          "line": 122,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfer-ids.test.ts",
+      "mutants": [
+        {
+          "id": "741",
+          "file": "src/rpc.ts",
+          "line": 123,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-sol-leg.test.ts",
+      "mutants": [
+        {
+          "id": "747",
+          "file": "src/rpc.ts",
+          "line": 131,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-transfer-price.test.ts",
+      "mutants": [
+        {
+          "id": "748",
+          "file": "src/rpc.ts",
+          "line": 134,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/rpc-sol-price.test.ts",
+      "mutants": [
+        {
+          "id": "749",
+          "file": "src/rpc.ts",
+          "line": 134,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/snapshot-usd.test.ts",
+      "mutants": [
+        {
+          "id": "762",
+          "file": "src/snapshot.ts",
+          "line": 26,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/symbol-fallback.test.ts",
+      "mutants": [
+        {
+          "id": "321",
+          "file": "src/normalize.ts",
+          "line": 36,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/symbol-fallback.stakeout-322.test.ts",
+      "mutants": [
+        {
+          "id": "322",
+          "file": "src/normalize.ts",
+          "line": 36,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/symbol-fallback.stakeout-323.test.ts",
+      "mutants": [
+        {
+          "id": "323",
+          "file": "src/normalize.ts",
+          "line": 36,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/normalize-symbol.test.ts",
+      "mutants": [
+        {
+          "id": "324",
+          "file": "src/normalize.ts",
+          "line": 36,
+          "mutator": "UnaryOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/anomalous-trade.test.ts",
+      "mutants": [
+        {
+          "id": "332",
+          "file": "src/normalize.ts",
+          "line": 48,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/null-price.test.ts",
+      "mutants": [
+        {
+          "id": "334",
+          "file": "src/normalize.ts",
+          "line": 48,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/normalize.test.ts",
+      "mutants": [
+        {
+          "id": "336",
+          "file": "src/normalize.ts",
+          "line": 48,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/normalize.stakeout-338.test.ts",
+      "mutants": [
+        {
+          "id": "338",
+          "file": "src/normalize.ts",
+          "line": 48,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/anomalous-trade.stakeout-346.test.ts",
+      "mutants": [
+        {
+          "id": "346",
+          "file": "src/normalize.ts",
+          "line": 62,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/transfer-amount.test.ts",
+      "mutants": [
+        {
+          "id": "353",
+          "file": "src/normalize.ts",
+          "line": 77,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/transfers-self-counterparty.test.ts",
+      "mutants": [
+        {
+          "id": "370",
+          "file": "src/normalize.ts",
+          "line": 99,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/normalize-zero-amount.test.ts",
+      "mutants": [
+        {
+          "id": "373",
+          "file": "src/normalize.ts",
+          "line": 101,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/normalize.stakeout-378.test.ts",
+      "mutants": [
+        {
+          "id": "378",
+          "file": "src/normalize.ts",
+          "line": 116,
+          "mutator": "ObjectLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/transfer-missing-price.test.ts",
+      "mutants": [
+        {
+          "id": "379",
+          "file": "src/normalize.ts",
+          "line": 116,
+          "mutator": "StringLiteral"
+        }
+      ]
+    },
+    {
+      "path": "test/learn-tokens.test.ts",
+      "mutants": [
+        {
+          "id": "383",
+          "file": "src/normalize.ts",
+          "line": 127,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/learn-tokens.stakeout-385.test.ts",
+      "mutants": [
+        {
+          "id": "385",
+          "file": "src/normalize.ts",
+          "line": 128,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/learn-tokens.stakeout-387.test.ts",
+      "mutants": [
+        {
+          "id": "387",
+          "file": "src/normalize.ts",
+          "line": 128,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/trade-ownership.test.ts",
+      "mutants": [
+        {
+          "id": "393",
+          "file": "src/normalize.ts",
+          "line": 146,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/normalize-initiator.test.ts",
+      "mutants": [
+        {
+          "id": "395",
+          "file": "src/normalize.ts",
+          "line": 147,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-extra-dedupe.test.ts",
+      "mutants": [
+        {
+          "id": "400",
+          "file": "src/normalize.ts",
+          "line": 152,
+          "mutator": "MethodExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-extra.test.ts",
+      "mutants": [
+        {
+          "id": "402",
+          "file": "src/normalize.ts",
+          "line": 152,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/extra-events.test.ts",
+      "mutants": [
+        {
+          "id": "412",
+          "file": "src/normalize.ts",
+          "line": 158,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/sol-duplicate-filter.test.ts",
+      "mutants": [
+        {
+          "id": "419",
+          "file": "src/normalize.ts",
+          "line": 158,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/link-swap-deliveries.test.ts",
+      "mutants": [
+        {
+          "id": "422",
+          "file": "src/normalize.ts",
+          "line": 172,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/link-swap.test.ts",
+      "mutants": [
+        {
+          "id": "435",
+          "file": "src/normalize.ts",
+          "line": 175,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/link-swap.stakeout-436.test.ts",
+      "mutants": [
+        {
+          "id": "436",
+          "file": "src/normalize.ts",
+          "line": 175,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/swap-deliveries.test.ts",
+      "mutants": [
+        {
+          "id": "440",
+          "file": "src/normalize.ts",
+          "line": 175,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/link-swap-deliveries.stakeout-450.test.ts",
+      "mutants": [
+        {
+          "id": "450",
+          "file": "src/normalize.ts",
+          "line": 181,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/swap-delivery.test.ts",
+      "mutants": [
+        {
+          "id": "451",
+          "file": "src/normalize.ts",
+          "line": 181,
+          "mutator": "LogicalOperator"
+        }
+      ]
+    },
+    {
+      "path": "test/link-swap-deliveries.stakeout-452.test.ts",
+      "mutants": [
+        {
+          "id": "452",
+          "file": "src/normalize.ts",
+          "line": 181,
+          "mutator": "ConditionalExpression"
+        }
+      ]
+    },
+    {
+      "path": "test/swap-delivery-ids.test.ts",
+      "mutants": [
+        {
+          "id": "465",
+          "file": "src/normalize.ts",
+          "line": 189,
+          "mutator": "StringLiteral"
+        }
+      ]
+    }
+  ],
+  "dropped": [],
+  "dryRun": true,
+  "movedFrom": "/root/owo/packages/sources",
+  "commit": "49401c98e80362172150a9ec496b6f7cd38fb532",
+  "checks": [
+    {
+      "command": "pnpm exec tsc --noEmit",
+      "ok": false,
+      "exitCode": 2
+    },
+    {
+      "command": "pnpm exec biome check test",
+      "ok": false,
+      "exitCode": 1
+    }
+  ],
+  "status": "checks_failed"
+}
