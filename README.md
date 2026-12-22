@@ -93,7 +93,7 @@ On [Owo-ledger](https://github.com/Investorquab/Owo-legder), a real TypeScript m
 - The first start on the VPS failed three times with `tsx: not found` (a bug in `deploy/night.sh`, now fixed); the unit was fixed and restarted at 01:16:41 before the night began.
 - Before the VPS, a night started in a cloud container. The container was replaced twice in its first half hour. Each time the crew resumed from its ledger without repeating a finished mutant (`resumed: 15 of 391 done, mutant 101 was in flight`), but a person had to restart it, so it does not count as unattended. It is kept in [`runs/cloud-2026-12-22/`](runs/cloud-2026-12-22/), with every intervention in its `operator-notes.md`.
 - The web night was cut off when the VPS was retired at about 11:44 UTC, after 12 of its 749 survivors. Its ledger has no end line; its report was written afterwards from the ledger as it stood.
-- Core hit its spending limit with 22 survivors left; the report lists them as still at large.
+- Core hit its spending limit with 22 survivors never reached. The report shows the budget stop in its timeline, but it does not list those 22 yet; they are the survivors in its `mutation.json` with no line in the ledger. Listing them is the next fix.
 
 ## How it was built
 
