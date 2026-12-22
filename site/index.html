@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stakeout: morning reports</title>
+<style>
+  body { margin: 0; background: #fafaf7; color: #111; font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: 44px; letter-spacing: .04em; margin: 0 0 8px; }
+  p { font-size: 18px; line-height: 1.5; }
+  h2 { font-size: 15px; letter-spacing: .16em; text-transform: uppercase; border-bottom: 3px solid #111; padding-bottom: 8px; margin-top: 48px; }
+  a.card { display: block; border: 3px solid #111; padding: 20px 22px; margin: 16px 0; color: inherit; text-decoration: none; }
+  a.card:hover, a.card:focus-visible { background: #111; color: #fafaf7; outline: none; }
+  .t { font-weight: 800; font-size: 20px; }
+  .n { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 15px; margin-top: 6px; }
+  .muted { color: #555; }
+  a.card:hover .muted, a.card:focus-visible .muted { color: #ccc; }
+</style>
+</head>
+<body>
+<main>
+  <h1>STAKEOUT</h1>
+  <p>Every morning report the crew left, exactly as it wrote them. Every number comes from each night's ledger. A model wrote only the two-line opening, and each report says so.</p>
+  <p class="muted">Code, logs and ledgers: <a href="https://github.com/Investorquab/stakeout">github.com/Investorquab/stakeout</a></p>
+
+  <h2>The first real night · Owo-ledger · 2026-12-22 · unattended on a VPS</h2>
+  <a class="card" href="runs/2026-12-22-vps-core/report.html">
+    <div class="t">packages/core</div>
+    <div class="n">391 survivors · 335 caught · 4 at large · 16 harmless · stopped at its $10 limit</div>
+    <div class="n muted">61.4% → 96.3% measured on the pull request (Owo-legder #1)</div>
+  </a>
+  <a class="card" href="runs/2026-12-22-vps-sources/report.html">
+    <div class="t">packages/sources</div>
+    <div class="n">213 survivors · 207 caught · 0 at large · 6 harmless · $5.66</div>
+    <div class="n muted">62.6% → 96.7% measured on the pull request (Owo-legder #2)</div>
+  </a>
+  <a class="card" href="runs/2026-12-22-vps-web/report.html">
+    <div class="t">apps/web</div>
+    <div class="n">749 survivors · 12 done (3 caught, 1 at large, 8 harmless) when the server was retired</div>
+    <div class="n muted">Cut off at about 11:44 UTC; this report was written afterwards from the ledger as it stood.</div>
+  </a>
+
+  <h2>The pull-the-plug test · live models · kill -9</h2>
+  <a class="card" href="runs/plug-live-2026-12-22/report.html">
+    <div class="t">fixtures/sample</div>
+    <div class="n">kill -9 mid-test, same command again: "resumed: 2 of 23 done, mutant 5 was in flight"</div>
+    <div class="n muted">23 caught, none worked twice · $0.22</div>
+  </a>
+</main>
+</body>
+</html>
