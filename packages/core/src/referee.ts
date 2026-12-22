@@ -58,6 +58,13 @@ export interface RefereeOptions {
   testGlobs?: readonly string[];
   /** Where scratch copies are made. Defaults to the system temp directory. */
   scratchRoot?: string;
+  /**
+   * The folder to copy, as a path from the project: the project itself (the default, `"."`) or a
+   * folder above it. Commands still run in the project's place inside the copy.
+   */
+  workspaceRoot?: string;
+  /** Folders that are never copied, such as the one holding the nights' records. */
+  exclude?: readonly string[];
   /** Environment for the commands. Defaults to this process's environment. */
   env?: NodeJS.ProcessEnv;
 }
@@ -74,8 +81,10 @@ export interface RefereeResult {
   output: string;
 }
 
-/** Top-level entries of the project that are never copied into the scratch copy. */
+/** Top-level entries of the project and of the workspace that are never copied into the scratch copy. */
 const NOT_COPIED = new Set(["reports", ".stryker-tmp", ".git", "coverage"]);
+/** Never copied at any depth: a workspace has these in its other packages too. */
+const NOT_COPIED_ANYWHERE = new Set([".stryker-tmp", ".git"]);
 /** Kept per run, so a chatty test cannot fill memory. */
 const MAX_OUTPUT_CHARS = 256 * 1024;
 /** How long to wait for output to drain after the command itself exits. */
@@ -258,25 +267,82 @@ function guardTestPath(
   return checked;
 }
 
-/** Copies `from` into `to`, linking every node_modules directory instead of copying it. */
-function copyProject(from: string, to: string, skip: string, top = true): void {
-  for (const entry of readdirSync(from, { withFileTypes: true })) {
-    const source = path.join(from, entry.name);
-    const target = path.join(to, entry.name);
-    if ((top && NOT_COPIED.has(entry.name)) || source === skip) {
-      continue;
-    }
-    if (entry.name === "node_modules") {
-      symlinkSync(source, target, "junction");
-    } else if (entry.isSymbolicLink()) {
-      symlinkSync(readlinkSync(source), target);
-    } else if (entry.isDirectory()) {
-      mkdirSync(target);
-      copyProject(source, target, skip, false);
-    } else if (entry.isFile()) {
-      copyFileSync(source, target);
-    }
+/**
+ * The real path of the folder to copy, and where the project is inside it (with `/`, empty when
+ * they are the same). Throws unless `workspaceRoot` leads to the project or a folder above it.
+ */
+export function resolveWorkspace(projectDir: string, workspaceRoot = "."): { root: string; within: string } {
+  const root = path.resolve(projectDir, workspaceRoot);
+  // Real paths, so a symbolic link on the way down cannot lead the work out of the copy.
+  const realRoot = exists(root) ? realpathSync(root) : undefined;
+  const project = realpathSync(projectDir);
+  if (realRoot === undefined || !isInside(realRoot, project)) {
+    throw new Error(
+      `workspaceRoot ${JSON.stringify(workspaceRoot)} must lead to the project folder or a folder above it`,
+    );
   }
+  return { root: realRoot, within: path.relative(realRoot, project).split(path.sep).join("/") };
+}
+
+export interface CopyOptions {
+  workspaceRoot?: string;
+  exclude?: readonly string[];
+  /** More names to leave out at the top of the project and of the workspace. */
+  alsoSkip?: readonly string[];
+}
+
+export interface WorkspaceCopy {
+  /** The project's folder inside the copy. */
+  cwd: string;
+  /** The project's path from the top of the copy, with `/`; empty when they are the same. */
+  within: string;
+  /** Whether the entry at this path (from the top of the copy, with `/`) is left out by its name. */
+  skips: (relative: string) => boolean;
+}
+
+/**
+ * Copies the project's workspace into the empty folder `scratch`, linking every node_modules
+ * directory instead of copying it.
+ */
+export function copyWorkspace(projectDir: string, scratch: string, options: CopyOptions = {}): WorkspaceCopy {
+  const { root, within } = resolveWorkspace(projectDir, options.workspaceRoot);
+  const names = new Set([...NOT_COPIED, ...(options.alsoSkip ?? [])]);
+  const skips = (relative: string): boolean => {
+    // The way down to the project is always copied, whatever its folders are called.
+    if (within === relative || within.startsWith(`${relative}/`)) {
+      return false;
+    }
+    const parent = path.posix.dirname(relative);
+    const top = parent === "." || parent === within;
+    const name = path.posix.basename(relative);
+    return NOT_COPIED_ANYWHERE.has(name) || (top && names.has(name));
+  };
+  const excluded = new Set(
+    [scratch, ...(options.exclude ?? [])].filter(exists).map((folder) => realpathSync(folder)),
+  );
+
+  const copy = (dir: string): void => {
+    for (const entry of readdirSync(path.join(root, dir), { withFileTypes: true })) {
+      const relative = dir === "" ? entry.name : `${dir}/${entry.name}`;
+      const source = path.join(root, relative);
+      const target = path.join(scratch, relative);
+      if (skips(relative) || excluded.has(source)) {
+        continue;
+      }
+      if (entry.name === "node_modules") {
+        symlinkSync(source, target, "junction");
+      } else if (entry.isSymbolicLink()) {
+        symlinkSync(readlinkSync(source), target);
+      } else if (entry.isDirectory()) {
+        mkdirSync(target);
+        copy(relative);
+      } else if (entry.isFile()) {
+        copyFileSync(source, target);
+      }
+    }
+  };
+  copy("");
+  return { cwd: path.join(scratch, within), within, skips };
 }
 
 /** Writes `content` at `file` inside `root`, refusing to follow links out of it. */
@@ -452,15 +518,15 @@ export async function judgeTest(
   const scratch = mkdtempSync(path.join(scratchRoot, "stakeout-referee-"));
   try {
     started = performance.now();
-    copyProject(project, scratch, scratch);
-    writeInside(scratch, guard.path, test.content);
+    const { cwd } = copyWorkspace(project, scratch, options);
+    writeInside(cwd, guard.path, test.content);
     durationsMs.copy = since(started);
 
     // 2. Real code, N runs (stopping early once it has both passed and failed).
     started = performance.now();
     const realRuns: RunResult[] = [];
     for (let i = 0; i < runs; i++) {
-      realRuns.push(await runCommand(fileArgv, scratch, timeoutMs, env));
+      realRuns.push(await runCommand(fileArgv, cwd, timeoutMs, env));
       if (realRuns.some(passed) && !realRuns.every(passed)) {
         break;
       }
@@ -485,7 +551,7 @@ export async function judgeTest(
     }
 
     // 3. Mutant.
-    const sourcePath = path.join(scratch, source.path);
+    const sourcePath = path.join(cwd, source.path);
     if (!lstatSync(sourcePath).isFile()) {
       throw new Error(`The survivor's file ${survivor.file} is not a regular file`);
     }
@@ -495,7 +561,7 @@ export async function judgeTest(
     }
     writeFileSync(sourcePath, applyMutant(original, survivor.location, survivor.replacement));
     started = performance.now();
-    const mutantRun = await runCommand(fileArgv, scratch, timeoutMs, env);
+    const mutantRun = await runCommand(fileArgv, cwd, timeoutMs, env);
     durationsMs.mutant = since(started);
     if (mutantRun.timedOut) {
       return refuse(
@@ -515,7 +581,7 @@ export async function judgeTest(
     // 4. Whole suite, on the real code again.
     writeFileSync(sourcePath, original);
     started = performance.now();
-    const suiteRun = await runCommand(suiteArgv, scratch, timeoutMs, env);
+    const suiteRun = await runCommand(suiteArgv, cwd, timeoutMs, env);
     durationsMs.suite = since(started);
     if (!passed(suiteRun)) {
       return refuse(

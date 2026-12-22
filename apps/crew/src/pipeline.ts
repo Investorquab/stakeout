@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import {
-  copyFileSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -9,7 +8,6 @@ import {
   readlinkSync,
   renameSync,
   rmSync,
-  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -34,6 +32,7 @@ import {
 } from "@future-agi/omega-core";
 import {
   type CrewRefusalCode,
+  copyWorkspace,
   globToRegExp,
   judgeTest,
   lastLines,
@@ -191,39 +190,21 @@ function parseTriage(text: string): Omit<Triage, "next"> | undefined {
   }
 }
 
-const SKIP_DIRS = new Set([".git", ".stryker-tmp", ".tirion", "coverage", "reports"]);
-
-/** Copies the project, linking node_modules instead of copying it. */
-function copyProject(from: string, to: string, skip: string, top = true): void {
-  for (const entry of readdirSync(from, { withFileTypes: true })) {
-    const source = path.join(from, entry.name);
-    const target = path.join(to, entry.name);
-    if ((top && SKIP_DIRS.has(entry.name)) || source === skip) {
-      continue;
-    }
-    if (entry.name === "node_modules") {
-      symlinkSync(source, target, "junction");
-    } else if (entry.isSymbolicLink()) {
-      symlinkSync(readlinkSync(source), target);
-    } else if (entry.isDirectory()) {
-      mkdirSync(target);
-      copyProject(source, target, skip, false);
-    } else if (entry.isFile()) {
-      copyFileSync(source, target);
-    }
-  }
-}
-
 /** Every file of a scratch copy by relative path, with a hash of its content. */
-function snapshot(root: string, dir = "", found = new Map<string, string>()): Map<string, string> {
+function snapshot(
+  root: string,
+  skips: (relative: string) => boolean,
+  dir = "",
+  found = new Map<string, string>(),
+): Map<string, string> {
   for (const entry of readdirSync(path.join(root, dir), { withFileTypes: true })) {
     const relative = dir === "" ? entry.name : `${dir}/${entry.name}`;
-    if (entry.name === "node_modules" || (dir === "" && SKIP_DIRS.has(entry.name))) {
+    if (entry.name === "node_modules" || skips(relative)) {
       continue;
     }
     const full = path.join(root, relative);
     if (entry.isDirectory()) {
-      snapshot(root, relative, found);
+      snapshot(root, skips, relative, found);
     } else if (lstatSync(full).isSymbolicLink()) {
       found.set(relative, `link:${readlinkSync(full)}`);
     } else {
@@ -302,8 +283,13 @@ async function runWriter(
   writeAtomic(taskFile, text);
   const scratch = mkdtempSync(path.join(tmpdir(), "stakeout-writer-"));
   try {
-    copyProject(target, scratch, path.resolve(nightDir, ".."));
-    const before = snapshot(scratch);
+    const { cwd, within, skips } = copyWorkspace(target, scratch, {
+      workspaceRoot: config.workspaceRoot,
+      exclude: [path.resolve(nightDir, "..")],
+      // The writer's own session folder is not one of its changes.
+      alsoSkip: [".tirion"],
+    });
+    const before = snapshot(scratch, skips);
     const [command = "", ...args] = writerArgv(config.writer.command, taskFile, process.env);
     const env: Record<string, string> = {};
     for (const name of ["PATH", "HOME", "TMPDIR", "TEMP", "TMP", ...config.writer.passEnv]) {
@@ -324,10 +310,10 @@ async function runWriter(
         env,
       }),
       sandbox: new LocalSandbox({ mode: "local", root: scratch, inheritEnv: false }),
-      cwd: scratch,
+      cwd,
       stdin: text,
     });
-    const after = snapshot(scratch);
+    const after = snapshot(scratch, skips);
     const added = [...after.keys()].filter((file) => !before.has(file));
     const changed = [...before].filter(([file, hash]) => after.get(file) !== hash).map(([file]) => file);
     const base = {
@@ -336,22 +322,25 @@ async function runWriter(
       seconds: run.durationMs / 1000,
       failed: run.exitCode !== 0,
     };
-    const [file] = added;
+    const [first] = added;
+    // Snapshot paths start at the top of the copy; test paths start at the target.
+    const prefix = within === "" ? "" : `${within}/`;
+    const file = first?.startsWith(prefix) ? first.slice(prefix.length) : undefined;
     const problem =
       changed.length > 0
         ? `changed or deleted ${changed.join(", ")}`
-        : file === undefined || added.length > 1
+        : first === undefined || added.length > 1
           ? `created ${added.length} new files${added.length > 0 ? ` (${added.join(", ")})` : ""}`
-          : !config.tests.globs.some((glob) => globToRegExp(glob).test(file))
-            ? `created ${file}, which is not a test file`
-            : after.get(file)?.startsWith("link:")
+          : file === undefined || !config.tests.globs.some((glob) => globToRegExp(glob).test(file))
+            ? `created ${first}, which is not a test file`
+            : after.get(first)?.startsWith("link:")
               ? `created a link, ${file}`
               : undefined;
     if (problem !== undefined || file === undefined) {
       const failed = run.exitCode === 0 ? "" : ` (exit code ${run.exitCode}: ${lastLines(run.stderr, 3)})`;
       return { ...base, broke: `The test writer ${problem}${failed}.` };
     }
-    return { ...base, test: { path: file, content: readFileSync(path.join(scratch, file), "utf8") } };
+    return { ...base, test: { path: file, content: readFileSync(path.join(cwd, file), "utf8") } };
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
@@ -504,6 +493,8 @@ export async function runMutant(
         testGlobs: config.tests.globs,
         runs: config.referee.runs,
         timeoutMs: config.referee.timeoutMs,
+        workspaceRoot: config.workspaceRoot,
+        exclude: [path.resolve(context.nightDir, "..")],
       });
       // A signal may have killed the test runs too, so only a kept verdict counts while stopping.
       if (result.verdict !== "kept" && (await stopRequested())) {

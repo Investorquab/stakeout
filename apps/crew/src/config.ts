@@ -1,7 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { DEFAULT_FILE_COMMAND, DEFAULT_SUITE_COMMAND, DEFAULT_TEST_GLOBS } from "@stakeout/core";
+import {
+  DEFAULT_FILE_COMMAND,
+  DEFAULT_SUITE_COMMAND,
+  DEFAULT_TEST_GLOBS,
+  resolveWorkspace,
+} from "@stakeout/core";
 
 /** The crew's settings for one target project, read from `stakeout.config.json` in it. */
 
@@ -13,6 +18,11 @@ export interface ModelPrice {
 }
 
 export interface CrewConfig {
+  /**
+   * The folder the scratch copies are made of, as a path from the target: `"."` or a folder above it,
+   * such as `"../.."` for a package of a monorepo that needs files from its root.
+   */
+  workspaceRoot: string;
   tests: {
     /** Runs one test file; `{file}` becomes its path. */
     fileCommand: string;
@@ -57,6 +67,7 @@ export function writerArgv(command: string[], taskFile: string, env: NodeJS.Proc
 }
 
 export const DEFAULT_CONFIG: CrewConfig = {
+  workspaceRoot: ".",
   tests: {
     fileCommand: DEFAULT_FILE_COMMAND,
     suiteCommand: DEFAULT_SUITE_COMMAND,
@@ -136,7 +147,7 @@ function stringOr(json: Json, key: string, where: string, fallback: string): str
     return fallback;
   }
   if (typeof value !== "string" || value.trim() === "") {
-    problem(`${where}.${key}`, "must be a non-empty string");
+    problem(where === "" ? key : `${where}.${key}`, "must be a non-empty string");
   }
   return value;
 }
@@ -210,6 +221,7 @@ export function parseConfig(json: unknown): CrewConfig {
     problem("writer.command", "must contain {taskFile}");
   }
   return {
+    workspaceRoot: stringOr(json, "workspaceRoot", "", defaults.workspaceRoot),
     tests: {
       fileCommand: stringOr(tests, "fileCommand", "tests", defaults.tests.fileCommand),
       suiteCommand: stringOr(tests, "suiteCommand", "tests", defaults.tests.suiteCommand),
@@ -252,6 +264,13 @@ export function loadConfig(target: string): { config: CrewConfig; hash: string }
     }
   }
   const config = parseConfig(json);
+  if (config.workspaceRoot !== DEFAULT_CONFIG.workspaceRoot) {
+    try {
+      resolveWorkspace(target, config.workspaceRoot);
+    } catch (error) {
+      throw new Error(`${CONFIG_FILE}: ${(error as Error).message}`);
+    }
+  }
   const hash = createHash("sha256").update(JSON.stringify(config)).digest("hex").slice(0, 16);
   return { config, hash };
 }

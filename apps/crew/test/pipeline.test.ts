@@ -1,4 +1,13 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -62,6 +71,56 @@ const triage = (decision: string) =>
       usage: { inputTokens: 1, outputTokens: 1 },
     }),
   });
+
+describe("a target inside a workspace", () => {
+  const fakeWriter = new URL("./fake-writer.mjs", import.meta.url).href;
+  const needsBase = 'require("node:fs").readFileSync("../../tsconfig.base.json")';
+
+  /** Runs one mutant of the sample, placed at `packages/sample` of a workspace that holds the runs. */
+  async function night(writer: string) {
+    const options = setup();
+    const root = path.dirname(options.target);
+    const target = path.join(root, "packages/sample");
+    mkdirSync(path.dirname(target));
+    renameSync(options.target, target);
+    writeFileSync(path.join(root, "tsconfig.base.json"), "{}");
+    const config = {
+      workspaceRoot: "../..",
+      tests: { suiteCommand: `node -e '${needsBase}'` },
+      writer: { command: [process.execPath, "--input-type=module", "-e", writer, "{taskFile}"] },
+    };
+    writeFileSync(path.join(target, "stakeout.config.json"), JSON.stringify(config));
+    const result = await runNight({ ...options, target, model: triage("write"), maxMutants: 1 });
+    const { events } = openLedger(result.nightDir).state;
+    return events.find((event) => event.type === "mutant_judged");
+  }
+
+  // The writer works in the target's place in the copy, with the root's files two levels up.
+  const write = [
+    'import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";',
+    'readFileSync("../../tsconfig.base.json");',
+    'if (existsSync("../../runs")) throw new Error("the runs folder was copied");',
+    // A session folder of the writer's own, which is not a change.
+    'mkdirSync(".tirion"); writeFileSync(".tirion/session", "");',
+    `await import(${JSON.stringify(fakeWriter)});`,
+  ].join("\n");
+
+  it("gives the writer and the referee the whole workspace", { timeout: 120_000 }, async () => {
+    const judged = await night(write);
+
+    expect(judged).toMatchObject({ verdict: "kept", testFile: expect.stringMatching(/^test\//) });
+  });
+
+  it.each([
+    ['writeFileSync("../../tsconfig.base.json", "[]")', "changed or deleted tsconfig.base.json"],
+    ['writeFileSync("../../extra.test.js", "")', "created 2 new files"],
+  ])("refuses a writer that also runs %s", { timeout: 60_000 }, async (extra, reason) => {
+    const judged = await night(`${write}\n${extra};`);
+
+    expect(judged).toMatchObject({ verdict: "refused", code: "writer_broke_rules" });
+    expect(judged).toHaveProperty("reason", expect.stringContaining(reason));
+  });
+});
 
 describe("a night's cost", () => {
   it("stops on the budget once the writer's session_usage passes it", { timeout: 60_000 }, async () => {

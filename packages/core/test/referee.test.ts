@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -204,6 +204,82 @@ describe("judgeTest inputs", () => {
       rmSync(scratchRoot, { recursive: true, force: true });
     }
   }, 30_000);
+});
+
+describe("judgeTest on a package of a workspace", () => {
+  let root: string;
+  let project: string;
+  const survivor: Survivor = {
+    id: "1",
+    file: "src/add.js",
+    mutator: "ArithmeticOperator",
+    replacement: "a - b",
+    location: { start: { line: 1, column: 36 }, end: { line: 1, column: 41 } },
+    original: "a + b",
+    coveredBy: [],
+  };
+  // Stands in for a test run that needs the root's tsconfig: it cannot even start without it.
+  const test = {
+    path: "test/add.test.js",
+    content: [
+      'import { strictEqual } from "node:assert";',
+      'import { existsSync, readFileSync } from "node:fs";',
+      'import { add } from "../src/add.js";',
+      'readFileSync("../../tsconfig.base.json");',
+      'for (const left of ["../../.git", "../../runs", "../../reports", "../other/.stryker-tmp", "reports"]) {',
+      "  strictEqual(existsSync(left), false, left);",
+      "}",
+      "strictEqual(add(2, 3), 5);",
+      "",
+    ].join("\n"),
+  };
+  const judge = (extra: RefereeOptions) =>
+    judgeTest(project, survivor, test, {
+      fileCommand: "node {file}",
+      suiteCommand: "node test/add.test.js",
+      runs: 1,
+      exclude: [path.join(root, "runs")],
+      ...extra,
+    });
+
+  beforeAll(() => {
+    root = mkdtempSync(path.join(tmpdir(), "stakeout-workspace-"));
+    project = path.join(root, "packages/p");
+    const files = {
+      "tsconfig.base.json": "{}",
+      "packages/p/tsconfig.json": '{ "extends": "../../tsconfig.base.json" }',
+      "packages/p/package.json": '{ "type": "module" }',
+      "packages/p/src/add.js": "export function add(a, b) { return a + b; }\n",
+      "packages/p/reports/old.json": "{}",
+      "packages/other/.stryker-tmp/x": "",
+      ".git/HEAD": "",
+      "reports/old.json": "{}",
+      "runs/n1/night.log": "",
+    };
+    for (const [file, content] of Object.entries(files)) {
+      mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+      writeFileSync(path.join(root, file), content);
+    }
+  });
+
+  afterAll(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  it("keeps a valid test when the workspace root is copied", async () => {
+    const result = await judge({ workspaceRoot: "../.." });
+    expect(result).toMatchObject({ verdict: "kept" });
+  }, 30_000);
+
+  it("refuses it as failing on the real code when only the package is copied", async () => {
+    const result = await judge({});
+    expect(result).toMatchObject({ verdict: "refused", code: "fails_on_real_code" });
+    expect(result.output).toContain("tsconfig.base.json");
+  }, 30_000);
+
+  it.each(["src", "../other", "../missing"])("rejects the workspace root %j", async (workspaceRoot) => {
+    await expect(judge({ workspaceRoot })).rejects.toThrow("must lead to the project folder");
+  });
 });
 
 describe("globToRegExp", () => {
