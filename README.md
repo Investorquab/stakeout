@@ -6,6 +6,8 @@ Stakeout is a crew of agents that works on your repo while you sleep. It plants 
 
 Built for **Night Shift** (WeMakeDevs × Sonar × Future AGI). Written with [Tirion](https://www.tirioncode.com/), runs on [Omega](https://github.com/future-agi/omega), checked by [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Investorquab_mutant-night).
 
+**The morning reports from the first real night:** [stakeout-reports.vercel.app](https://stakeout-reports.vercel.app)
+
 ## Why
 
 Coverage tells you which lines your tests *ran*, not whether they would *notice* a change. Mutation testing measures that: it changes `>` to `>=`, removes a line, flips a condition, and checks whether any test fails. Each change that survives is a gap in the suite. On a real project the list is long (391 survivors on one package of [Owo-ledger](https://github.com/Investorquab/Owo-legder)), so nobody works through it and the report gets ignored. Stakeout works through it for you, one survivor at a time, and only hands back what it can prove.
